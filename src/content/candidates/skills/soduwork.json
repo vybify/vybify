@@ -1,0 +1,16 @@
+{
+  "name": "SoduWork",
+  "tagline": "The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.",
+  "url": "https://www.soduwork.ai",
+  "github": "mdiri-ai/SoduWork",
+  "author": "mdiri-ai",
+  "tags": [
+    "agent-harness",
+    "agent-orchestration",
+    "agent-workflows",
+    "ai-agents",
+    "ai-workflows"
+  ],
+  "addedAt": "2026-12-08",
+  "kind": "mcp-server"
+}

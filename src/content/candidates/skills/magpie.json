@@ -1,0 +1,16 @@
+{
+  "name": "magpie",
+  "tagline": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… Whe",
+  "url": "https://usemagpie.ai",
+  "github": "yetone/magpie",
+  "author": "yetone",
+  "tags": [
+    "ai-agents",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "codex"
+  ],
+  "addedAt": "2026-12-08",
+  "kind": "claude-code-skill"
+}

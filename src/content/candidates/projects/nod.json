@@ -1,0 +1,16 @@
+{
+  "name": "nod",
+  "tagline": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on you",
+  "url": "https://nod.n8n.io/",
+  "github": "n8n-io/nod",
+  "author": "n8n-io",
+  "tags": [
+    "agents",
+    "ai-agent",
+    "ai-assistant",
+    "anthropic",
+    "automation"
+  ],
+  "addedAt": "2026-12-08",
+  "builtWith": []
+}

@@ -1,0 +1,16 @@
+{
+  "name": "fast-anything",
+  "tagline": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS",
+  "url": "https://fastanything.com",
+  "github": "EL4CTEO/fast-anything",
+  "author": "EL4CTEO",
+  "tags": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "claude-code-plugin",
+    "codex"
+  ],
+  "addedAt": "2026-12-08",
+  "kind": "mcp-server"
+}

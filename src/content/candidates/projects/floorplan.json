@@ -1,0 +1,16 @@
+{
+  "name": "floorplan",
+  "tagline": "See how your app actually fits together. An interactive, plain-English map of your codebase, drawn by Claude or Codex.",
+  "url": "https://haydenschmitty.github.io/floorplan-demo/",
+  "github": "haydenschmitty/floorplan",
+  "author": "haydenschmitty",
+  "tags": [
+    "ai-coding",
+    "architecture-diagram",
+    "claude",
+    "claude-code",
+    "claude-code-plugin"
+  ],
+  "addedAt": "2026-12-08",
+  "builtWith": []
+}

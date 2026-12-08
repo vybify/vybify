@@ -1,0 +1,16 @@
+{
+  "name": "phonebox",
+  "tagline": "Turn an old Android phone into a customizable desk panel and touch control deck for Windows, Linux and macOS. 124 widgets and 30 templates for system stats, AI ",
+  "url": "https://ersinkoc.github.io/phonebox/",
+  "github": "ersinkoc/phonebox",
+  "author": "ersinkoc",
+  "tags": [
+    "android",
+    "claude-code",
+    "codex",
+    "dashboard",
+    "desk-panel"
+  ],
+  "addedAt": "2026-12-08",
+  "kind": "claude-code-skill"
+}

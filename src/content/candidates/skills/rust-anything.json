@@ -1,0 +1,16 @@
+{
+  "name": "rust-anything",
+  "tagline": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kot",
+  "url": "https://rustanything.ai",
+  "github": "erkamyaman/rust-anything",
+  "author": "erkamyaman",
+  "tags": [
+    "agent-skills",
+    "claude-code",
+    "cli",
+    "code-migration",
+    "codex"
+  ],
+  "addedAt": "2026-12-08",
+  "kind": "mcp-server"
+}

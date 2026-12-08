@@ -1,0 +1,16 @@
+{
+  "name": "ARTEX",
+  "tagline": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+  "url": "https://github.com/BaaRai/ARTEX",
+  "github": "BaaRai/ARTEX",
+  "author": "BaaRai",
+  "tags": [
+    "ai",
+    "ai-agents",
+    "artex",
+    "autonomous-agents",
+    "bug-bounty"
+  ],
+  "addedAt": "2026-12-08",
+  "kind": "mcp-server"
+}
