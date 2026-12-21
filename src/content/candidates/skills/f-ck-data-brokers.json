@@ -1,0 +1,16 @@
+{
+  "name": "f-ck_data_brokers",
+  "tagline": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+  "url": "https://databrokers.dev",
+  "github": "gary23w/f-ck_data_brokers",
+  "author": "gary23w",
+  "tags": [
+    "ccpa",
+    "cli",
+    "data-brokers",
+    "data-deletion",
+    "gdpr"
+  ],
+  "addedAt": "2026-12-21",
+  "kind": "mcp-server"
+}

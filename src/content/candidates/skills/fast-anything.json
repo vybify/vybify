@@ -1,0 +1,16 @@
+{
+  "name": "fast-anything",
+  "tagline": "Find what's slow, test a fix in a private copy and prove the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.",
+  "url": "https://fastanything.com",
+  "github": "EL4CTEO/fast-anything",
+  "author": "EL4CTEO",
+  "tags": [
+    "agent-skills",
+    "ai-agents",
+    "benchmark",
+    "claude-code",
+    "claude-code-plugin"
+  ],
+  "addedAt": "2026-12-21",
+  "kind": "mcp-server"
+}

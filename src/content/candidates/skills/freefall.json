@@ -1,0 +1,16 @@
+{
+  "name": "freefall",
+  "tagline": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+  "url": "freefall.run",
+  "github": "walidboulanouar/freefall",
+  "author": "walidboulanouar",
+  "tags": [
+    "ai-agent",
+    "claude",
+    "computer-use",
+    "desktop-agent",
+    "gemini"
+  ],
+  "addedAt": "2026-12-21",
+  "kind": "mcp-server"
+}

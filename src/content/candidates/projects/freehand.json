@@ -1,0 +1,16 @@
+{
+  "name": "FreeHand",
+  "tagline": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word p",
+  "url": "https://microsoft.github.io/FreeHand/",
+  "github": "microsoft/FreeHand",
+  "author": "microsoft",
+  "tags": [
+    "agent-harness",
+    "agentopt",
+    "ai-agents",
+    "cli",
+    "coding-agent"
+  ],
+  "addedAt": "2026-12-21",
+  "builtWith": []
+}
