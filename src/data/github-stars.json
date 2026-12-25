@@ -1,0 +1,542 @@
+{
+  "vercel-labs/agent-browser": {
+    "stars": 56792,
+    "fetchedAt": 1798165965416
+  },
+  "reworkd/AgentGPT": {
+    "stars": 36259,
+    "fetchedAt": 1798165965416
+  },
+  "Aider-AI/aider": {
+    "stars": 50599,
+    "fetchedAt": 1798165965416
+  },
+  "Significant-Gravitas/AutoGPT": {
+    "stars": 188714,
+    "fetchedAt": 1798165965416
+  },
+  "stackblitz/bolt.new": {
+    "stars": 16631,
+    "fetchedAt": 1798165965416
+  },
+  "browser-use/browser-use": {
+    "stars": 124290,
+    "fetchedAt": 1798165965416
+  },
+  "anthropics/claude-code": {
+    "stars": 160352,
+    "fetchedAt": 1798165965416
+  },
+  "getAsterisk/claudia": {
+    "stars": 22502,
+    "fetchedAt": 1798165965416
+  },
+  "cline/cline": {
+    "stars": 72345,
+    "fetchedAt": 1798165965416
+  },
+  "getagentseal/codeburn": {
+    "stars": 12183,
+    "fetchedAt": 1798165965416
+  },
+  "sourcegraph/cody-public-snapshot": {
+    "stars": 3790,
+    "fetchedAt": 1798165965416
+  },
+  "continuedev/continue": {
+    "stars": 36729,
+    "fetchedAt": 1798165965416
+  },
+  "olane-labs/copass-harness": {
+    "stars": 4,
+    "fetchedAt": 1798165965416
+  },
+  "crewAIInc/crewAI": {
+    "stars": 62228,
+    "fetchedAt": 1798165965416
+  },
+  "stitionai/devika": {
+    "stars": 19537,
+    "fetchedAt": 1798165965416
+  },
+  "firecrawl/firecrawl": {
+    "stars": 223767,
+    "fetchedAt": 1798165965416
+  },
+  "block/goose": {
+    "stars": 58193,
+    "fetchedAt": 1798165965416
+  },
+  "AntonOsika/gpt-engineer": {
+    "stars": 54900,
+    "fetchedAt": 1798165965416
+  },
+  "Pythagora-io/gpt-pilot": {
+    "stars": 33608,
+    "fetchedAt": 1798165965416
+  },
+  "safishamsi/graphify": {
+    "stars": 164702,
+    "fetchedAt": 1798165965416
+  },
+  "langchain-ai/langchain": {
+    "stars": 151156,
+    "fetchedAt": 1798165965416
+  },
+  "geekan/MetaGPT": {
+    "stars": 71855,
+    "fetchedAt": 1798165965416
+  },
+  "OpenInterpreter/open-interpreter": {
+    "stars": 69124,
+    "fetchedAt": 1798165965416
+  },
+  "All-Hands-AI/OpenHands": {
+    "stars": 96300,
+    "fetchedAt": 1798165965416
+  },
+  "wandb/openui": {
+    "stars": 23090,
+    "fetchedAt": 1798165965416
+  },
+  "plandex-ai/plandex": {
+    "stars": 15937,
+    "fetchedAt": 1798165965416
+  },
+  "qodo-ai/pr-agent": {
+    "stars": 17264,
+    "fetchedAt": 1798165965416
+  },
+  "smallcloudai/refact": {
+    "stars": 3532,
+    "fetchedAt": 1798165965416
+  },
+  "D4Vinci/Scrapling": {
+    "stars": 110490,
+    "fetchedAt": 1798165965416
+  },
+  "abi/screenshot-to-code": {
+    "stars": 81932,
+    "fetchedAt": 1798165965416
+  },
+  "shadcn-ui/ui": {
+    "stars": 131531,
+    "fetchedAt": 1798165965416
+  },
+  "smol-ai/developer": {
+    "stars": 12164,
+    "fetchedAt": 1798165965416
+  },
+  "SWE-agent/SWE-agent": {
+    "stars": 21028,
+    "fetchedAt": 1798165965416
+  },
+  "sweepai/sweep": {
+    "stars": 7696,
+    "fetchedAt": 1798165965416
+  },
+  "TabbyML/tabby": {
+    "stars": 33920,
+    "fetchedAt": 1798165965416
+  },
+  "zed-industries/zed": {
+    "stars": 97579,
+    "fetchedAt": 1798165965416
+  },
+  "aaron-he-zhu/seo-geo-claude-skills": {
+    "stars": 270,
+    "fetchedAt": 1798165965416
+  },
+  "addyosmani/web-quality-skills": {
+    "stars": 3362,
+    "fetchedAt": 1798165965416
+  },
+  "steipete/agent-rules": {
+    "stars": 5655,
+    "fetchedAt": 1798165965416
+  },
+  "agentspace-so/agent-skills": {
+    "stars": 17,
+    "fetchedAt": 1798165965416
+  },
+  "agentspace-so/skills": {
+    "stars": 11,
+    "fetchedAt": 1798165965416
+  },
+  "alchaincyf/huashu-design": {
+    "stars": 32810,
+    "fetchedAt": 1798165965416
+  },
+  "alchaincyf/nuwa-skill": {
+    "stars": 41189,
+    "fetchedAt": 1798165965416
+  },
+  "antfu/skills": {
+    "stars": 6176,
+    "fetchedAt": 1798165965416
+  },
+  "anthropics/anthropic-cookbook": {
+    "stars": 56739,
+    "fetchedAt": 1798165965416
+  },
+  "anthropics/anthropic-quickstarts": {
+    "stars": 22831,
+    "fetchedAt": 1798165965416
+  },
+  "anthropics/skills": {
+    "stars": 211930,
+    "fetchedAt": 1798165965416
+  },
+  "arvindrk/extract-design-system": {
+    "stars": 425,
+    "fetchedAt": 1798165965416
+  },
+  "avdlee/swiftui-agent-skill": {
+    "stars": 3995,
+    "fetchedAt": 1798165965416
+  },
+  "hesreallyhim/awesome-claude-code": {
+    "stars": 60700,
+    "fetchedAt": 1798165965416
+  },
+  "PatrickJS/awesome-cursorrules": {
+    "stars": 41274,
+    "fetchedAt": 1798165965416
+  },
+  "punkpeye/awesome-mcp-servers": {
+    "stars": 99566,
+    "fetchedAt": 1798165965416
+  },
+  "better-auth/skills": {
+    "stars": 238,
+    "fetchedAt": 1798165965416
+  },
+  "callstackincubator/agent-skills": {
+    "stars": 1757,
+    "fetchedAt": 1798165965416
+  },
+  "ryoppippi/ccusage": {
+    "stars": 20041,
+    "fetchedAt": 1798165965416
+  },
+  "charon-fan/agent-playbook": {
+    "stars": 93,
+    "fetchedAt": 1798165965416
+  },
+  "musistudio/claude-code-router": {
+    "stars": 38705,
+    "fetchedAt": 1798165965416
+  },
+  "eyaltoledano/claude-task-master": {
+    "stars": 28665,
+    "fetchedAt": 1798165965416
+  },
+  "cloudflare/skills": {
+    "stars": 3776,
+    "fetchedAt": 1798165965416
+  },
+  "upstash/context7": {
+    "stars": 66925,
+    "fetchedAt": 1798165965416
+  },
+  "microsoft/github-copilot-for-azure": {
+    "stars": 282,
+    "fetchedAt": 1798165965416
+  },
+  "coreyhaines31/marketingskills": {
+    "stars": 68315,
+    "fetchedAt": 1798165965416
+  },
+  "currents-dev/playwright-best-practices-skill": {
+    "stars": 465,
+    "fetchedAt": 1798165965416
+  },
+  "pontusab/cursor.directory": {
+    "stars": 4033,
+    "fetchedAt": 1798165965416
+  },
+  "dammyjay93/interface-design": {
+    "stars": 6252,
+    "fetchedAt": 1798165965416
+  },
+  "degausai/wonda": {
+    "stars": null,
+    "fetchedAt": 1798165965416
+  },
+  "emilkowalski/skill": {
+    "stars": 67969,
+    "fetchedAt": 1798165965416
+  },
+  "expo/skills": {
+    "stars": 4458,
+    "fetchedAt": 1798165965416
+  },
+  "jlowin/fastmcp": {
+    "stars": 29112,
+    "fetchedAt": 1798165965416
+  },
+  "firebase/agent-skills": {
+    "stars": 560,
+    "fetchedAt": 1798165965416
+  },
+  "firecrawl/cli": {
+    "stars": 721,
+    "fetchedAt": 1798165965416
+  },
+  "firecrawl/skills": {
+    "stars": 211,
+    "fetchedAt": 1798165965416
+  },
+  "franalgaba/grimoire": {
+    "stars": 6,
+    "fetchedAt": 1798165965416
+  },
+  "get-convex/agent-skills": {
+    "stars": 70,
+    "fetchedAt": 1798165965416
+  },
+  "github/awesome-copilot": {
+    "stars": 42405,
+    "fetchedAt": 1798165965416
+  },
+  "google-gemini/gemini-skills": {
+    "stars": 8063,
+    "fetchedAt": 1798165965416
+  },
+  "google-labs-code/stitch-skills": {
+    "stars": 18937,
+    "fetchedAt": 1798165965416
+  },
+  "googleworkspace/cli": {
+    "stars": 32927,
+    "fetchedAt": 1798165965416
+  },
+  "halthelobster/proactive-agent": {
+    "stars": 22,
+    "fetchedAt": 1798165965416
+  },
+  "hexiaochun/seedance2-api": {
+    "stars": 4,
+    "fetchedAt": 1798165965416
+  },
+  "heygen-com/hyperframes": {
+    "stars": 113447,
+    "fetchedAt": 1798165965416
+  },
+  "hugmouse/skills": {
+    "stars": 3,
+    "fetchedAt": 1798165965416
+  },
+  "hyf0/vue-skills": {
+    "stars": 3487,
+    "fetchedAt": 1798165965416
+  },
+  "ibelick/ui-skills": {
+    "stars": 12670,
+    "fetchedAt": 1798165965416
+  },
+  "pbakaus/impeccable": {
+    "stars": 130631,
+    "fetchedAt": 1798165965416
+  },
+  "infsh-skills/skills": {
+    "stars": 850,
+    "fetchedAt": 1798165965416
+  },
+  "intellectronica/agent-skills": {
+    "stars": 306,
+    "fetchedAt": 1798165965416
+  },
+  "jeffallan/claude-skills": {
+    "stars": 12794,
+    "fetchedAt": 1798165965416
+  },
+  "jimliu/baoyu-skills": {
+    "stars": 28706,
+    "fetchedAt": 1798165965416
+  },
+  "juliusbrussee/caveman": {
+    "stars": 128621,
+    "fetchedAt": 1798165965416
+  },
+  "kadajett/agent-nestjs-skills": {
+    "stars": 308,
+    "fetchedAt": 1798165965416
+  },
+  "kepano/obsidian-skills": {
+    "stars": 59851,
+    "fetchedAt": 1798165965416
+  },
+  "larksuite/cli": {
+    "stars": 18482,
+    "fetchedAt": 1798165965416
+  },
+  "leonxlnx/taste-skill": {
+    "stars": 133291,
+    "fetchedAt": 1798165965416
+  },
+  "lllllllama/ai-paper-reproduction-skill": {
+    "stars": 472,
+    "fetchedAt": 1798165965416
+  },
+  "madteacher/mad-agents-skills": {
+    "stars": 117,
+    "fetchedAt": 1798165965416
+  },
+  "mastra-ai/skills": {
+    "stars": 110,
+    "fetchedAt": 1798165965416
+  },
+  "mattpocock/skills": {
+    "stars": 356969,
+    "fetchedAt": 1798165965416
+  },
+  "modelcontextprotocol/servers": {
+    "stars": 93153,
+    "fetchedAt": 1798165965416
+  },
+  "mem0ai/mem0": {
+    "stars": 70945,
+    "fetchedAt": 1798165965416
+  },
+  "microsoft/azure-skills": {
+    "stars": 1729,
+    "fetchedAt": 1798165965416
+  },
+  "microsoft/playwright-cli": {
+    "stars": 16192,
+    "fetchedAt": 1798165965416
+  },
+  "neondatabase/agent-skills": {
+    "stars": 131,
+    "fetchedAt": 1798165965416
+  },
+  "nextlevelbuilder/ui-ux-pro-max-skill": {
+    "stars": 170196,
+    "fetchedAt": 1798165965416
+  },
+  "obra/superpowers": {
+    "stars": 343353,
+    "fetchedAt": 1798165965416
+  },
+  "op7418/humanizer-zh": {
+    "stars": 25555,
+    "fetchedAt": 1798165965416
+  },
+  "othmanadi/planning-with-files": {
+    "stars": 28782,
+    "fetchedAt": 1798165965416
+  },
+  "pexoai/pexo-skills": {
+    "stars": 847,
+    "fetchedAt": 1798165965416
+  },
+  "microsoft/playwright-mcp": {
+    "stars": 41438,
+    "fetchedAt": 1798165965416
+  },
+  "remotion-dev/skills": {
+    "stars": 10195,
+    "fetchedAt": 1798165965416
+  },
+  "resciencelab/opc-skills": {
+    "stars": 1964,
+    "fetchedAt": 1798165965416
+  },
+  "roin-orca/skills": {
+    "stars": 18,
+    "fetchedAt": 1798165965416
+  },
+  "scrapegraphai/just-scrape": {
+    "stars": 79,
+    "fetchedAt": 1798165965416
+  },
+  "sentry/dev": {
+    "stars": null,
+    "fetchedAt": 1798165965416
+  },
+  "shadcn/ui": {
+    "stars": 131531,
+    "fetchedAt": 1798165965416
+  },
+  "sickn33/antigravity-awesome-skills": {
+    "stars": 54923,
+    "fetchedAt": 1798165965416
+  },
+  "sleekdotdesign/agent-skills": {
+    "stars": 610,
+    "fetchedAt": 1798165965416
+  },
+  "solana-foundation/solana-dev-skill": {
+    "stars": 606,
+    "fetchedAt": 1798165965416
+  },
+  "soultrace-ai/soultrace-skill": {
+    "stars": 23,
+    "fetchedAt": 1798165965416
+  },
+  "squirrelscan/skills": {
+    "stars": 114,
+    "fetchedAt": 1798165965416
+  },
+  "steipete/clawdis": {
+    "stars": 396751,
+    "fetchedAt": 1798165965416
+  },
+  "sugarforever/01coder-agent-skills": {
+    "stars": 141,
+    "fetchedAt": 1798165965416
+  },
+  "supabase/agent-skills": {
+    "stars": 3278,
+    "fetchedAt": 1798165965416
+  },
+  "supercent-io/skills-template": {
+    "stars": null,
+    "fetchedAt": 1798165965416
+  },
+  "SuperClaude-Org/SuperClaude_Framework": {
+    "stars": 24032,
+    "fetchedAt": 1798165965416
+  },
+  "tavily-ai/skills": {
+    "stars": 504,
+    "fetchedAt": 1798165965416
+  },
+  "twostraws/swiftui-agent-skill": {
+    "stars": 6821,
+    "fetchedAt": 1798165965416
+  },
+  "useai-pro/openclaw-skills-security": {
+    "stars": 76,
+    "fetchedAt": 1798165965416
+  },
+  "vercel-labs/agent-skills": {
+    "stars": 36335,
+    "fetchedAt": 1798165965416
+  },
+  "vercel/ai": {
+    "stars": 28725,
+    "fetchedAt": 1798165965416
+  },
+  "vercel-labs/next-skills": {
+    "stars": 998,
+    "fetchedAt": 1798165965416
+  },
+  "vercel-labs/skills": {
+    "stars": 44977,
+    "fetchedAt": 1798165965416
+  },
+  "vercel/turborepo": {
+    "stars": 31530,
+    "fetchedAt": 1798165965416
+  },
+  "wshobson/agents": {
+    "stars": 44097,
+    "fetchedAt": 1798165965416
+  },
+  "xixu-me/skills": {
+    "stars": 78,
+    "fetchedAt": 1798165965416
+  }
+}

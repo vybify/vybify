@@ -1,23 +1,19 @@
 #!/usr/bin/env node
 /**
- * Prefetch GitHub stars for every entry BEFORE Astro builds. Astro builds
- * pages in parallel and there's no good place to globally cap concurrency
- * from inside its build lifecycle. Doing the fetch up-front sidesteps that
- * entirely — by the time Astro starts, .cache/github-stars.json is full
- * and getStarSnapshot just reads from it.
+ * Refresh GitHub stars for every entry. Run daily by
+ * .github/workflows/refresh-stars.yml, which commits the results to
+ * src/data/. The site build only reads those files, so it needs no token.
  *
- * Strategy: walk all JSON entries, collect unique github repos, fetch each
- * one sequentially with a small delay. Slow but reliable; ~80 repos × 100ms
- * = ~8s total, well under any rate limit.
+ * Repos are fetched one at a time with a small delay to respect rate limits.
  */
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
-const CACHE_PATH = resolve(process.cwd(), '.cache/github-stars.json');
-const HISTORY_PATH = resolve(process.cwd(), '.cache/github-history.json');
+const CACHE_PATH = resolve(process.cwd(), 'src/data/github-stars.json');
+const HISTORY_PATH = resolve(process.cwd(), 'src/data/github-history.json');
 const HISTORY_DAYS = 14;
-const REQUEST_DELAY_MS = 800;
+const REQUEST_DELAY_MS = 150;
 const RETRY_DELAY_MS = 5000;
 const MAX_RETRIES = 2;
 
@@ -25,7 +21,7 @@ const TOKEN = process.env.GITHUB_TOKEN;
 if (!TOKEN) {
   console.warn('[prefetch] GITHUB_TOKEN not set; rate limits will be tight.');
 } else {
-  console.log(`[prefetch] GITHUB_TOKEN is set (${TOKEN.length} chars, starts with ${TOKEN.slice(0, 4)}...)`);
+  console.log(`[prefetch] GITHUB_TOKEN is set`);
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -169,6 +165,9 @@ async function main() {
 
     await sleep(REQUEST_DELAY_MS);
   }
+
+  // Most lookups failing means a bad token or an outage: fail loudly, save nothing.
+  if (failed > repos.length / 2) throw new Error(`${failed} of ${repos.length} lookups failed`);
 
   await save(CACHE_PATH, cache);
   await save(HISTORY_PATH, history);

@@ -1,53 +1,21 @@
 # Project: Vybify
 
-## Collaboration rules (READ FIRST)
+## Working rules (READ FIRST)
 
-This repo is worked on by two people, each using Claude Code. To avoid
-breaking each other's work, follow these rules WITHOUT EXCEPTION.
+Jake owns this project and is not a developer. Claude Code sessions do the
+work, some of them scheduled in the cloud.
 
-### Branching
-- NEVER commit directly to `main`. Always work on a feature branch.
-- Branch naming: `jake/feature-name` or `charlie/feature-name` so it's
-  obvious whose work is whose.
-- Before starting new work, ALWAYS run:
-    git checkout main
-    git pull origin main
-    git checkout -b jake/whatever-im-doing
-- Before pushing, ALWAYS run:
-    git pull origin main --rebase
-  Resolve any conflicts before pushing.
-
-### Pushing to main
-- Small, isolated changes to YOUR lane: push directly to main is OK.
-- Anything that touches shared files (see below) or spans multiple
-  features: open a PR and ping the other person before merging.
-- NEVER force push to main. NEVER delete main.
-- If git refuses a push, STOP and ask the user. Do not "fix" with --force.
-
-### Lane ownership
-- **Jake owns**:
-  - `src/content/projects/` (curated project entries — `.md` files)
-  - `src/content/skills/` (curated skill entries — `.md` files)
-  - Curation calls (which entries to add, edit, remove, feature)
-- **Charlie owns**:
-  - Feature work in `src/components/`, `src/pages/`
-  - New site features and UI changes
-- **Shared (touch only with coordination)**:
-  - `src/content/config.ts` (schema — changes affect every entry)
-  - `src/layouts/Layout.astro` (header, footer, GA, meta tags)
-  - `src/styles/global.css` (palette, prose styles)
-  - `src/lib/github.ts` (star fetcher)
-  - `astro.config.mjs`, `package.json`, `tsconfig.json`
-  - `.github/workflows/*` (CI: deploy-on-push, refresh-stars, ingest-skills-sh)
-  - `scripts/*` (ingest, prefetch, migration scripts)
-  - `.env`, anything in the project root, anything in `public/`
+- Work on a branch named `jake/feature-name`, started from an up-to-date `main`.
+- Before pushing, run `git pull origin main --rebase`.
+- Pushing to `main` deploys the live site.
+- Scheduled cloud runs open a pull request and never merge it. Jake approves.
+- If git refuses a push, STOP and ask Jake. Do not "fix" it with --force.
 
 ### Don'ts (these have broken things before)
 - Don't run `git push --force` or `git push -f`. Ever.
 - Don't run `git reset --hard` on shared branches.
 - Don't commit `.env`, GitHub PATs, Cloudflare API tokens, deploy hook URLs,
   or anything that looks like a credential.
-- Don't modify files outside your lane without explicit instruction.
 - Don't auto-merge PRs.
 - If you're unsure whether a change is safe, ASK THE USER first.
 
@@ -76,23 +44,19 @@ Confirm with the user before running:
   Layout.astro
 
 ### Build pipeline
-- `npm run build` runs:
-  1. `node scripts/prefetch-stars.mjs` — sequentially fetches GitHub stars
-     for every entry's `github` field, writes to `.cache/github-stars.json`.
-     ~70s for ~80 unique repos. 800ms delay between requests to stay under
-     GitHub's secondary rate limit.
-  2. `astro build` — generates static pages, reads stars from `.cache`.
-- The cache is gitignored. Cloudflare preserves it between builds.
-- `process.env.GITHUB_TOKEN` must be set on Cloudflare for the prefetch
-  to authenticate (otherwise we hit the 60/hr unauth limit fast).
+- `npm run build` runs `astro build`. It reads star counts from
+  `src/data/github-stars.json` and needs no GitHub token.
+- `.github/workflows/refresh-stars.yml` runs `npm run stars` daily, commits
+  the new counts to `src/data/` and triggers a deploy. It uses the token
+  GitHub Actions provides, so there is no key to expire.
 
 ### Deploy
 - Auto-deploy on push to `main` via Cloudflare's GitHub integration.
 - Backup deploy trigger: `.github/workflows/deploy-on-push.yml` curls a
   Cloudflare deploy hook on every push (in case the GitHub integration
   flakes). Both run; Cloudflare dedupes.
-- Daily 07:00 UTC: `.github/workflows/refresh-stars.yml` triggers a
-  rebuild so star counts refresh.
+- Daily 07:00 UTC: `.github/workflows/refresh-stars.yml` commits
+  fresh star counts and triggers a deploy.
 - Sundays 09:00 UTC: `.github/workflows/ingest-skills-sh.yml` runs
   `scripts/ingest-skills-sh.mjs` to scrape the top of skills.sh and
   open a PR with new candidates.

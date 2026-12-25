@@ -1,0 +1,35 @@
+import type { APIRoute } from 'astro';
+import { loadCatalog, SITE } from '../lib/catalog';
+
+export const prerender = true;
+
+// Listings are third-party text, so keep each on one line and stop it forming links.
+const clean = (s: string) => s.replace(/\s+/g, ' ').replace(/[\\[\]<>`]/g, '\\$&').trim();
+
+export const GET: APIRoute = async () => {
+  const entries = await loadCatalog();
+  const projects = entries.filter((e) => e.type === 'project');
+  const skills = entries.length - projects.length;
+  const text = `# Vybify
+
+> A directory of ${projects.length} vibe-coded projects and ${skills} skills and resources for AI coding agents.
+
+Listings are third-party work. Review a skill's source before installing it.
+
+## For agents
+
+- [MCP server](${SITE}/mcp): Streamable HTTP, no sign-in. Tools: search_vybify, get_entry
+- [Full catalog](${SITE}/api/v1/catalog.json): every listing as JSON, including install commands
+
+## Browse
+
+- [Skills](${SITE}/skills/): skills, MCP servers and rule packs
+- [Projects](${SITE}/projects/): apps, agents and frameworks
+- [Submit](${SITE}/submit): add a project or skill (sign-in required)
+
+## Projects
+
+${projects.map((p) => `- [${clean(p.name)}](${p.vybify_url}): ${clean(p.tagline)}`).join('\n')}
+`;
+  return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};
