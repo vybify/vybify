@@ -16,7 +16,7 @@ export function isPublicUrl(value: string): boolean {
   if (!normalized) return false;
   const { hostname, port } = new URL(normalized);
   const host = hostname.replace(/\.$/, '').toLowerCase();
-  if (port || host.startsWith('[') || /^[\d.]+$/.test(host)) return false;
+  if (port || host.startsWith('[') || /^[\d.]+$/.test(host) || /(^|\.)vybify\.com$/.test(host)) return false;
   return !/(^|\.)(localhost|local|internal|intranet|lan|home|corp|test|invalid|arpa)$/.test(host);
 }
 
@@ -116,32 +116,38 @@ export function pageText(html: string): string {
   );
 }
 
-/** Fetch a public web page, checking every redirect. Throws a readable PageError when the site won't give us one. */
-export async function fetchPage(input: string, headOnly = false): Promise<{ url: string; html: string }> {
+type Guard = (host: string) => Promise<void>;
+
+/** Open a public address, checking every redirect. `guard` can refuse a host by throwing. */
+export async function openPublic(input: string, accept: string, guard?: Guard): Promise<{ url: string; res: Response }> {
   let url = normalizeUrl(input);
   if (!url || !isPublicUrl(url)) throw new PageError('That does not look like a public web address.');
 
-  const signal = AbortSignal.timeout(8000);
+  const signal = AbortSignal.timeout(10_000);
   for (let hop = 0; hop < 5; hop++) {
+    await guard?.(new URL(url).hostname);
     const res: Response = await fetch(url, {
       redirect: 'manual',
       signal,
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; VybifyPreview/1.0; +https://vybify.com)', Accept: 'text/html' },
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; VybifyPreview/1.0; +https://vybify.com)', Accept: accept },
     });
     const location = res.headers.get('location');
-    if (res.status >= 300 && res.status < 400 && location) {
-      await res.body?.cancel();
-      url = new URL(location, url).href;
-      if (!isPublicUrl(url)) throw new PageError('That link redirects somewhere we can’t open.');
-      continue;
-    }
-    if (!res.ok || !/html/i.test(res.headers.get('content-type') ?? '')) {
-      await res.body?.cancel();
-      throw new PageError(`We couldn’t read that page (${res.ok ? 'not a web page' : res.status}).`);
-    }
-    return { url, html: await readHtml(res, headOnly) };
+    if (res.status < 300 || res.status >= 400 || !location) return { url, res };
+    await res.body?.cancel();
+    url = new URL(location, url).href;
+    if (!isPublicUrl(url)) throw new PageError('That link redirects somewhere we can’t open.');
   }
   throw new PageError('That link redirects too many times.');
+}
+
+/** Fetch a public web page. Throws a readable PageError when the site won't give us one. */
+export async function fetchPage(input: string, headOnly = false, guard?: Guard): Promise<{ url: string; html: string }> {
+  const { url, res } = await openPublic(input, 'text/html', guard);
+  if (!res.ok || !/html/i.test(res.headers.get('content-type') ?? '')) {
+    await res.body?.cancel();
+    throw new PageError(`We couldn’t read that page (${res.ok ? 'not a web page' : res.status}).`);
+  }
+  return { url, html: await readHtml(res, headOnly) };
 }
 
 /** Fetch a page's title, description and preview image. */

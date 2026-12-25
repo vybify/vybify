@@ -114,6 +114,7 @@ declare
   j review.jobs;
   s public.submissions;
   bad int;
+  refused int;
 begin
   select * into j from review.jobs where id = p_job;
   update review.jobs set applied = true where id = p_job;
@@ -145,16 +146,17 @@ begin
   -- Live posts only come down after several bad checks in a row, a day apart.
   if s.status <> 'approved' then return; end if;
   if j.outcome = 'approve' then
-    if j.details->>'picture' = 'bad' and s.image_url is not null then
+    if s.image_url is not null and (j.details->>'picture' = 'bad' or (j.details->>'picture' = 'unknown' and
+      (select p.details->>'picture' from review.jobs p
+        where p.submission_id = s.id and p.id < j.id and p.outcome = 'approve' order by p.id desc limit 1) = 'unknown')) then
       update public.submissions set image_url = null where id = s.id;
     end if;
     return;
   end if;
-  select count(*) into bad from review.jobs b
-    where b.submission_id = s.id and b.is_recheck and b.outcome = j.outcome
-      and b.id > coalesce((select max(id) from review.jobs g
-        where g.submission_id = s.id and g.outcome not in (j.outcome, 'error')), 0);
-  if bad >= (case j.outcome when 'reject' then 2 else 4 end) then
+  select count(*), count(*) filter (where b.outcome = 'reject') into bad, refused from review.jobs b
+    where b.submission_id = s.id and b.is_recheck and b.outcome in ('reject', 'unreachable')
+      and b.id > coalesce((select max(id) from review.jobs g where g.submission_id = s.id and g.outcome = 'approve'), 0);
+  if refused >= 2 or bad >= 4 then
     update public.submissions set status = 'rejected', reviewer_note = 'Taken down. ' || j.note where id = s.id;
     update review.jobs set turned_away = true where id = j.id;
   end if;
@@ -221,12 +223,12 @@ begin
     ) last on true
     where case p.status
       when 'pending' then last.id is null
-        or (last.outcome = 'error' and last.finished_at < now() - least(last.errors * interval '5 minutes', interval '6 hours'))
+        or (last.outcome = 'error' and last.finished_at < now() - least(last.errors * last.errors * interval '5 minutes', interval '1 day'))
         or (last.outcome = 'unreachable' and last.applied and last.finished_at < now() - interval '4 hours')
       when 'approved' then cfg.mode = 'on' and (last.id is null or (last.finished_at is not null and
         last.finished_at < now() - case when last.outcome = 'approve' then interval '7 days' else interval '1 day' end))
       else false end
-    order by (p.status = 'approved'), last.id nulls first, p.created_at
+    order by (p.status = 'approved'), last.finished_at nulls first, p.created_at
     limit least(greatest(room, 0), 4)
   loop
     -- Rechecks only use quiet minutes, and leave most of the day's allowance for new posts.
