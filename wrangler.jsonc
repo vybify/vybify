@@ -8,6 +8,8 @@
     "binding": "ASSETS",
     "directory": "./dist"
   },
+  // Keep branch and old-version copies of the site private.
+  "preview_urls": false,
   "ratelimits": [
     { "name": "PREVIEW_LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }
   ],
