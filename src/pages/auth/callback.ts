@@ -1,23 +1,17 @@
 import type { APIRoute } from 'astro';
+import { safeNext } from '../../lib/launches';
 
-export const GET: APIRoute = async ({ url, locals, redirect }) => {
+export const GET: APIRoute = async ({ url, locals, cookies, redirect }) => {
+  const next = safeNext(cookies.get('vyb_next')?.value);
   const code = url.searchParams.get('code');
-  const isPopup = url.searchParams.get('popup') === '1';
-  const next = url.searchParams.get('next') ?? '/';
 
-  if (code) {
-    const { error } = await locals.supabase.auth.exchangeCodeForSession(code);
-    if (error) {
-      return redirect(`/login?err=${encodeURIComponent(error.message)}`);
-    }
+  if (!code) return redirect(url.searchParams.has('error') ? `/login?err=1&redirect=${encodeURIComponent(next)}` : next);
+
+  const { error } = await locals.supabase.auth.exchangeCodeForSession(code);
+  if (error) {
+    console.error('Sign-in failed:', error.message);
+    return redirect(`/login?err=1&redirect=${encodeURIComponent(next)}`);
   }
-
-  if (isPopup) {
-    return new Response(
-      `<!doctype html><html><body><script>window.opener?.postMessage('auth-complete','*');window.close();</script></body></html>`,
-      { headers: { 'Content-Type': 'text/html' } },
-    );
-  }
-
+  cookies.delete('vyb_next', { path: '/' });
   return redirect(next);
 };

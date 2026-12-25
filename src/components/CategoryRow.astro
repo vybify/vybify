@@ -22,7 +22,7 @@ const { title, subtitle, viewAllHref, entries, layout = 'single' } = Astro.props
 ---
 
 <section class="mb-10">
-  <header class="flex items-baseline justify-between mb-3 px-1">
+  <header class="flex items-baseline justify-between mb-3">
     <div class="min-w-0">
       <h2 class="text-lg font-semibold text-[var(--color-fg)]">{title}</h2>
       {subtitle && <p class="text-xs text-[var(--color-fg-muted)] mt-0.5">{subtitle}</p>}
@@ -36,7 +36,7 @@ const { title, subtitle, viewAllHref, entries, layout = 'single' } = Astro.props
 
   <div
     class:list={[
-      'flex gap-3 overflow-x-auto snap-x pb-2 -mx-4 px-4',
+      'flex gap-3 overflow-x-auto snap-x scroll-px-4 pb-2 -mx-4 px-4',
       'scroll-smooth',
       layout === 'double' ? 'grid-rows-2' : '',
     ]}

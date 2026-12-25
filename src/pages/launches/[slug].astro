@@ -1,0 +1,107 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import LaunchImage from '../../components/LaunchImage.astro';
+import CopyableCommand from '../../components/CopyableCommand.astro';
+import UpvoteScript from '../../components/UpvoteScript.astro';
+import type { Launch } from '../../lib/launches';
+import { launchPath, launchVoteSlug } from '../../lib/launches';
+import { SITE } from '../../lib/catalog';
+
+const { data, error } = await Astro.locals.supabase
+  .from('launches')
+  .select('*')
+  .eq('slug', Astro.params.slug)
+  .maybeSingle();
+if (error) {
+  console.error('Could not load launch:', error.message);
+  return new Response('This page could not load. Please try again.', { status: 503 });
+}
+if (!data) return new Response('We couldn’t find that launch.', { status: 404 });
+
+const launch = data as Launch;
+const pageUrl = `${SITE}${launchPath(launch.slug)}`;
+const posted = new Date(launch.published_at).toLocaleDateString('en-US', {
+  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: launch.name,
+  description: launch.tagline,
+  url: launch.url,
+  mainEntityOfPage: pageUrl,
+  datePublished: launch.published_at,
+  ...(launch.image_url ? { image: launch.image_url } : {}),
+  ...(launch.maker_name ? { author: { '@type': 'Person', name: launch.maker_name } } : {}),
+};
+---
+
+<Layout
+  title={`${launch.name} · vybify`}
+  description={launch.tagline}
+  image={launch.image_url ?? undefined}
+  structuredData={structuredData}
+>
+  <a href="/launches" class="inline-flex items-center gap-1.5 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-accent)] transition mb-6">
+    <span aria-hidden="true">←</span> New launches
+  </a>
+
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">{launch.name}</h1>
+    <p class="mt-2 text-lg text-[var(--color-fg-muted)] leading-relaxed">{launch.tagline}</p>
+    <p class="mt-3 text-sm text-[var(--color-fg-muted)]">
+      {launch.maker_name && <>Made by <span class="font-medium text-[var(--color-fg)]">{launch.maker_name}</span> · </>}{posted}
+    </p>
+
+    <div class="mt-6 flex flex-wrap items-center gap-2">
+      <a href={launch.url} target="_blank" rel="noopener ugc" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[var(--color-accent)] text-white text-sm font-medium hover:bg-[var(--color-accent-hover)] transition">
+        Try it <span aria-hidden="true">↗</span>
+      </a>
+      <button
+        type="button"
+        class="vyb-upvote inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition"
+        data-entry-type={launch.type}
+        data-entry-slug={launchVoteSlug(launch.id)}
+        aria-label={`Upvote ${launch.name}`}
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+        <span class="vyb-upvote-count tnum font-medium">0</span>
+      </button>
+      {launch.github && (
+        <a href={`https://github.com/${launch.github}`} target="_blank" rel="noopener ugc" class="px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] text-sm font-medium hover:border-[var(--color-border-strong)] transition">GitHub</a>
+      )}
+    </div>
+
+    <a href={launch.url} target="_blank" rel="noopener ugc" aria-label={`Open ${launch.name}`} class="mt-8 block overflow-hidden rounded-xl border border-[var(--color-border)]">
+      <LaunchImage name={launch.name} image={launch.image_url} eager />
+    </a>
+
+    {launch.type === 'skill' && launch.install && (
+      <section class="mt-8">
+        <h2 class="text-lg font-semibold mb-2">Install</h2>
+        <CopyableCommand command={launch.install} />
+        <p class="mt-2 text-xs text-[var(--color-fg-muted)]">Check the source before running a command from someone you don’t know.</p>
+      </section>
+    )}
+
+    {launch.body && (
+      <section class="mt-8">
+        <h2 class="text-lg font-semibold mb-2">The story</h2>
+        <p class="whitespace-pre-line leading-relaxed text-[var(--color-fg-soft)]">{launch.body}</p>
+      </section>
+    )}
+
+    {(launch.built_with.length > 0 || launch.tags.length > 0) && (
+      <dl class="mt-8 flex flex-col gap-3 border-t border-[var(--color-border)] pt-6 text-sm">
+        {launch.built_with.length > 0 && <div class="flex gap-3"><dt class="w-24 shrink-0 text-[var(--color-fg-muted)]">Built with</dt><dd>{launch.built_with.join(', ')}</dd></div>}
+        {launch.tags.length > 0 && <div class="flex gap-3"><dt class="w-24 shrink-0 text-[var(--color-fg-muted)]">Topics</dt><dd>{launch.tags.join(', ')}</dd></div>}
+      </dl>
+    )}
+
+    <aside class="mt-10 rounded-xl bg-[var(--color-accent-soft)] p-6 flex flex-wrap items-center justify-between gap-4">
+      <p class="font-medium">Built something with AI too?</p>
+      <a href="/submit" class="px-4 py-2 rounded-md bg-[var(--color-accent)] text-white text-sm font-medium hover:bg-[var(--color-accent-hover)] transition">Post yours</a>
+    </aside>
+  </article>
+  <UpvoteScript />
+</Layout>

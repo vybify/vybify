@@ -1,20 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { safeNext } from '../lib/launches';
 
-const isPopup = Astro.url.searchParams.get('popup') === '1';
+const next = safeNext(Astro.url.searchParams.get('redirect'));
+if (Astro.locals.user) return Astro.redirect(next);
 
-if (Astro.locals.user) {
-  if (isPopup) {
-    // Already logged in and opened as popup — notify opener and close
-    return new Response(`<script>window.opener?.postMessage('auth-complete','*');window.close();</script>`, {
-      headers: { 'Content-Type': 'text/html' },
-    });
-  }
-  return Astro.redirect('/');
-}
+// /auth/callback reads this to send people back where they were. It is a cookie because
+// sign-in providers only accept return addresses that are registered exactly.
+Astro.cookies.set('vyb_next', next, {
+  path: '/', httpOnly: true, sameSite: 'lax', secure: Astro.url.protocol === 'https:', maxAge: 3600,
+});
 
 let magicLinkMsg: string | null = null;
-let magicLinkErr: string | null = null;
+let magicLinkErr: string | null = Astro.url.searchParams.has('err') ? 'That sign-in didn’t work. Please try again.' : null;
 
 if (Astro.request.method === 'POST') {
   const form = await Astro.request.formData();
@@ -37,7 +35,7 @@ if (Astro.request.method === 'POST') {
   <div class="mx-auto max-w-sm py-12">
     <h1 class="text-2xl font-semibold tracking-tight mb-2">Sign in to vybify</h1>
     <p class="text-sm text-[var(--color-fg-muted)] mb-8">
-      Sign in to submit projects, vote, and enter competitions.
+      Sign in to post what you built and vote for things you like.
     </p>
 
     <button
@@ -99,11 +97,7 @@ if (Astro.request.method === 'POST') {
   <script>
     import { createSupabaseBrowserClient } from '../lib/supabase';
     const supabase = createSupabaseBrowserClient();
-    const params = new URLSearchParams(window.location.search);
-    const isPopup = params.get('popup') === '1';
-    const callbackUrl = isPopup
-      ? `${window.location.origin}/auth/callback?popup=1`
-      : `${window.location.origin}/auth/callback`;
+    const callbackUrl = `${window.location.origin}/auth/callback`;
 
     document.getElementById('github-signin')?.addEventListener('click', async () => {
       await supabase.auth.signInWithOAuth({

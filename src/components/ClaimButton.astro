@@ -2,17 +2,15 @@
 interface Props {
   entryType: 'project' | 'skill';
   entrySlug: string;
-  githubRepo?: string;
 }
 
-const { entryType, entrySlug, githubRepo } = Astro.props;
+const { entryType, entrySlug } = Astro.props;
 ---
 
 <div
   class="vyb-claim"
   data-entry-type={entryType}
   data-entry-slug={entrySlug}
-  data-github-repo={githubRepo ?? ''}
 >
   <div class="vyb-claim-loading text-sm text-[var(--color-fg-muted)]">Loading...</div>
 
@@ -59,7 +57,6 @@ const { entryType, entrySlug, githubRepo } = Astro.props;
   document.querySelectorAll<HTMLElement>('.vyb-claim').forEach((wrap) => {
     const entryType = wrap.dataset.entryType!;
     const entrySlug = wrap.dataset.entrySlug!;
-    const githubRepo = wrap.dataset.githubRepo || '';
 
     const loading = wrap.querySelector<HTMLElement>('.vyb-claim-loading')!;
     const unclaimed = wrap.querySelector<HTMLElement>('.vyb-claim-unclaimed')!;
@@ -105,12 +102,11 @@ const { entryType, entrySlug, githubRepo } = Astro.props;
           body: JSON.stringify({
             entry_type: entryType,
             entry_slug: entrySlug,
-            github_repo: githubRepo,
           }),
         });
 
         if (res.status === 401) {
-          window.location.href = '/login';
+          window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
           return;
         }
 
@@ -124,12 +120,7 @@ const { entryType, entrySlug, githubRepo } = Astro.props;
           return;
         }
 
-        if (data.auto_approved) {
-          ownerEl.textContent = 'you';
-          show(approved);
-        } else {
-          show(pending);
-        }
+        show(pending);
       } catch {
         alert('Something went wrong. Try again.');
       }

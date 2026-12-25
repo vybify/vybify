@@ -4,11 +4,15 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  structuredData?: Record<string, unknown>;
 }
 
 const {
-  title = 'vybify — discover vibe-coded projects & skills',
-  description = 'A directory of projects and skills built with AI coding tools.',
+  title = 'vybify: things people built with AI',
+  description = 'Find apps, games and tools people built with AI, and post your own.',
+  image,
+  structuredData,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://vybify.com').href;
@@ -28,6 +32,12 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Vybify" />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    {structuredData && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+    )}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -48,20 +58,20 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
           vybify
         </a>
 
-        <nav class="flex items-center gap-1 text-sm">
+        <nav class="flex items-center gap-1 text-sm whitespace-nowrap">
           <a
-            href="/"
+            href="/launches"
             class:list={[
-              'px-3 py-1.5 rounded-md transition',
-              path === '/' ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-medium' : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg)]',
+              'hidden sm:block px-3 py-1.5 rounded-md transition',
+              isActive('/launches') ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-medium' : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg)]',
             ]}
           >
-            All
+            New
           </a>
           <a
             href="/projects"
             class:list={[
-              'px-3 py-1.5 rounded-md transition',
+              'hidden md:block px-3 py-1.5 rounded-md transition',
               isActive('/projects') ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-medium' : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg)]',
             ]}
           >
@@ -70,7 +80,7 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
           <a
             href="/skills"
             class:list={[
-              'px-3 py-1.5 rounded-md transition',
+              'hidden md:block px-3 py-1.5 rounded-md transition',
               isActive('/skills') ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-medium' : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg)]',
             ]}
           >
@@ -79,7 +89,7 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
           <a
             href="/starter"
             class:list={[
-              'px-3 py-1.5 rounded-md transition',
+              'hidden md:block px-3 py-1.5 rounded-md transition',
               isActive('/starter') ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-medium' : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg)]',
             ]}
           >
@@ -101,7 +111,7 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
             href="/submit"
             class="ml-1 px-3 py-1.5 rounded-md bg-[var(--color-accent)] text-white text-sm font-medium hover:bg-[var(--color-accent-hover)] transition"
           >
-            Submit
+            Post yours
           </a>
 
           <div id="auth-slot" class="ml-1 flex items-center relative">
@@ -129,7 +139,7 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
                   href="/my-submissions"
                   class="block px-4 py-2 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg)] transition"
                 >
-                  My submissions
+                  My posts
                 </a>
                 <hr class="border-[var(--color-border)] my-1" />
                 <form method="POST" action="/auth/signout">
@@ -181,7 +191,7 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
           input.scrollIntoView({ behavior: 'smooth', block: 'center' });
           setTimeout(() => input.focus(), 300);
         } else {
-          window.location.href = '/?search=1';
+          window.location.href = '/browse?search=1';
         }
       });
 
@@ -208,8 +218,10 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
       <div class="mx-auto max-w-6xl px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-[var(--color-fg-muted)]">
         <p>vybify · Refreshed daily from GitHub.</p>
         <nav class="flex items-center gap-4">
-          <a href="/submit" class="hover:text-[var(--color-fg)] transition">Submit</a>
-          <a href="https://github.com/jakemellman/vybify" class="hover:text-[var(--color-fg)] transition">GitHub</a>
+          <a href="/submit" class="hover:text-[var(--color-fg)] transition">Post yours</a>
+          <a href="/launches" class="hover:text-[var(--color-fg)] transition">New</a>
+          <a href="/browse" class="hover:text-[var(--color-fg)] transition">Browse all</a>
+          <a href="https://github.com/vybify/vybify" class="hover:text-[var(--color-fg)] transition">GitHub</a>
         </nav>
       </div>
     </footer>

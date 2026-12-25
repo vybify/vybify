@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { launchPath } from '../../lib/launches';
 
 const ADMIN_EMAILS = ['jake@drinkpsilly.com'];
 
@@ -23,15 +24,18 @@ if (Astro.request.method === 'POST') {
     // Use service-level update — admin bypasses RLS via direct status change
     // Since RLS only lets owners update pending rows, we need a workaround.
     // We'll use an RPC function, but for now let's add an admin policy.
-    const { error } = await Astro.locals.supabase
+    const { data: changed, error } = await Astro.locals.supabase
       .from('submissions')
       .update({ status, reviewer_note: reviewerNote })
-      .eq('id', id);
+      .eq('id', id)
+      .select('id');
 
     if (error) {
-      actionErr = error.message;
+      actionErr = error.code === '23505' ? 'That link already has a live page.' : error.message;
+    } else if (!changed.length) {
+      actionErr = 'That post was already removed by its maker.';
     } else {
-      actionMsg = `Submission ${status}.`;
+      actionMsg = status === 'approved' ? 'Approved. It’s live now.' : 'Rejected.';
     }
   } else if (action === 'delete' && id) {
     const { error } = await Astro.locals.supabase
@@ -143,12 +147,15 @@ const counts = {
               {s.type === 'skill' && s.kind && (
                 <div><span class="font-medium text-[var(--color-fg-soft)]">Kind:</span> {s.kind}</div>
               )}
-              {s.type === 'skill' && s.install && (
+              {s.install && (
                 <div class="col-span-2"><span class="font-medium text-[var(--color-fg-soft)]">Install:</span> <code class="font-mono text-xs px-1 py-0.5 rounded bg-[var(--color-bg)]">{s.install}</code></div>
               )}
-              <div><span class="font-medium text-[var(--color-fg-soft)]">By:</span> {s.profiles?.display_name || s.profiles?.handle || s.user_id}</div>
+              <div><span class="font-medium text-[var(--color-fg-soft)]">By:</span> {s.maker_name || s.profiles?.display_name || s.profiles?.handle || s.user_id}</div>
               <div><span class="font-medium text-[var(--color-fg-soft)]">Date:</span> {new Date(s.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
             </div>
+
+            {s.image_url && <img src={s.image_url} alt="" referrerpolicy="no-referrer" loading="lazy" class="mb-3 max-h-40 rounded-lg border border-[var(--color-border)]" />}
+            {s.status === 'approved' && s.slug && <a href={launchPath(s.slug)} class="mb-3 inline-block text-sm text-[var(--color-accent)] hover:underline">View live page →</a>}
 
             {s.body && (
               <details class="mb-3">
@@ -201,6 +208,16 @@ const counts = {
                   </button>
                 </form>
               </div>
+            )}
+            {s.status === 'approved' && (
+              <form method="POST" class="flex items-end gap-2 pt-3 border-t border-[var(--color-border)]">
+                <input type="hidden" name="id" value={s.id} />
+                <label class="flex-1 text-xs text-[var(--color-fg-muted)]">
+                  Reason (optional)
+                  <input name="reviewer_note" type="text" class="mt-0.5 w-full px-2 py-1.5 rounded-md border border-[var(--color-border)] bg-white text-xs" />
+                </label>
+                <button type="submit" name="action" value="reject" class="px-3 py-1.5 rounded-md border border-[var(--color-border)] text-xs hover:text-red-600 hover:border-red-300 transition">Take down</button>
+              </form>
             )}
           </div>
         ))}

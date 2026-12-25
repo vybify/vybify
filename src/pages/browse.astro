@@ -1,0 +1,10 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+import SearchableGrid from '../components/SearchableGrid.astro';
+---
+
+<Layout title="Browse everything · vybify" description="Search every project, skill and MCP server in the Vybify directory.">
+  <h1 class="text-2xl sm:text-3xl font-semibold mb-6">Browse everything</h1>
+  <SearchableGrid type="all" />
+</Layout>

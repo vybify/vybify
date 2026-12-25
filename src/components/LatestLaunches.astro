@@ -1,0 +1,22 @@
+---
+import { listLaunches } from '../lib/launches';
+import LaunchCard from './LaunchCard.astro';
+
+const launches = await listLaunches(Astro.locals.supabase, 6).catch((err) => {
+  console.error(err);
+  return null;
+});
+---
+
+{!launches ? (
+  <p class="py-10 text-[var(--color-fg-muted)]">Launches couldn’t load. Refresh to try again.</p>
+) : launches.length > 0 ? (
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {launches.map((launch) => <LaunchCard launch={launch} />)}
+  </div>
+) : (
+  <div class="rounded-xl border border-dashed border-[var(--color-border-strong)] px-6 py-10 text-center">
+    <p class="font-medium">Nobody has launched here yet.</p>
+    <p class="mt-1 text-sm text-[var(--color-fg-muted)]">Post yours and it takes the top spot.</p>
+  </div>
+)}

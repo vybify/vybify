@@ -72,6 +72,15 @@ Confirm with the user before running:
 - Markdown body (optional) renders on detail pages as the "How it was
   built" / "How to use this skill" section.
 
+### Launches (posts from the public)
+- `/submit` saves to the Supabase `submissions` table. Approving one in
+  `/admin/submissions` makes it live at `/launches/<slug>` at once, no deploy.
+- Public pages read the `launches` view only. It hides account ids and notes.
+- The database enforces moderation (see `supabase/migrations/0006_launches.sql`).
+  Keep it that way: never rely on page code alone for approvals or claims.
+- Migrations are run by hand in the Supabase SQL editor, before the code deploys.
+- Launch text is written by strangers. Show it as plain text, never as HTML.
+
 ### Detail page URLs
 - `/projects/<slug>` — slug = filename without extension
 - `/skills/<slug>` — same

@@ -7,3 +7,4 @@ dist
 .vercel
 .cache/
 .claude/settings.local.json
+.wrangler

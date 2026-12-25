@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
-import { loadCatalog, searchCatalog } from '../lib/catalog';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { searchCatalog } from '../lib/catalog';
+import { loadFullCatalog } from '../lib/launches';
 
 /**
  * POST /mcp — public, read-only, stateless MCP server (Streamable HTTP).
@@ -76,7 +78,7 @@ async function readBody(request: Request): Promise<string | null> {
   }
 }
 
-async function callTool(name: unknown, args: any) {
+async function callTool(name: unknown, args: any, supabase: SupabaseClient) {
   if (name === 'search_vybify') {
     const { query, type, limit = 10 } = args;
     if (typeof query !== 'string' || !query.trim() || [...query].length > 200)
@@ -85,18 +87,18 @@ async function callTool(name: unknown, args: any) {
       return content('type must be "project" or "skill"', true);
     if (!Number.isInteger(limit) || limit < 1 || limit > 25)
       return content('limit must be a whole number from 1 to 25', true);
-    const results = searchCatalog(await loadCatalog(), query, type, limit);
+    const results = searchCatalog(await loadFullCatalog(supabase), query, type, limit);
     return content({ count: results.length, results });
   }
   if (name === 'get_entry') {
     if (typeof args.id !== 'string' || !args.id) return content('id must be a non-empty string', true);
-    const entry = (await loadCatalog()).find((e) => e.id === args.id);
+    const entry = (await loadFullCatalog(supabase)).find((e) => e.id === args.id);
     return entry ? content(entry) : content('No listing with that id', true);
   }
   return null;
 }
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
   const rpcError = (id: unknown, code: number, message: string, status = 200) =>
     send({ jsonrpc: '2.0', id, error: { code, message } }, status);
 
@@ -147,7 +149,7 @@ export const POST: APIRoute = async ({ request }) => {
     case 'tools/call': {
       const args = params.arguments ?? {};
       if (!isObject(args)) return rpcError(id, -32602, 'arguments must be an object');
-      const result = await callTool(params.name, args);
+      const result = await callTool(params.name, args, locals.supabase);
       return result ? ok(result) : rpcError(id, -32602, 'Unknown tool');
     }
     default:

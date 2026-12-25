@@ -23,6 +23,7 @@ Listings are third-party work. Review a skill's source before installing it.
 
 ## Browse
 
+- [New launches](${SITE}/launches): things people built with AI, posted by their makers
 - [Skills](${SITE}/skills/): skills, MCP servers and rule packs
 - [Projects](${SITE}/projects/): apps, agents and frameworks
 - [Submit](${SITE}/submit): add a project or skill (sign-in required)

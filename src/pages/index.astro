@@ -3,7 +3,7 @@ export const prerender = true;
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import CategoryRow from '../components/CategoryRow.astro';
-import SearchableGrid from '../components/SearchableGrid.astro';
+import LatestLaunches from '../components/LatestLaunches.astro';
 import { withStars } from '../lib/github';
 
 const kindBadge: Record<string, string | undefined> = {
@@ -78,135 +78,67 @@ function hotScore(e: { stars: number | null; delta7d: number | null; data: { add
 const byHot = (a: typeof all[0], b: typeof all[0]) =>
   hotScore(b) - hotScore(a) || (b.delta7d ?? 0) - (a.delta7d ?? 0) || (b.stars ?? -1) - (a.stars ?? -1);
 
-// Hot right now — top movers by velocity
+// Fastest movers this week
 const hot = [...all]
   .filter((e) => (e.delta7d ?? 0) > 0)
   .sort(byHot)
-  .slice(0, 12);
+  .slice(0, 8);
 
-// New arrivals — added in last 30 days, sorted by stars
-const thirtyDaysAgo = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
-const byNewest = (a: typeof all[0], b: typeof all[0]) =>
-  b.data.addedAt.localeCompare(a.data.addedAt) || (b.stars ?? -1) - (a.stars ?? -1);
-
-const newArrivals = [...all]
-  .filter((e) => e.data.addedAt >= thirtyDaysAgo)
-  .sort(byNewest)
-  .slice(0, 12);
-
-// Editors & IDEs — visible IDE / editor surface
-const editors = projects
-  .filter((e) => hasAnyTag(e.data.tags ?? [], ['editor', 'ide', 'vscode', 'jetbrains']))
+// Tools people build with
+const buildTools = projects
+  .filter((e) => hasAnyTag(e.data.tags ?? [], ['editor', 'ide', 'vscode', 'jetbrains', 'agent', 'autonomous']))
   .sort(byStars)
-  .slice(0, 12);
-
-// Coding agents — autonomous tools that drive development
-const agents = projects
-  .filter((e) => hasAnyTag(e.data.tags ?? [], ['agent', 'autonomous']))
-  .sort(byStars)
-  .slice(0, 14);
+  .slice(0, 8);
 
 // Top installable skills (excluding curated lists/refs that aren't really installable)
 const topSkills = skills
-  .filter((e) => e.data.install)
+  .filter((e) => e.data.install && !/^Skill \S+ from /.test(e.data.tagline))
   .sort(byStars)
-  .slice(0, 16);
-
-// MCP servers
-const mcps = skills
-  .filter((e) => e.data.kind === 'mcp-server')
-  .sort(byStars)
-  .slice(0, 12);
-
-// Frameworks & SDKs
-const frameworks = projects
-  .filter((e) => hasAnyTag(e.data.tags ?? [], ['framework', 'library', 'sdk']))
-  .sort(byStars)
-  .slice(0, 12);
+  .filter((e, i, list) => !e.data.github || list.findIndex((o) => o.data.github === e.data.github) === i)
+  .slice(0, 8);
 ---
 
 <Layout>
-  <section class="mb-8">
-    <h1 class="text-2xl sm:text-3xl font-semibold text-[var(--color-fg)] mb-1">
-      Discover what's been vibe-coded.
-    </h1>
-    <p class="text-[var(--color-fg-muted)]">
-      <span class="tnum font-medium text-[var(--color-fg)]">{projects.length}</span> projects ·
-      <span class="tnum font-medium text-[var(--color-fg)]">{skills.length}</span> skills · refreshed daily.
-    </p>
+  <section class="mb-12 max-w-2xl">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">You built it. Now show people.</h1>
+    <p class="mt-3 text-lg text-[var(--color-fg-muted)]">Post the app, game or tool you made with AI, and find what other people are making.</p>
+    <form action="/submit" method="GET" class="mt-6 flex flex-col sm:flex-row gap-2">
+      <label for="post-url" class="sr-only">Link to your project</label>
+      <input
+        id="post-url"
+        name="url"
+        type="text"
+        inputmode="url"
+        autocapitalize="none"
+        spellcheck="false"
+        required
+        maxlength="2048"
+        placeholder="Paste a link to what you built"
+        class="flex-1 min-w-0 px-4 py-3 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-card)] text-base focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+      />
+      <button type="submit" class="px-6 py-3 rounded-lg bg-[var(--color-accent)] text-white font-medium hover:bg-[var(--color-accent-hover)] transition">Post it</button>
+    </form>
+  </section>
+
+  <section class="mb-14">
+    <header class="flex items-baseline justify-between mb-4">
+      <h2 class="text-xl font-semibold">New launches</h2>
+      <a href="/launches" class="text-sm text-[var(--color-accent)] hover:underline">See all</a>
+    </header>
+    <LatestLaunches server:defer>
+      <div slot="fallback" class="h-40 rounded-xl border border-dashed border-[var(--color-border-strong)]"></div>
+    </LatestLaunches>
   </section>
 
   {hot.length > 0 && (
-    <CategoryRow
-      title="Hot right now"
-      subtitle="Fastest-rising projects and skills this week"
-      entries={hot}
-      layout="single"
-    />
+    <CategoryRow title="Rising this week" subtitle="Gaining GitHub stars fastest" viewAllHref="/browse" entries={hot} />
   )}
 
-  {newArrivals.length > 0 && (
-    <CategoryRow
-      title="New arrivals"
-      subtitle="Recently added, already gaining traction"
-      entries={newArrivals}
-      layout="single"
-    />
-  )}
+  <CategoryRow title="Build with these" subtitle="Editors and agents people use to make things" viewAllHref="/projects" entries={buildTools} />
 
-  {editors.length > 0 && (
-    <CategoryRow
-      title="Editors & IDEs"
-      subtitle="The surfaces you write code in"
-      viewAllHref="/tag/editor"
-      entries={editors}
-      layout="single"
-    />
-  )}
+  <CategoryRow title="Skills for your agent" subtitle="Add-ons for Claude Code, Cursor and others" viewAllHref="/skills" entries={topSkills} />
 
-  {agents.length > 0 && (
-    <CategoryRow
-      title="Coding agents"
-      subtitle="Autonomous tools that drive your dev work"
-      viewAllHref="/tag/agent"
-      entries={agents}
-      layout="single"
-    />
-  )}
-
-  {topSkills.length > 0 && (
-    <CategoryRow
-      title="Top skills"
-      subtitle="Most-starred installable skills, ranked"
-      viewAllHref="/skills"
-      entries={topSkills}
-      layout="double"
-    />
-  )}
-
-  {mcps.length > 0 && (
-    <CategoryRow
-      title="MCP servers"
-      subtitle="Plug new capabilities into Claude Code, Cursor, and friends"
-      viewAllHref="/tag/mcp"
-      entries={mcps}
-      layout="single"
-    />
-  )}
-
-  {frameworks.length > 0 && (
-    <CategoryRow
-      title="Frameworks & SDKs"
-      subtitle="The toolkits people build agents and apps with"
-      viewAllHref="/tag/framework"
-      entries={frameworks}
-      layout="single"
-    />
-  )}
-
-  <section class="mt-16 pt-8 border-t border-[var(--color-border)]">
-    <h2 class="text-xl font-semibold mb-1">Browse everything</h2>
-    <p class="text-sm text-[var(--color-fg-muted)] mb-4">Search and filter the full directory.</p>
-    <SearchableGrid type="all" />
-  </section>
+  <p class="mt-12 text-[var(--color-fg-muted)]">
+    Looking for something specific? <a href="/browse?search=1" class="text-[var(--color-accent)] hover:underline">Search all {all.length} listings</a>
+  </p>
 </Layout>

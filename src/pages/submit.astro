@@ -1,468 +1,322 @@
 ---
-import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import LaunchImage from '../components/LaunchImage.astro';
+import { normalizeUrl, parseRepo } from '../lib/launches';
+
+const TOOLS = ['Claude Code', 'Cursor', 'Lovable', 'Bolt', 'v0', 'Replit', 'Codex', 'Windsurf', 'Gemini', 'ChatGPT'];
+const KINDS = [
+  ['claude-code-skill', 'Claude Code skill'],
+  ['mcp-server', 'MCP server'],
+  ['cursor-rule', 'Cursor rule'],
+  ['custom-gpt', 'Custom GPT'],
+  ['other', 'Other'],
+];
 
 const user = Astro.locals.user;
+const accountName: string = user?.user_metadata?.full_name || user?.user_metadata?.name || user?.user_metadata?.user_name || '';
 
-let success = false;
+const values = {
+  type: 'project', url: (Astro.url.searchParams.get('url') ?? '').slice(0, 2048), name: '', tagline: '', image_url: '',
+  maker_name: accountName, body: '', github: '', tags: '', other_tools: '', kind: 'claude-code-skill', install: '',
+};
+let tools: string[] = [];
 let formError: string | null = null;
+let postedName: string | null = null;
+
+const splitList = (text: string) => [...new Set(text.split(',').map((t) => t.trim()).filter(Boolean))];
+const linkKey = (url: string) => (normalizeUrl(url) ?? url).replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
 
 if (Astro.request.method === 'POST') {
-  if (!user) {
-    formError = 'You must be signed in to submit.';
-  } else {
-    const form = await Astro.request.formData();
-    const type = String(form.get('type') ?? 'project');
-    const name = String(form.get('name') ?? '').trim();
-    const tagline = String(form.get('tagline') ?? '').trim();
-    const url = String(form.get('url') ?? '').trim();
-    const github = String(form.get('github') ?? '').trim() || null;
-    const tagsRaw = String(form.get('tags') ?? '').trim();
-    const tags = tagsRaw ? tagsRaw.split(',').map((t: string) => t.trim()).filter(Boolean) : [];
-    const body = String(form.get('body') ?? '').trim() || null;
+  const form = await Astro.request.formData();
+  for (const key of Object.keys(values) as (keyof typeof values)[]) {
+    values[key] = String(form.get(key) ?? '').replace(/\r\n/g, '\n').trim();
+  }
+  tools = form.getAll('tools').map(String).filter((t) => TOOLS.includes(t));
 
-    const builtWithRaw = String(form.get('built_with') ?? '').trim();
-    const builtWith = builtWithRaw ? builtWithRaw.split(',').map((t: string) => t.trim()).filter(Boolean) : [];
+  const isSkill = values.type === 'skill';
+  const url = normalizeUrl(values.url);
+  const image = values.image_url ? normalizeUrl(values.image_url) : null;
+  const github = values.github ? parseRepo(values.github) : null;
+  const tags = splitList(values.tags.toLowerCase());
+  const builtWith = [...new Set([...tools, ...splitList(values.other_tools)])];
 
-    const kind = type === 'skill' ? String(form.get('kind') ?? 'other') : null;
-    const install = type === 'skill' ? (String(form.get('install') ?? '').trim() || null) : null;
-
-    if (!name || !tagline || !url) {
-      formError = 'Name, tagline, and URL are required.';
-    } else if (tagline.length > 160) {
-      formError = 'Tagline must be 160 characters or fewer.';
+  if (!user) formError = 'Sign in to post.';
+  else if (!url) formError = 'Add a working link, like https://myapp.com.';
+  else if (!values.name || [...values.name].length > 80) formError = 'Add a name of up to 80 characters.';
+  else if (!values.tagline || [...values.tagline].length > 160) formError = 'Add a one-line description of up to 160 characters.';
+  else if (values.image_url && !image?.startsWith('https://')) formError = 'The image link needs to start with https://.';
+  else if (values.github && !github) formError = 'Enter the GitHub repo as owner/repo.';
+  else if (tags.length > 5 || tags.join(',').length > 200) formError = 'Use up to 5 short topics.';
+  else if (builtWith.length > 12 || builtWith.join(',').length > 400) formError = 'That’s a lot of tools. List the main ones.';
+  else if ([...values.body].length > 5000) formError = 'Keep the story under 5,000 characters.';
+  else if ([...values.maker_name].length > 80) formError = 'Keep your name under 80 characters.';
+  else if (values.install.length > 500) formError = 'Keep the install command under 500 characters.';
+  else if (isSkill && !KINDS.some(([k]) => k === values.kind)) formError = 'Choose what kind of skill it is.';
+  else {
+    const listed = [...(await getCollection('projects')), ...(await getCollection('skills'))];
+    if (listed.some((e) => linkKey(e.data.url) === linkKey(url))) {
+      formError = 'This is already listed on Vybify. Open its page and choose “Claim” if it’s yours.';
     } else {
-      // Check for duplicates against existing content
-      const [projects, skills] = await Promise.all([
-        getCollection('projects'),
-        getCollection('skills'),
-      ]);
-      const existingUrls = new Set([...projects, ...skills].map((e) => e.data.url.toLowerCase()));
-      const existingGithub = new Set(
-        [...projects, ...skills]
-          .map((e) => e.data.github?.toLowerCase())
-          .filter(Boolean),
-      );
-
-      if (existingUrls.has(url.toLowerCase())) {
-        formError = 'This URL is already listed on vybify.';
-      } else if (github && existingGithub.has(github.toLowerCase())) {
-        formError = 'This GitHub repo is already listed on vybify.';
-      }
-
-      // Check for duplicates in pending/approved submissions
-      if (!formError) {
-        const { data: urlMatch } = await Astro.locals.supabase
-          .from('submissions')
-          .select('id, status')
-          .ilike('url', url)
-          .in('status', ['pending', 'approved'])
-          .limit(1);
-
-        if (urlMatch && urlMatch.length > 0) {
-          formError = 'This URL has already been submitted.';
-        }
-      }
-
-      if (!formError && github) {
-        const { data: ghMatch } = await Astro.locals.supabase
-          .from('submissions')
-          .select('id, status')
-          .ilike('github', github)
-          .in('status', ['pending', 'approved'])
-          .limit(1);
-
-        if (ghMatch && ghMatch.length > 0) {
-          formError = 'This GitHub repo has already been submitted.';
-        }
-      }
-
-      if (!formError) {
-        const { error } = await Astro.locals.supabase
-          .from('submissions')
-          .insert({
-            user_id: user.id,
-            type,
-            name,
-            tagline,
-            url,
-            github,
-            tags,
-            body,
-            built_with: builtWith,
-            kind,
-            install,
-          });
-
-        if (error) {
-          formError = error.message;
-        } else {
-          success = true;
-        }
+      const { error } = await Astro.locals.supabase.from('submissions').insert({
+        user_id: user.id,
+        type: isSkill ? 'skill' : 'project',
+        name: values.name,
+        tagline: values.tagline,
+        url,
+        image_url: image,
+        maker_name: values.maker_name || null,
+        github,
+        tags,
+        body: values.body || null,
+        built_with: builtWith,
+        kind: isSkill ? values.kind : null,
+        install: isSkill ? values.install || null : null,
+      });
+      if (!error) postedName = values.name;
+      else if (error.code === '23505') formError = 'You already posted this link. It’s waiting for review.';
+      else if (error.code === 'P0001') formError = error.message;
+      else {
+        console.error('Submission failed:', error.code, error.message);
+        formError = 'We couldn’t save that. Your details are still here, so please try again.';
       }
     }
   }
 }
 
-const isLoggedIn = !!user;
+const field = 'mt-1 w-full px-3 py-2.5 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]';
+const primary = 'px-5 py-2.5 rounded-md bg-[var(--color-accent)] text-white text-sm font-medium hover:bg-[var(--color-accent-hover)] transition disabled:opacity-60';
 ---
 
-<Layout title="Submit · vybify" description="Submit a project or skill to vybify.">
-  <a href="/" class="inline-flex items-center gap-1.5 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-accent)] transition mb-6">
-    <span aria-hidden="true">&larr;</span> Back
-  </a>
-
-  <section class="max-w-xl">
-    {success ? (
-      <div class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-6 text-center">
-        <h1 class="text-2xl font-semibold mb-2">Submitted!</h1>
-        <p class="text-[var(--color-fg-muted)] mb-4">We'll review your submission shortly.</p>
-        <div class="flex justify-center gap-3">
-          <a href="/submit" class="px-4 py-2 rounded-md bg-[var(--color-accent)] text-white text-sm font-medium hover:bg-[var(--color-accent-hover)] transition">
-            Submit another
-          </a>
-          <a href="/my-submissions" class="px-4 py-2 rounded-md border border-[var(--color-border)] text-sm font-medium hover:bg-[var(--color-bg)] transition">
-            My submissions
-          </a>
-        </div>
+<Layout title="Post your project · vybify" description="Built something with AI? Paste the link and post it on Vybify.">
+  {postedName ? (
+    <section class="max-w-xl py-8" id="posted">
+      <h1 class="text-2xl sm:text-3xl font-semibold mb-2">{postedName} is in.</h1>
+      <p class="text-[var(--color-fg-muted)] mb-6">We check every post before it goes live. You can follow it under My posts, and you’ll find your share link there once it’s approved.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/my-submissions" class={primary}>See my posts</a>
+        <a href="/submit" class="px-5 py-2.5 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm font-medium hover:border-[var(--color-border-strong)] transition">Post another</a>
       </div>
-    ) : (
-      <>
-        <h1 class="text-2xl sm:text-3xl font-semibold mb-2">Submit a project or skill</h1>
-        <p class="text-[var(--color-fg-muted)] mb-6">
-          Paste a GitHub repo URL to auto-fill, then tweak as needed.
-        </p>
+    </section>
+  ) : (
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <section>
+        <h1 class="text-2xl sm:text-3xl font-semibold mb-2">Post what you built</h1>
+        <p class="text-[var(--color-fg-muted)] mb-6">Paste the link and we’ll fill in what we can.</p>
 
-        {/* Sign-in banner for logged-out users */}
-        {!isLoggedIn && (
-          <div id="auth-banner" class="bg-[var(--color-accent-soft)] border border-[var(--color-accent)] rounded-xl p-4 mb-6 flex items-center justify-between gap-4">
-            <p class="text-sm text-[var(--color-accent)]">
-              Sign in to submit — fill out the form first, we'll keep your work.
-            </p>
-            <button
-              id="popup-signin-btn"
-              type="button"
-              class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-md bg-[var(--color-accent)] text-white text-sm font-medium hover:bg-[var(--color-accent-hover)] transition"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="currentColor" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.44c-.28 1.5-1.13 2.77-2.41 3.62v3.01h3.89c2.27-2.09 3.57-5.18 3.57-8.87z"/>
-                <path fill="currentColor" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.89-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.76-2.1-6.71-4.94H1.27v3.1C3.25 21.3 7.31 24 12 24z"/>
-                <path fill="currentColor" d="M5.29 14.3c-.24-.72-.38-1.49-.38-2.3s.14-1.58.38-2.3v-3.1H1.27C.46 8.21 0 10.05 0 12s.46 3.79 1.27 5.4l4.02-3.1z"/>
-                <path fill="currentColor" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.45-3.45C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.7 1.27 6.6l4.02 3.1C6.24 6.85 8.88 4.75 12 4.75z"/>
-              </svg>
-              Sign in with Google
-            </button>
+        {formError && <p role="alert" class="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{formError}</p>}
+
+        <form method="POST" id="post-form" class="flex flex-col gap-5" data-signed-in={user ? 'yes' : 'no'}>
+          <div>
+            <label for="url" class="text-sm font-medium">Link</label>
+            <div class="flex gap-2">
+              <input id="url" name="url" type="text" inputmode="url" autocapitalize="none" autocomplete="url" spellcheck="false" required maxlength="2048" placeholder="myapp.com or a GitHub repo" value={values.url} class={field} />
+              <button id="fill" type="button" class="mt-1 shrink-0 px-4 rounded-md bg-[var(--color-fg)] text-white text-sm font-medium hover:bg-[var(--color-fg-soft)] transition disabled:opacity-60">Fill in</button>
+            </div>
+            <p id="fill-status" role="status" class="mt-1.5 text-sm text-[var(--color-fg-muted)] empty:hidden"></p>
           </div>
-        )}
 
-        <!-- GitHub auto-fill bar -->
-        <div class="flex gap-2 mb-6">
-          <input
-            id="github-url-input"
-            type="text"
-            placeholder="https://github.com/owner/repo"
-            class="flex-1 px-3 py-2 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
-          />
-          <button
-            id="github-fetch-btn"
-            type="button"
-            class="px-4 py-2 rounded-md bg-[var(--color-fg)] text-white text-sm font-medium hover:opacity-90 transition whitespace-nowrap"
-          >
-            Auto-fill
-          </button>
-        </div>
-        <p id="github-fetch-error" class="text-sm text-red-600 -mt-4 mb-4 hidden"></p>
-
-        {formError && (
-          <p class="text-sm text-red-600 mb-4">{formError}</p>
-        )}
-
-        <form method="POST" class="flex flex-col gap-4">
-          <!-- Type toggle -->
-          <fieldset class="flex gap-2">
-            <label class="flex-1">
-              <input type="radio" name="type" value="project" checked class="peer sr-only" />
-              <div class="peer-checked:bg-[var(--color-accent-soft)] peer-checked:text-[var(--color-accent)] peer-checked:border-[var(--color-accent)] text-center py-2 rounded-md border border-[var(--color-border)] text-sm font-medium cursor-pointer transition hover:bg-[var(--color-bg)]">
-                Project
-              </div>
-            </label>
-            <label class="flex-1">
-              <input type="radio" name="type" value="skill" class="peer sr-only" />
-              <div class="peer-checked:bg-[var(--color-accent-soft)] peer-checked:text-[var(--color-accent)] peer-checked:border-[var(--color-accent)] text-center py-2 rounded-md border border-[var(--color-border)] text-sm font-medium cursor-pointer transition hover:bg-[var(--color-bg)]">
-                Skill
-              </div>
-            </label>
-          </fieldset>
-
-          <!-- Common fields -->
           <div>
             <label for="name" class="text-sm font-medium">Name</label>
-            <input id="name" name="name" type="text" required class="mt-1 w-full px-3 py-2 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]" />
+            <input id="name" name="name" type="text" required maxlength="80" value={values.name} class={field} />
           </div>
 
           <div>
-            <label for="tagline" class="text-sm font-medium">Tagline</label>
-            <input id="tagline" name="tagline" type="text" required maxlength="160" class="mt-1 w-full px-3 py-2 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]" />
-            <p class="text-xs text-[var(--color-fg-muted)] mt-1"><span id="tagline-count">0</span>/160</p>
+            <label for="tagline" class="text-sm font-medium">What does it do?</label>
+            <input id="tagline" name="tagline" type="text" required maxlength="160" placeholder="One line a stranger would understand" value={values.tagline} class={field} />
           </div>
 
-          <div>
-            <label for="url" class="text-sm font-medium">URL</label>
-            <input id="url" name="url" type="url" required placeholder="https://..." class="mt-1 w-full px-3 py-2 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]" />
-          </div>
-
-          <div>
-            <label for="github" class="text-sm font-medium">GitHub repo</label>
-            <input id="github" name="github" type="text" placeholder="owner/repo" class="mt-1 w-full px-3 py-2 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]" />
-          </div>
-
-          <div>
-            <label for="tags" class="text-sm font-medium">Tags</label>
-            <input id="tags" name="tags" type="text" placeholder="ai, cli, productivity" class="mt-1 w-full px-3 py-2 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]" />
-            <p class="text-xs text-[var(--color-fg-muted)] mt-1">Comma-separated</p>
-          </div>
-
-          <!-- Project-specific: built_with -->
-          <div id="project-fields">
-            <label for="built_with" class="text-sm font-medium">Built with</label>
-            <input id="built_with" name="built_with" type="text" placeholder="Claude Code, Cursor, v0" class="mt-1 w-full px-3 py-2 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]" />
-            <p class="text-xs text-[var(--color-fg-muted)] mt-1">Comma-separated AI tools used</p>
-          </div>
-
-          <!-- Skill-specific: kind + install -->
-          <div id="skill-fields" class="hidden">
-            <div class="mb-4">
-              <label for="kind" class="text-sm font-medium">Kind</label>
-              <select id="kind" name="kind" class="mt-1 w-full px-3 py-2 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]">
-                <option value="claude-code-skill">Claude Code skill</option>
-                <option value="mcp-server">MCP server</option>
-                <option value="cursor-rule">Cursor rule</option>
-                <option value="custom-gpt">Custom GPT</option>
-                <option value="other">Other</option>
-              </select>
+          <fieldset>
+            <legend class="text-sm font-medium mb-2">Built with</legend>
+            <div class="flex flex-wrap gap-2">
+              {TOOLS.map((tool) => (
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="tools" value={tool} checked={tools.includes(tool)} class="peer sr-only" />
+                  <span class="block px-3 py-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)] text-sm transition hover:border-[var(--color-border-strong)] peer-checked:border-[var(--color-accent)] peer-checked:bg-[var(--color-accent-soft)] peer-checked:text-[var(--color-accent)] peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--color-accent)]">{tool}</span>
+                </label>
+              ))}
             </div>
-            <div>
-              <label for="install" class="text-sm font-medium">Install command</label>
-              <input id="install" name="install" type="text" placeholder="npx some-package" class="mt-1 w-full px-3 py-2 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]" />
-            </div>
+          </fieldset>
+
+          <div>
+            <label for="body" class="text-sm font-medium">The story <span class="font-normal text-[var(--color-fg-muted)]">(optional)</span></label>
+            <textarea id="body" name="body" rows="4" maxlength="5000" placeholder="Why you made it, how long it took, what surprised you" class={field}>{values.body}</textarea>
           </div>
 
           <div>
-            <label for="body" class="text-sm font-medium">Description <span class="font-normal text-[var(--color-fg-muted)]">(optional, markdown)</span></label>
-            <textarea id="body" name="body" rows="5" class="mt-1 w-full px-3 py-2 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] resize-y"></textarea>
+            <label for="maker_name" class="text-sm font-medium">Your name on the post <span class="font-normal text-[var(--color-fg-muted)]">(public, optional)</span></label>
+            <input id="maker_name" name="maker_name" type="text" maxlength="80" value={values.maker_name} class={field} />
           </div>
 
-          <button
-            id="submit-btn"
-            type="submit"
-            class="px-4 py-2.5 rounded-md bg-[var(--color-accent)] text-white text-sm font-medium hover:bg-[var(--color-accent-hover)] transition disabled:opacity-50 disabled:cursor-not-allowed"
-            disabled={!isLoggedIn}
-          >
-            {isLoggedIn ? 'Submit for review' : 'Sign in to submit'}
-          </button>
+          <details id="more" class="rounded-md border border-[var(--color-border)] bg-[var(--color-card)] px-4 py-3" open={!!(values.image_url || values.github || values.tags || values.other_tools || values.type === 'skill')}>
+            <summary class="cursor-pointer text-sm font-medium">More details</summary>
+            <div class="mt-4 flex flex-col gap-5">
+              <div>
+                <label for="image_url" class="text-sm font-medium">Preview image link</label>
+                <input id="image_url" name="image_url" type="text" inputmode="url" maxlength="2048" placeholder="https://" value={values.image_url} class={field} />
+              </div>
+              <div>
+                <label for="github" class="text-sm font-medium">GitHub repo</label>
+                <input id="github" name="github" type="text" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="owner/repo" value={values.github} class={field} />
+              </div>
+              <div>
+                <label for="tags" class="text-sm font-medium">Topics</label>
+                <input id="tags" name="tags" type="text" maxlength="200" placeholder="games, music, small business" value={values.tags} class={field} />
+              </div>
+              <div>
+                <label for="other_tools" class="text-sm font-medium">Other tools you used</label>
+                <input id="other_tools" name="other_tools" type="text" maxlength="200" placeholder="Supabase, Stripe" value={values.other_tools} class={field} />
+              </div>
+              <div>
+                <label for="type" class="text-sm font-medium">What is it?</label>
+                <select id="type" name="type" class={field}>
+                  <option value="project" selected={values.type !== 'skill'}>An app, game, site or tool</option>
+                  <option value="skill" selected={values.type === 'skill'}>A skill or add-on for AI agents</option>
+                </select>
+              </div>
+              <div id="skill-fields" class="flex flex-col gap-5" hidden={values.type !== 'skill'}>
+                <div>
+                  <label for="kind" class="text-sm font-medium">Kind</label>
+                  <select id="kind" name="kind" class={field}>
+                    {KINDS.map(([value, label]) => <option value={value} selected={values.kind === value}>{label}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label for="install" class="text-sm font-medium">Install command</label>
+                  <input id="install" name="install" type="text" autocapitalize="none" spellcheck="false" maxlength="500" placeholder="npx some-package" value={values.install} class={`${field} font-mono`} />
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div>
+            <button id="post-btn" type="submit" class={primary}>{user ? 'Post it' : 'Sign in and post'}</button>
+            {!user && <p class="mt-2 text-sm text-[var(--color-fg-muted)]">You’ll come right back here with everything filled in.</p>}
+          </div>
         </form>
-      </>
-    )}
-  </section>
+      </section>
+
+      <aside class="hidden lg:block" aria-hidden="true">
+        <div class="sticky top-20">
+          <p class="mb-2 text-sm text-[var(--color-fg-muted)]">How it will look</p>
+          <div class="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-card)]">
+            <div id="pv-image"><LaunchImage name={values.name || 'V'} image={null} /></div>
+            <div class="p-4">
+              <p id="pv-name" class="font-semibold truncate">Your project</p>
+              <p id="pv-tagline" class="mt-1 text-sm text-[var(--color-fg-muted)] leading-snug line-clamp-2 min-h-[2.75em]">What it does, in one line.</p>
+              <p id="pv-maker" class="mt-3 text-xs text-[var(--color-fg-muted)] truncate"></p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  )}
 
   <script>
-    import { createSupabaseBrowserClient } from '../lib/supabase';
+    const DRAFT = 'vybify-post-draft';
+    const form = document.getElementById('post-form') as HTMLFormElement | null;
 
-    // Type toggle: show/hide project vs skill fields
-    const typeRadios = document.querySelectorAll<HTMLInputElement>('input[name="type"]');
-    const projectFields = document.getElementById('project-fields');
-    const skillFields = document.getElementById('skill-fields');
+    if (document.getElementById('posted')) localStorage.removeItem(DRAFT);
 
-    typeRadios.forEach((r) =>
-      r.addEventListener('change', () => {
-        const isSkill = (document.querySelector<HTMLInputElement>('input[name="type"]:checked'))?.value === 'skill';
-        projectFields?.classList.toggle('hidden', isSkill);
-        skillFields?.classList.toggle('hidden', !isSkill);
-      }),
-    );
+    if (form) {
+      const get = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
+      const input = (id: string) => get<HTMLInputElement>(id);
+      const fillBtn = get<HTMLButtonElement>('fill');
+      const status = get('fill-status');
+      const fields = ['url', 'name', 'tagline', 'image_url', 'maker_name', 'body', 'github', 'tags', 'other_tools', 'type', 'kind', 'install'];
+      const toolBoxes = [...form.querySelectorAll<HTMLInputElement>('input[name="tools"]')];
+      // What auto-fill last wrote, so a new link can replace it without touching typed text.
+      const filled: Record<string, string> = {};
 
-    // Tagline counter
-    const taglineInput = document.getElementById('tagline') as HTMLInputElement | null;
-    const taglineCount = document.getElementById('tagline-count');
-    taglineInput?.addEventListener('input', () => {
-      if (taglineCount) taglineCount.textContent = String(taglineInput.value.length);
-    });
-
-    // Form persistence across auth reload
-    const STORAGE_KEY = 'vybify-submit-draft';
-    const formFieldIds = ['name', 'tagline', 'url', 'github', 'tags', 'built_with', 'kind', 'install', 'body'];
-
-    function saveFormDraft() {
-      const draft: Record<string, string> = {};
-      for (const id of formFieldIds) {
-        const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
-        if (el) draft[id] = el.value;
+      function showPreview() {
+        get('pv-name').textContent = input('name').value || 'Your project';
+        get('pv-tagline').textContent = input('tagline').value || 'What it does, in one line.';
+        const maker = input('maker_name').value;
+        const tools = toolBoxes.filter((t) => t.checked).slice(0, 2).map((t) => t.value).join(', ');
+        get('pv-maker').textContent = [maker && `by ${maker}`, tools].filter(Boolean).join(' · ');
+        const box = get('pv-image').firstElementChild!;
+        box.querySelector('span')!.textContent = [...input('name').value.trim()][0]?.toUpperCase() ?? 'V';
+        const src = input('image_url').value.trim();
+        const current = box.querySelector('img');
+        if (current?.dataset.src === src || (!src && !current)) return;
+        current?.remove();
+        if (!src.startsWith('https://')) return;
+        const img = document.createElement('img');
+        img.dataset.src = src;
+        img.alt = '';
+        img.referrerPolicy = 'no-referrer';
+        img.className = 'absolute inset-0 h-full w-full object-cover';
+        img.onerror = () => { img.style.display = 'none'; };
+        img.src = src;
+        box.append(img);
       }
-      const typeRadio = document.querySelector<HTMLInputElement>('input[name="type"]:checked');
-      if (typeRadio) draft._type = typeRadio.value;
-      const ghUrl = document.getElementById('github-url-input') as HTMLInputElement | null;
-      if (ghUrl) draft._ghUrl = ghUrl.value;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
-    }
 
-    function restoreFormDraft() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      localStorage.removeItem(STORAGE_KEY);
-      try {
-        const draft = JSON.parse(raw);
-        for (const id of formFieldIds) {
-          const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
-          if (el && draft[id]) el.value = draft[id];
+      const showSkill = () => { get('skill-fields').hidden = input('type').value !== 'skill'; };
+
+      async function fill() {
+        const url = input('url').value.trim();
+        if (!url) {
+          status.textContent = 'Paste a link first.';
+          input('url').focus();
+          return;
         }
-        if (draft._type) {
-          const typeRadio = document.querySelector<HTMLInputElement>(`input[name="type"][value="${draft._type}"]`);
-          if (typeRadio) {
-            typeRadio.checked = true;
-            typeRadio.dispatchEvent(new Event('change', { bubbles: true }));
+        fillBtn.disabled = true;
+        status.textContent = 'Reading the page…';
+        try {
+          const res = await fetch(`/api/link-preview?url=${encodeURIComponent(url)}`);
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error);
+          if (input('url').value.trim() !== url) return;
+          for (const [id, value] of Object.entries({ name: data.name, tagline: data.tagline, image_url: data.image, github: data.github })) {
+            const el = input(id);
+            if (el.value && el.value !== filled[id]) continue;
+            el.value = filled[id] = (value as string | null) ?? '';
           }
+          status.textContent = data.tagline ? 'Filled in. Change anything you like.' : 'We found the name. Add a line about what it does.';
+          showPreview();
+        } catch (err) {
+          const message = err instanceof Error && /^(That|We|Paste)/.test(err.message) ? err.message : 'We couldn’t read that page.';
+          status.textContent = `${message} You can fill it in yourself.`;
+        } finally {
+          fillBtn.disabled = false;
         }
-        const ghUrl = document.getElementById('github-url-input') as HTMLInputElement | null;
-        if (ghUrl && draft._ghUrl) ghUrl.value = draft._ghUrl;
-        // Update tagline counter
-        if (draft.tagline && taglineCount) taglineCount.textContent = String(draft.tagline.length);
-      } catch {}
-    }
-
-    restoreFormDraft();
-
-    // Popup sign-in flow
-    const popupBtn = document.getElementById('popup-signin-btn');
-    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
-    const authBanner = document.getElementById('auth-banner');
-
-    if (popupBtn) {
-      const supabase = createSupabaseBrowserClient();
-
-      popupBtn.addEventListener('click', () => {
-        saveFormDraft();
-        const w = 500;
-        const h = 600;
-        const left = window.screenX + (window.outerWidth - w) / 2;
-        const top = window.screenY + (window.outerHeight - h) / 2;
-        window.open(
-          '/login?popup=1',
-          'vybify-signin',
-          `width=${w},height=${h},left=${left},top=${top},popup=yes`,
-        );
-      });
-
-      // Listen for auth state change (fired when popup completes OAuth)
-      supabase.auth.onAuthStateChange((event) => {
-        if (event === 'SIGNED_IN') {
-          authBanner?.remove();
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Submit for review';
-          }
-        }
-      });
-
-      // Listen for postMessage from the popup
-      window.addEventListener('message', (e) => {
-        if (e.origin === window.location.origin && e.data === 'auth-complete') {
-          saveFormDraft();
-          window.location.reload();
-        }
-      });
-    }
-
-    // GitHub auto-fill
-    const ghInput = document.getElementById('github-url-input') as HTMLInputElement;
-    const ghBtn = document.getElementById('github-fetch-btn') as HTMLButtonElement;
-    const ghError = document.getElementById('github-fetch-error') as HTMLElement;
-
-    function parseGitHubRepo(input: string): string | null {
-      const trimmed = input.trim();
-      if (/^[\w.-]+\/[\w.-]+$/.test(trimmed)) return trimmed;
-      try {
-        const url = new URL(trimmed);
-        if (url.hostname === 'github.com' || url.hostname === 'www.github.com') {
-          const parts = url.pathname.split('/').filter(Boolean);
-          if (parts.length >= 2) return `${parts[0]}/${parts[1]}`;
-        }
-      } catch {}
-      return null;
-    }
-
-    ghBtn?.addEventListener('click', async () => {
-      const repo = parseGitHubRepo(ghInput.value);
-      if (!repo) {
-        ghError.textContent = 'Enter a GitHub URL or owner/repo.';
-        ghError.classList.remove('hidden');
-        return;
       }
-      ghError.classList.add('hidden');
-      ghBtn.textContent = 'Fetching...';
-      ghBtn.disabled = true;
 
-      try {
-        const res = await fetch(`/api/github-repo?repo=${encodeURIComponent(repo)}`);
-        if (!res.ok) {
-          const err = await res.json();
-          throw new Error(err.error || `HTTP ${res.status}`);
-        }
-        const data = await res.json();
-
-        const nameInput = document.getElementById('name') as HTMLInputElement;
-        const taglineInput = document.getElementById('tagline') as HTMLInputElement;
-        const urlInput = document.getElementById('url') as HTMLInputElement;
-        const githubInput = document.getElementById('github') as HTMLInputElement;
-        const tagsInput = document.getElementById('tags') as HTMLInputElement;
-        const bodyInput = document.getElementById('body') as HTMLTextAreaElement;
-        const builtWithInput = document.getElementById('built_with') as HTMLInputElement;
-        const kindSelect = document.getElementById('kind') as HTMLSelectElement;
-        const installInput = document.getElementById('install') as HTMLInputElement;
-
-        if (nameInput && !nameInput.value) nameInput.value = data.name;
-        if (taglineInput && !taglineInput.value) {
-          taglineInput.value = data.tagline || '';
-          if (taglineCount) taglineCount.textContent = String(taglineInput.value.length);
-        }
-        if (urlInput && !urlInput.value) urlInput.value = data.homepage || data.html_url;
-        if (githubInput) githubInput.value = repo;
-        if (tagsInput && !tagsInput.value && data.topics?.length) {
-          tagsInput.value = data.topics.join(', ');
-        }
-        if (bodyInput && !bodyInput.value && data.body) {
-          bodyInput.value = data.body;
-        }
-        if (builtWithInput && !builtWithInput.value && data.builtWith?.length) {
-          builtWithInput.value = data.builtWith.join(', ');
-        }
-        if (installInput && !installInput.value && data.install) {
-          installInput.value = data.install;
-        }
-
-        if (data.inferredType) {
-          const typeRadio = document.querySelector<HTMLInputElement>(`input[name="type"][value="${data.inferredType}"]`);
-          if (typeRadio) {
-            typeRadio.checked = true;
-            typeRadio.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-        if (kindSelect && data.kind) {
-          kindSelect.value = data.kind;
-        }
-      } catch (err: any) {
-        ghError.textContent = err.message || 'Failed to fetch repo info.';
-        ghError.classList.remove('hidden');
-      } finally {
-        ghBtn.textContent = 'Auto-fill';
-        ghBtn.disabled = false;
+      const raw = localStorage.getItem(DRAFT);
+      if (raw) {
+        localStorage.removeItem(DRAFT);
+        try {
+          const draft = JSON.parse(raw);
+          for (const id of fields) if (typeof draft[id] === 'string') input(id).value = draft[id];
+          if (draft.image_url || draft.github || draft.tags || draft.other_tools || draft.type === 'skill') get<HTMLDetailsElement>('more').open = true;
+          for (const box of toolBoxes) box.checked = draft.tools?.includes(box.value) ?? false;
+        } catch {}
+        if (form.dataset.signedIn === 'yes') status.textContent = 'You’re signed in. Check it over and post.';
       }
-    });
 
-    ghInput?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
+      form.addEventListener('input', showPreview);
+      input('type').addEventListener('change', showSkill);
+      fillBtn.addEventListener('click', fill);
+      input('url').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); fill(); }
+      });
+      input('url').addEventListener('paste', () => setTimeout(fill));
+      form.addEventListener('submit', (e) => {
+        if (form.dataset.signedIn === 'yes') {
+          get<HTMLButtonElement>('post-btn').disabled = true;
+          return;
+        }
         e.preventDefault();
-        ghBtn?.click();
-      }
-    });
+        const draft: Record<string, unknown> = Object.fromEntries(fields.map((id) => [id, input(id).value]));
+        draft.tools = toolBoxes.filter((t) => t.checked).map((t) => t.value);
+        localStorage.setItem(DRAFT, JSON.stringify(draft));
+        location.href = '/login?redirect=/submit';
+      });
+      window.addEventListener('pageshow', () => { get<HTMLButtonElement>('post-btn').disabled = false; });
+
+      showSkill();
+      showPreview();
+      if (input('url').value && !input('name').value) fill();
+    }
   </script>
 </Layout>

@@ -7,7 +7,7 @@ export const GET: APIRoute = async () => {
   const entries = await loadCatalog();
   const urls = [
     `${SITE}/`,
-    ...['projects', 'skills', 'starter'].map(pageUrl),
+    ...['browse', 'projects', 'skills', 'starter'].map(pageUrl),
     ...entries.map((e) => e.vybify_url),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

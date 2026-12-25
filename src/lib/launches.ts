@@ -1,0 +1,96 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { type CatalogEntry, loadCatalog, SITE } from './catalog';
+
+/** A row of the public `launches` view: an approved submission. */
+export interface Launch {
+  id: string;
+  slug: string;
+  type: 'project' | 'skill';
+  name: string;
+  tagline: string;
+  url: string;
+  github: string | null;
+  tags: string[];
+  body: string | null;
+  built_with: string[];
+  kind: string | null;
+  install: string | null;
+  image_url: string | null;
+  maker_name: string | null;
+  published_at: string;
+}
+
+export const launchPath = (slug: string) => `/launches/${encodeURIComponent(slug)}`;
+
+/** Upvotes share one table, so launches get their own prefix there. */
+export const launchVoteSlug = (id: string) => `launch:${id}`;
+
+export async function listLaunches(supabase: SupabaseClient, limit = 60): Promise<Launch[]> {
+  const { data, error } = await supabase
+    .from('launches')
+    .select('*')
+    .order('published_at', { ascending: false })
+    .limit(limit);
+  if (error) throw new Error(`Could not load launches: ${error.message}`);
+  return data as Launch[];
+}
+
+export function toCatalogEntry(l: Launch): CatalogEntry {
+  return {
+    id: `launch:${l.slug}`,
+    type: l.type,
+    slug: l.slug,
+    name: l.name,
+    tagline: l.tagline,
+    author: l.maker_name,
+    kind: l.kind,
+    tags: l.tags,
+    install: l.install,
+    source_url: l.url,
+    github: l.github,
+    vybify_url: `${SITE}${launchPath(l.slug)}`,
+    added_at: l.published_at.slice(0, 10),
+  };
+}
+
+/** Everything an agent can search: the built-in directory plus approved launches. */
+export async function loadFullCatalog(supabase: SupabaseClient): Promise<CatalogEntry[]> {
+  const [entries, launches] = await Promise.all([
+    loadCatalog(),
+    // The built-in directory is still useful if the database is down.
+    listLaunches(supabase, 1000).catch((err): Launch[] => {
+      console.error(err);
+      return [];
+    }),
+  ]);
+  return [...launches.map(toCatalogEntry), ...entries];
+}
+
+/** Accept "mysite.com" as well as a full address. Returns null unless it is http(s). */
+export function normalizeUrl(input: string): string | null {
+  const text = input.trim();
+  if (!text || /\s/.test(text)) return null;
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(text) && !/^[^/]+:\d+(\/|$)/.test(text) ? text : `https://${text}`);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+    // Same host rule as the database.
+    if (url.username || url.password || !/^[a-z0-9._-]+\.[a-z0-9-]+$/i.test(url.hostname)) return null;
+    return url.href.length <= 2048 ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Accept a GitHub address or owner/repo. Returns "owner/repo" or null. */
+export function parseRepo(input: string): string | null {
+  const text = input.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, '');
+  const [owner, repo] = text.split(/[/?#]/);
+  const name = repo?.replace(/\.git$/, '');
+  return owner && name && /^[\w-]{1,60}$/.test(owner) && /^[\w.-]{1,120}$/.test(name) ? `${owner}/${name}` : null;
+}
+
+/** Only allow paths on this site, so sign-in can't be used to send people elsewhere. */
+export function safeNext(next: string | null | undefined): string {
+  if (!next || !/^\/(?![/\\])/.test(next) || /[\\\x00-\x1f]/.test(next)) return '/';
+  return next;
+}

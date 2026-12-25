@@ -1,0 +1,24 @@
+---
+interface Props {
+  name: string;
+  image: string | null;
+  eager?: boolean;
+}
+const { name, image, eager = false } = Astro.props;
+const initial = [...name.trim()][0]?.toUpperCase() ?? 'V';
+---
+
+<div class="relative aspect-[1.91/1] overflow-hidden bg-[var(--color-accent-soft)]">
+  <span aria-hidden="true" class="absolute inset-0 grid place-items-center text-5xl font-semibold text-[var(--color-accent)]">{initial}</span>
+  {image && (
+    <img
+      src={image}
+      alt=""
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      referrerpolicy="no-referrer"
+      onerror="this.remove()"
+      class="absolute inset-0 h-full w-full object-cover bg-[var(--color-card)]"
+    />
+  )}
+</div>

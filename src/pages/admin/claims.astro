@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { loadCatalog } from '../../lib/catalog';
 
 const ADMIN_EMAILS = ['jake@drinkpsilly.com'];
 
@@ -49,6 +50,9 @@ if (statusFilter !== 'all') {
 }
 
 const { data: claims } = await query;
+const repoByEntry = new Map((await loadCatalog()).map((e) => [e.id, e.github]));
+const ownsRepo = (c: any) =>
+  repoByEntry.get(`${c.entry_type}:${c.entry_slug}`)?.split('/')[0].toLowerCase() === c.github_username.toLowerCase();
 
 const statusColors: Record<string, string> = {
   pending: 'bg-yellow-100 text-yellow-800',
@@ -122,7 +126,8 @@ const pendingCount = claims?.filter((c: any) => c.status === 'pending').length ?
                 <span class="font-medium text-[var(--color-fg-soft)]">GitHub:</span>{' '}
                 <a href={`https://github.com/${c.github_username}`} target="_blank" class="text-[var(--color-accent)] hover:underline">
                   @{c.github_username}
-                </a>
+                </a>{' '}
+                {ownsRepo(c) ? <span class="text-[var(--color-positive)] font-medium">owns the repo</span> : <span class="font-medium text-yellow-800">does not match the repo owner</span>}
               </div>
               <div>
                 <span class="font-medium text-[var(--color-fg-soft)]">Entry:</span>{' '}

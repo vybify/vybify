@@ -1,9 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE } from '../lib/catalog';
+import { launchPath } from '../lib/launches';
 
 const user = Astro.locals.user;
 if (!user) {
   return Astro.redirect('/login?redirect=/my-submissions');
+}
+
+let deleteMsg: string | null = null;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  if (form.get('action') === 'delete') {
+    const { error } = await Astro.locals.supabase
+      .from('submissions')
+      .delete()
+      .eq('id', String(form.get('id')))
+      .eq('user_id', user.id);
+    if (!error) return Astro.redirect('/my-submissions');
+    console.error('Delete failed:', error.message);
+    deleteMsg = 'We couldn’t remove that. Please try again.';
+  }
 }
 
 const { data: submissions } = await Astro.locals.supabase
@@ -17,40 +35,27 @@ const statusColors: Record<string, string> = {
   approved: 'bg-green-100 text-green-800',
   rejected: 'bg-red-100 text-red-800',
 };
+const statusLabels: Record<string, string> = { pending: 'In review', approved: 'Live', rejected: 'Not published' };
 
-let deleteMsg: string | null = null;
-
-if (Astro.request.method === 'POST') {
-  const form = await Astro.request.formData();
-  const action = String(form.get('action'));
-  const id = String(form.get('id'));
-
-  if (action === 'delete' && id) {
-    const { error } = await Astro.locals.supabase
-      .from('submissions')
-      .delete()
-      .eq('id', id)
-      .eq('user_id', user.id);
-
-    if (error) {
-      deleteMsg = error.message;
-    } else {
-      return Astro.redirect('/my-submissions');
-    }
-  }
-}
+const liveUrl = (slug: string) => `${SITE}${launchPath(slug)}`;
+const shareUrl = (slug: string, source: string) => `${liveUrl(slug)}?utm_source=${source}&utm_medium=maker_share`;
+const postOnX = (s: any) =>
+  `https://x.com/intent/post?${new URLSearchParams({ text: `I made ${s.name}: ${s.tagline}`, url: shareUrl(s.slug, 'x') })}`;
+const badge = (s: any) =>
+  `<a href="${shareUrl(s.slug, 'badge')}"><img src="${SITE}/badge.svg" alt="Featured on Vybify" width="184" height="44"></a>`;
+const action = 'px-3 py-1.5 rounded-md border border-[var(--color-border)] text-sm font-medium hover:border-[var(--color-border-strong)] transition';
 ---
 
-<Layout title="My submissions · vybify" description="Your submitted projects and skills on vybify.">
+<Layout title="My posts · vybify" description="What you have posted on Vybify.">
   <a href="/" class="inline-flex items-center gap-1.5 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-accent)] transition mb-6">
     <span aria-hidden="true">&larr;</span> Back
   </a>
 
   <section class="max-w-2xl">
     <div class="flex items-center justify-between mb-6">
-      <h1 class="text-2xl font-semibold">My submissions</h1>
+      <h1 class="text-2xl font-semibold">My posts</h1>
       <a href="/submit" class="px-4 py-2 rounded-md bg-[var(--color-accent)] text-white text-sm font-medium hover:bg-[var(--color-accent-hover)] transition">
-        New submission
+        Post another
       </a>
     </div>
 
@@ -60,9 +65,9 @@ if (Astro.request.method === 'POST') {
 
     {!submissions || submissions.length === 0 ? (
       <div class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-8 text-center">
-        <p class="text-[var(--color-fg-muted)] mb-4">No submissions yet.</p>
+        <p class="text-[var(--color-fg-muted)] mb-4">You haven’t posted anything yet.</p>
         <a href="/submit" class="text-[var(--color-accent)] hover:underline text-sm font-medium">
-          Submit your first project or skill
+          Post what you built
         </a>
       </div>
     ) : (
@@ -74,9 +79,8 @@ if (Astro.request.method === 'POST') {
                 <div class="flex items-center gap-2 mb-1">
                   <h2 class="font-semibold text-sm truncate">{s.name}</h2>
                   <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${statusColors[s.status] || ''}`}>
-                    {s.status}
+                    {statusLabels[s.status]}
                   </span>
-                  <span class="text-xs text-[var(--color-fg-muted)]">{s.type}</span>
                 </div>
                 <p class="text-sm text-[var(--color-fg-muted)] line-clamp-1">{s.tagline}</p>
                 {s.github && (
@@ -86,20 +90,28 @@ if (Astro.request.method === 'POST') {
                   <p class="text-xs text-red-600 mt-2">Note: {s.reviewer_note}</p>
                 )}
               </div>
-              {s.status === 'pending' && (
-                <form method="POST" class="shrink-0">
-                  <input type="hidden" name="action" value="delete" />
-                  <input type="hidden" name="id" value={s.id} />
-                  <button
-                    type="submit"
-                    class="text-xs text-[var(--color-fg-muted)] hover:text-red-600 transition px-2 py-1"
-                    onclick="return confirm('Delete this submission?')"
-                  >
-                    Delete
-                  </button>
-                </form>
-              )}
+              <form method="POST" class="shrink-0">
+                <input type="hidden" name="action" value="delete" />
+                <input type="hidden" name="id" value={s.id} />
+                <button
+                  type="submit"
+                  class="text-xs text-[var(--color-fg-muted)] hover:text-red-600 transition px-2 py-1"
+                  onclick="return confirm('Remove this post? This can’t be undone.')"
+                >
+                  Remove
+                </button>
+              </form>
             </div>
+            {s.status === 'approved' && s.slug && (
+              <div class="mt-4 border-t border-[var(--color-border)] pt-4">
+                <div class="flex flex-wrap gap-2">
+                  <a href={launchPath(s.slug)} class={action}>View page</a>
+                  <a href={postOnX(s)} target="_blank" rel="noopener" class={action}>Share on X</a>
+                  <button type="button" data-copy={shareUrl(s.slug, 'link')} class={action}>Copy link</button>
+                  <button type="button" data-copy={badge(s)} class={action}>Copy badge for your site</button>
+                </div>
+              </div>
+            )}
             <p class="text-xs text-[var(--color-fg-faint)] mt-2">
               {new Date(s.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
             </p>
@@ -108,4 +120,19 @@ if (Astro.request.method === 'POST') {
       </div>
     )}
   </section>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+      const label = btn.textContent;
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy!);
+          btn.textContent = 'Copied';
+        } catch {
+          btn.textContent = 'Copy failed';
+        }
+        setTimeout(() => { btn.textContent = label; }, 1800);
+      });
+    });
+  </script>
 </Layout>

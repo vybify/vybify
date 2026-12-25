@@ -41,7 +41,7 @@
             body: JSON.stringify({ entry_type: entryType, entry_slug: entrySlug }),
           });
           if (res.status === 401) {
-            window.location.href = '/login';
+            window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
             return;
           }
           const { upvoted, count } = await res.json();
