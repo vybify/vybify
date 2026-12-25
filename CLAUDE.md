@@ -79,6 +79,10 @@ Confirm with the user before running:
 - The database enforces moderation (see `supabase/migrations/0006_launches.sql`).
   Keep it that way: never rely on page code alone for approvals or claims.
 - Migrations are run by hand in the Supabase SQL editor, before the code deploys.
+- Posts are reviewed automatically: a database job (`0007_auto_review.sql`) calls
+  `/api/review`, which runs `src/lib/review.ts` (blocklist, link check, AI votes).
+  Approved posts go live in minutes; live posts are rechecked weekly. Pause it with
+  `update review.settings set mode = 'off'`. Decisions are logged in `review.jobs`.
 - Launch text is written by strangers. Show it as plain text, never as HTML.
 
 ### Detail page URLs

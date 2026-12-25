@@ -54,7 +54,7 @@ const structuredData = {
     </p>
 
     <div class="mt-6 flex flex-wrap items-center gap-2">
-      <a href={launch.url} target="_blank" rel="noopener ugc" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[var(--color-accent)] text-white text-sm font-medium hover:bg-[var(--color-accent-hover)] transition">
+      <a href={launch.url} target="_blank" rel="noopener ugc nofollow" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[var(--color-accent)] text-white text-sm font-medium hover:bg-[var(--color-accent-hover)] transition">
         Try it <span aria-hidden="true">↗</span>
       </a>
       <button
@@ -68,11 +68,11 @@ const structuredData = {
         <span class="vyb-upvote-count tnum font-medium">0</span>
       </button>
       {launch.github && (
-        <a href={`https://github.com/${launch.github}`} target="_blank" rel="noopener ugc" class="px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] text-sm font-medium hover:border-[var(--color-border-strong)] transition">GitHub</a>
+        <a href={`https://github.com/${launch.github}`} target="_blank" rel="noopener ugc nofollow" class="px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] text-sm font-medium hover:border-[var(--color-border-strong)] transition">GitHub</a>
       )}
     </div>
 
-    <a href={launch.url} target="_blank" rel="noopener ugc" aria-label={`Open ${launch.name}`} class="mt-8 block overflow-hidden rounded-xl border border-[var(--color-border)]">
+    <a href={launch.url} target="_blank" rel="noopener ugc nofollow" aria-label={`Open ${launch.name}`} class="mt-8 block overflow-hidden rounded-xl border border-[var(--color-border)]">
       <LaunchImage name={launch.name} image={launch.image_url} eager />
     </a>
 

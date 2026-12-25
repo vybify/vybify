@@ -87,7 +87,7 @@ export function buildPreview(finalUrl: string, html: string): LinkPreview {
   };
 }
 
-async function readHead(res: Response): Promise<string> {
+async function readHtml(res: Response, headOnly: boolean): Promise<string> {
   if (!res.body) return '';
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
@@ -98,16 +98,28 @@ async function readHead(res: Response): Promise<string> {
     if (done) return html + decoder.decode();
     size += value.byteLength;
     html += decoder.decode(value, { stream: true });
-    if (/<\/head>/i.test(html.slice(-value.byteLength - 10))) break;
+    if (headOnly && /<\/head>/i.test(html.slice(-value.byteLength - 10))) break;
   }
   await reader.cancel();
   return html;
 }
 
-/** Fetch a page's title, description and preview image. Throws a readable message on failure. */
-export async function fetchPreview(input: string): Promise<LinkPreview> {
+export class PageError extends Error {}
+
+/** The words a visitor would see, without the code. */
+export function pageText(html: string): string {
+  return decode(
+    html
+      .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?(<\/\1\s*>|$)/gi, ' ')
+      .replace(/<!--[\s\S]*?(-->|$)/g, ' ')
+      .replace(/<[^>]*>/g, ' '),
+  );
+}
+
+/** Fetch a public web page, checking every redirect. Throws a readable PageError when the site won't give us one. */
+export async function fetchPage(input: string, headOnly = false): Promise<{ url: string; html: string }> {
   let url = normalizeUrl(input);
-  if (!url || !isPublicUrl(url)) throw new Error('That does not look like a public web address.');
+  if (!url || !isPublicUrl(url)) throw new PageError('That does not look like a public web address.');
 
   const signal = AbortSignal.timeout(8000);
   for (let hop = 0; hop < 5; hop++) {
@@ -120,14 +132,20 @@ export async function fetchPreview(input: string): Promise<LinkPreview> {
     if (res.status >= 300 && res.status < 400 && location) {
       await res.body?.cancel();
       url = new URL(location, url).href;
-      if (!isPublicUrl(url)) throw new Error('That link redirects somewhere we can’t open.');
+      if (!isPublicUrl(url)) throw new PageError('That link redirects somewhere we can’t open.');
       continue;
     }
     if (!res.ok || !/html/i.test(res.headers.get('content-type') ?? '')) {
       await res.body?.cancel();
-      throw new Error(`We couldn’t read that page (${res.ok ? 'not a web page' : res.status}).`);
+      throw new PageError(`We couldn’t read that page (${res.ok ? 'not a web page' : res.status}).`);
     }
-    return buildPreview(url, await readHead(res));
+    return { url, html: await readHtml(res, headOnly) };
   }
-  throw new Error('That link redirects too many times.');
+  throw new PageError('That link redirects too many times.');
+}
+
+/** Fetch a page's title, description and preview image. */
+export async function fetchPreview(input: string): Promise<LinkPreview> {
+  const { url, html } = await fetchPage(input, true);
+  return buildPreview(url, html);
 }

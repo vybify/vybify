@@ -35,7 +35,7 @@ const statusColors: Record<string, string> = {
   approved: 'bg-green-100 text-green-800',
   rejected: 'bg-red-100 text-red-800',
 };
-const statusLabels: Record<string, string> = { pending: 'In review', approved: 'Live', rejected: 'Not published' };
+const statusLabels: Record<string, string> = { pending: 'Checking', approved: 'Live', rejected: 'Not published' };
 
 const liveUrl = (slug: string) => `${SITE}${launchPath(slug)}`;
 const shareUrl = (slug: string, source: string) => `${liveUrl(slug)}?utm_source=${source}&utm_medium=maker_share`;

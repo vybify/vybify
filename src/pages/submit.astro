@@ -74,7 +74,7 @@ if (Astro.request.method === 'POST') {
         install: isSkill ? values.install || null : null,
       });
       if (!error) postedName = values.name;
-      else if (error.code === '23505') formError = 'You already posted this link. It’s waiting for review.';
+      else if (error.code === '23505') formError = 'You already posted this link. We’re still checking it.';
       else if (error.code === 'P0001') formError = error.message;
       else {
         console.error('Submission failed:', error.code, error.message);
@@ -92,7 +92,7 @@ const primary = 'px-5 py-2.5 rounded-md bg-[var(--color-accent)] text-white text
   {postedName ? (
     <section class="max-w-xl py-8" id="posted">
       <h1 class="text-2xl sm:text-3xl font-semibold mb-2">{postedName} is in.</h1>
-      <p class="text-[var(--color-fg-muted)] mb-6">We check every post before it goes live. You can follow it under My posts, and you’ll find your share link there once it’s approved.</p>
+      <p class="text-[var(--color-fg-muted)] mb-6">We’re checking your link now. Most posts go live within a few minutes, and your share link will be under My posts.</p>
       <div class="flex flex-wrap gap-3">
         <a href="/my-submissions" class={primary}>See my posts</a>
         <a href="/submit" class="px-5 py-2.5 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] text-sm font-medium hover:border-[var(--color-border-strong)] transition">Post another</a>
