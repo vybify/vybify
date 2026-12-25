@@ -2,7 +2,7 @@
   "vercel-labs/agent-browser": [
     {
       "date": "2026-12-25",
-      "stars": 56792
+      "stars": 56821
     }
   ],
   "reworkd/AgentGPT": [
@@ -14,13 +14,13 @@
   "Aider-AI/aider": [
     {
       "date": "2026-12-25",
-      "stars": 50599
+      "stars": 50603
     }
   ],
   "Significant-Gravitas/AutoGPT": [
     {
       "date": "2026-12-25",
-      "stars": 188714
+      "stars": 188723
     }
   ],
   "stackblitz/bolt.new": [
@@ -32,31 +32,31 @@
   "browser-use/browser-use": [
     {
       "date": "2026-12-25",
-      "stars": 124290
+      "stars": 124324
     }
   ],
   "anthropics/claude-code": [
     {
       "date": "2026-12-25",
-      "stars": 160352
+      "stars": 160409
     }
   ],
   "getAsterisk/claudia": [
     {
       "date": "2026-12-25",
-      "stars": 22502
+      "stars": 22500
     }
   ],
   "cline/cline": [
     {
       "date": "2026-12-25",
-      "stars": 72345
+      "stars": 72350
     }
   ],
   "getagentseal/codeburn": [
     {
       "date": "2026-12-25",
-      "stars": 12183
+      "stars": 12185
     }
   ],
   "sourcegraph/cody-public-snapshot": [
@@ -68,7 +68,7 @@
   "continuedev/continue": [
     {
       "date": "2026-12-25",
-      "stars": 36729
+      "stars": 36730
     }
   ],
   "olane-labs/copass-harness": [
@@ -80,7 +80,7 @@
   "crewAIInc/crewAI": [
     {
       "date": "2026-12-25",
-      "stars": 62228
+      "stars": 62249
     }
   ],
   "stitionai/devika": [
@@ -92,73 +92,73 @@
   "firecrawl/firecrawl": [
     {
       "date": "2026-12-25",
-      "stars": 223767
+      "stars": 223902
     }
   ],
   "block/goose": [
     {
       "date": "2026-12-25",
-      "stars": 58193
+      "stars": 58225
     }
   ],
   "AntonOsika/gpt-engineer": [
     {
       "date": "2026-12-25",
-      "stars": 54900
+      "stars": 54899
     }
   ],
   "Pythagora-io/gpt-pilot": [
     {
       "date": "2026-12-25",
-      "stars": 33608
+      "stars": 33610
     }
   ],
   "safishamsi/graphify": [
     {
       "date": "2026-12-25",
-      "stars": 164702
+      "stars": 164845
     }
   ],
   "langchain-ai/langchain": [
     {
       "date": "2026-12-25",
-      "stars": 151156
+      "stars": 151178
     }
   ],
   "geekan/MetaGPT": [
     {
       "date": "2026-12-25",
-      "stars": 71855
+      "stars": 71861
     }
   ],
   "OpenInterpreter/open-interpreter": [
     {
       "date": "2026-12-25",
-      "stars": 69124
+      "stars": 69122
     }
   ],
   "All-Hands-AI/OpenHands": [
     {
       "date": "2026-12-25",
-      "stars": 96300
+      "stars": 96348
     }
   ],
   "wandb/openui": [
     {
       "date": "2026-12-25",
-      "stars": 23090
+      "stars": 23093
     }
   ],
   "plandex-ai/plandex": [
     {
       "date": "2026-12-25",
-      "stars": 15937
+      "stars": 15938
     }
   ],
   "qodo-ai/pr-agent": [
     {
       "date": "2026-12-25",
-      "stars": 17264
+      "stars": 17269
     }
   ],
   "smallcloudai/refact": [
@@ -170,19 +170,19 @@
   "D4Vinci/Scrapling": [
     {
       "date": "2026-12-25",
-      "stars": 110490
+      "stars": 110532
     }
   ],
   "abi/screenshot-to-code": [
     {
       "date": "2026-12-25",
-      "stars": 81932
+      "stars": 81936
     }
   ],
   "shadcn-ui/ui": [
     {
       "date": "2026-12-25",
-      "stars": 131531
+      "stars": 131586
     }
   ],
   "smol-ai/developer": [
@@ -194,7 +194,7 @@
   "SWE-agent/SWE-agent": [
     {
       "date": "2026-12-25",
-      "stars": 21028
+      "stars": 21029
     }
   ],
   "sweepai/sweep": [
@@ -206,13 +206,13 @@
   "TabbyML/tabby": [
     {
       "date": "2026-12-25",
-      "stars": 33920
+      "stars": 33921
     }
   ],
   "zed-industries/zed": [
     {
       "date": "2026-12-25",
-      "stars": 97579
+      "stars": 97616
     }
   ],
   "aaron-he-zhu/seo-geo-claude-skills": [
@@ -224,7 +224,7 @@
   "addyosmani/web-quality-skills": [
     {
       "date": "2026-12-25",
-      "stars": 3362
+      "stars": 3368
     }
   ],
   "steipete/agent-rules": [
@@ -248,13 +248,13 @@
   "alchaincyf/huashu-design": [
     {
       "date": "2026-12-25",
-      "stars": 32810
+      "stars": 32828
     }
   ],
   "alchaincyf/nuwa-skill": [
     {
       "date": "2026-12-25",
-      "stars": 41189
+      "stars": 41232
     }
   ],
   "antfu/skills": [
@@ -266,61 +266,61 @@
   "anthropics/anthropic-cookbook": [
     {
       "date": "2026-12-25",
-      "stars": 56739
+      "stars": 56789
     }
   ],
   "anthropics/anthropic-quickstarts": [
     {
       "date": "2026-12-25",
-      "stars": 22831
+      "stars": 22841
     }
   ],
   "anthropics/skills": [
     {
       "date": "2026-12-25",
-      "stars": 211930
+      "stars": 212154
     }
   ],
   "arvindrk/extract-design-system": [
     {
       "date": "2026-12-25",
-      "stars": 425
+      "stars": 426
     }
   ],
   "avdlee/swiftui-agent-skill": [
     {
       "date": "2026-12-25",
-      "stars": 3995
+      "stars": 3996
     }
   ],
   "hesreallyhim/awesome-claude-code": [
     {
       "date": "2026-12-25",
-      "stars": 60700
+      "stars": 60724
     }
   ],
   "PatrickJS/awesome-cursorrules": [
     {
       "date": "2026-12-25",
-      "stars": 41274
+      "stars": 41276
     }
   ],
   "punkpeye/awesome-mcp-servers": [
     {
       "date": "2026-12-25",
-      "stars": 99566
+      "stars": 99577
     }
   ],
   "better-auth/skills": [
     {
       "date": "2026-12-25",
-      "stars": 238
+      "stars": 239
     }
   ],
   "callstackincubator/agent-skills": [
     {
       "date": "2026-12-25",
-      "stars": 1757
+      "stars": 1758
     }
   ],
   "ryoppippi/ccusage": [
@@ -338,25 +338,25 @@
   "musistudio/claude-code-router": [
     {
       "date": "2026-12-25",
-      "stars": 38705
+      "stars": 38711
     }
   ],
   "eyaltoledano/claude-task-master": [
     {
       "date": "2026-12-25",
-      "stars": 28665
+      "stars": 28667
     }
   ],
   "cloudflare/skills": [
     {
       "date": "2026-12-25",
-      "stars": 3776
+      "stars": 3783
     }
   ],
   "upstash/context7": [
     {
       "date": "2026-12-25",
-      "stars": 66925
+      "stars": 66948
     }
   ],
   "microsoft/github-copilot-for-azure": [
@@ -368,7 +368,7 @@
   "coreyhaines31/marketingskills": [
     {
       "date": "2026-12-25",
-      "stars": 68315
+      "stars": 68403
     }
   ],
   "currents-dev/playwright-best-practices-skill": [
@@ -386,37 +386,37 @@
   "dammyjay93/interface-design": [
     {
       "date": "2026-12-25",
-      "stars": 6252
+      "stars": 6254
     }
   ],
   "emilkowalski/skill": [
     {
       "date": "2026-12-25",
-      "stars": 67969
+      "stars": 68086
     }
   ],
   "expo/skills": [
     {
       "date": "2026-12-25",
-      "stars": 4458
+      "stars": 4459
     }
   ],
   "jlowin/fastmcp": [
     {
       "date": "2026-12-25",
-      "stars": 29112
+      "stars": 29118
     }
   ],
   "firebase/agent-skills": [
     {
       "date": "2026-12-25",
-      "stars": 560
+      "stars": 562
     }
   ],
   "firecrawl/cli": [
     {
       "date": "2026-12-25",
-      "stars": 721
+      "stars": 723
     }
   ],
   "firecrawl/skills": [
@@ -440,25 +440,25 @@
   "github/awesome-copilot": [
     {
       "date": "2026-12-25",
-      "stars": 42405
+      "stars": 42422
     }
   ],
   "google-gemini/gemini-skills": [
     {
       "date": "2026-12-25",
-      "stars": 8063
+      "stars": 8146
     }
   ],
   "google-labs-code/stitch-skills": [
     {
       "date": "2026-12-25",
-      "stars": 18937
+      "stars": 18974
     }
   ],
   "googleworkspace/cli": [
     {
       "date": "2026-12-25",
-      "stars": 32927
+      "stars": 32932
     }
   ],
   "halthelobster/proactive-agent": [
@@ -476,7 +476,7 @@
   "heygen-com/hyperframes": [
     {
       "date": "2026-12-25",
-      "stars": 113447
+      "stars": 113673
     }
   ],
   "hugmouse/skills": [
@@ -488,19 +488,19 @@
   "hyf0/vue-skills": [
     {
       "date": "2026-12-25",
-      "stars": 3487
+      "stars": 3490
     }
   ],
   "ibelick/ui-skills": [
     {
       "date": "2026-12-25",
-      "stars": 12670
+      "stars": 12687
     }
   ],
   "pbakaus/impeccable": [
     {
       "date": "2026-12-25",
-      "stars": 130631
+      "stars": 130815
     }
   ],
   "infsh-skills/skills": [
@@ -518,19 +518,19 @@
   "jeffallan/claude-skills": [
     {
       "date": "2026-12-25",
-      "stars": 12794
+      "stars": 12796
     }
   ],
   "jimliu/baoyu-skills": [
     {
       "date": "2026-12-25",
-      "stars": 28706
+      "stars": 28721
     }
   ],
   "juliusbrussee/caveman": [
     {
       "date": "2026-12-25",
-      "stars": 128621
+      "stars": 128705
     }
   ],
   "kadajett/agent-nestjs-skills": [
@@ -542,19 +542,19 @@
   "kepano/obsidian-skills": [
     {
       "date": "2026-12-25",
-      "stars": 59851
+      "stars": 59893
     }
   ],
   "larksuite/cli": [
     {
       "date": "2026-12-25",
-      "stars": 18482
+      "stars": 18487
     }
   ],
   "leonxlnx/taste-skill": [
     {
       "date": "2026-12-25",
-      "stars": 133291
+      "stars": 133467
     }
   ],
   "lllllllama/ai-paper-reproduction-skill": [
@@ -578,19 +578,19 @@
   "mattpocock/skills": [
     {
       "date": "2026-12-25",
-      "stars": 356969
+      "stars": 357310
     }
   ],
   "modelcontextprotocol/servers": [
     {
       "date": "2026-12-25",
-      "stars": 93153
+      "stars": 93172
     }
   ],
   "mem0ai/mem0": [
     {
       "date": "2026-12-25",
-      "stars": 70945
+      "stars": 70973
     }
   ],
   "microsoft/azure-skills": [
@@ -602,7 +602,7 @@
   "microsoft/playwright-cli": [
     {
       "date": "2026-12-25",
-      "stars": 16192
+      "stars": 16208
     }
   ],
   "neondatabase/agent-skills": [
@@ -614,43 +614,43 @@
   "nextlevelbuilder/ui-ux-pro-max-skill": [
     {
       "date": "2026-12-25",
-      "stars": 170196
+      "stars": 171226
     }
   ],
   "obra/superpowers": [
     {
       "date": "2026-12-25",
-      "stars": 343353
+      "stars": 343560
     }
   ],
   "op7418/humanizer-zh": [
     {
       "date": "2026-12-25",
-      "stars": 25555
+      "stars": 25588
     }
   ],
   "othmanadi/planning-with-files": [
     {
       "date": "2026-12-25",
-      "stars": 28782
+      "stars": 28793
     }
   ],
   "pexoai/pexo-skills": [
     {
       "date": "2026-12-25",
-      "stars": 847
+      "stars": 848
     }
   ],
   "microsoft/playwright-mcp": [
     {
       "date": "2026-12-25",
-      "stars": 41438
+      "stars": 41454
     }
   ],
   "remotion-dev/skills": [
     {
       "date": "2026-12-25",
-      "stars": 10195
+      "stars": 10227
     }
   ],
   "resciencelab/opc-skills": [
@@ -674,13 +674,13 @@
   "shadcn/ui": [
     {
       "date": "2026-12-25",
-      "stars": 131531
+      "stars": 131586
     }
   ],
   "sickn33/antigravity-awesome-skills": [
     {
       "date": "2026-12-25",
-      "stars": 54923
+      "stars": 55018
     }
   ],
   "sleekdotdesign/agent-skills": [
@@ -710,7 +710,7 @@
   "steipete/clawdis": [
     {
       "date": "2026-12-25",
-      "stars": 396751
+      "stars": 396781
     }
   ],
   "sugarforever/01coder-agent-skills": [
@@ -722,13 +722,13 @@
   "supabase/agent-skills": [
     {
       "date": "2026-12-25",
-      "stars": 3278
+      "stars": 3284
     }
   ],
   "SuperClaude-Org/SuperClaude_Framework": [
     {
       "date": "2026-12-25",
-      "stars": 24032
+      "stars": 24033
     }
   ],
   "tavily-ai/skills": [
@@ -740,7 +740,7 @@
   "twostraws/swiftui-agent-skill": [
     {
       "date": "2026-12-25",
-      "stars": 6821
+      "stars": 6823
     }
   ],
   "useai-pro/openclaw-skills-security": [
@@ -752,13 +752,13 @@
   "vercel-labs/agent-skills": [
     {
       "date": "2026-12-25",
-      "stars": 36335
+      "stars": 36355
     }
   ],
   "vercel/ai": [
     {
       "date": "2026-12-25",
-      "stars": 28725
+      "stars": 28730
     }
   ],
   "vercel-labs/next-skills": [
@@ -770,19 +770,19 @@
   "vercel-labs/skills": [
     {
       "date": "2026-12-25",
-      "stars": 44977
+      "stars": 45032
     }
   ],
   "vercel/turborepo": [
     {
       "date": "2026-12-25",
-      "stars": 31530
+      "stars": 31532
     }
   ],
   "wshobson/agents": [
     {
       "date": "2026-12-25",
-      "stars": 44097
+      "stars": 44108
     }
   ],
   "xixu-me/skills": [
