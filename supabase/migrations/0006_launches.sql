@@ -8,6 +8,11 @@ alter table public.submissions
   add column maker_name text,
   add column published_at timestamptz;
 
+-- Older submissions sometimes hold a full GitHub link; store it as owner/repo.
+update public.submissions
+  set github = regexp_replace(regexp_replace(btrim(github), '^https?://(www\.)?github\.com/', '', 'i'), '(\.git)?/*$', '')
+  where github ~* '^https?://(www\.)?github\.com/';
+
 alter table public.submissions
   add constraint submissions_name_len check (char_length(btrim(name)) between 1 and 80),
   add constraint submissions_tagline_set check (btrim(tagline) <> ''),
@@ -17,8 +22,9 @@ alter table public.submissions
   add constraint submissions_body_len check (body is null or char_length(body) <= 5000),
   add constraint submissions_install_len check (install is null or char_length(install) <= 500),
   add constraint submissions_maker_len check (maker_name is null or char_length(maker_name) <= 80),
+  -- The form allows 5 tags; this is looser because older submissions have more.
   add constraint submissions_lists_len check (
-    cardinality(tags) <= 8 and char_length(array_to_string(tags, ',')) <= 300
+    cardinality(tags) <= 30 and char_length(array_to_string(tags, ',')) <= 600
     and cardinality(built_with) <= 12 and char_length(array_to_string(built_with, ',')) <= 400
   );
 
