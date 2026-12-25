@@ -82,10 +82,11 @@ export function parseVote(model: string, text: string): Vote {
       }
       if (answer.verdict !== 'approve' && answer.verdict !== 'reject') break;
       const approve = answer.verdict === 'approve';
+      if (!approve && !SEVERITY.includes(answer.category)) throw new Error(`${model}: unknown category`);
       return {
         model,
         approve,
-        category: approve ? 'ok' : SEVERITY.includes(answer.category) ? answer.category : 'spam',
+        category: approve ? 'ok' : answer.category,
         reason: clip(String(answer.reason ?? ''), 300),
       };
     }
@@ -108,16 +109,23 @@ async function ask(ai: Ai, model: string, system: string, user: unknown): Promis
 }
 
 class Blocklisted extends Error {}
+/** Our side failed, so it says nothing about the post. */
+class CheckDown extends Error {}
 
 /** Cloudflare's public family filter answers 0.0.0.0 for known malware, phishing and adult sites. */
 async function refuseBlocklisted(host: string): Promise<void> {
-  const res = await fetch(`https://family.cloudflare-dns.com/dns-query?name=${encodeURIComponent(host)}&type=A`, {
-    headers: { Accept: 'application/dns-json' },
-    signal: AbortSignal.timeout(5000),
-  });
-  if (!res.ok) throw new Error(`blocklist lookup failed: ${res.status}`);
-  const { Answer = [] } = (await res.json()) as { Answer?: { data: string }[] };
-  if (Answer.some((a) => a.data === '0.0.0.0')) throw new Blocklisted(host);
+  let answers: { data: string }[];
+  try {
+    const res = await fetch(`https://family.cloudflare-dns.com/dns-query?name=${encodeURIComponent(host)}&type=A`, {
+      headers: { Accept: 'application/dns-json' },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) throw new Error(`status ${res.status}`);
+    answers = ((await res.json()) as { Answer?: { data: string }[] }).Answer ?? [];
+  } catch (err) {
+    throw new CheckDown(`blocklist lookup failed: ${err}`);
+  }
+  if (answers.some((a) => a.data === '0.0.0.0')) throw new Blocklisted(host);
 }
 
 const MAX_IMAGE = 3_000_000;
@@ -184,7 +192,7 @@ export async function reviewPost(ai: Ai, post: ReviewPost): Promise<ReviewResult
     page = await fetchPage(post.url, false, refuseBlocklisted);
   } catch (err) {
     if (err instanceof Blocklisted) return reject('unsafe', { blocklisted: err.message });
-    if (err instanceof Error && err.message.startsWith('blocklist lookup')) throw err;
+    if (err instanceof CheckDown) throw err;
     return { outcome: 'unreachable', category: 'unreachable', note: NOTES.unreachable, details: { problem: String(err) } };
   }
 
@@ -193,7 +201,7 @@ export async function reviewPost(ai: Ai, post: ReviewPost): Promise<ReviewResult
   // Strangers' text can't close our tags or crowd out the rules.
   const safe = (value: Record<string, unknown>) =>
     JSON.stringify(value, (_, v) => (typeof v === 'string' ? clip(v, 5000) : v), 1).replace(/</g, '‹');
-  const evidence = `<post>\n${safe({ ...shown, url: clip(post.url, 300), body: post.body && clip(post.body, 2500) })}\n</post>\n<page>\n${safe({
+  const evidence = `<post>\n${safe({ ...shown, url: clip(post.url, 300), body: post.body })}\n</post>\n<page>\n${safe({
     address: clip(page.url, 300),
     title: clip(meta.title ?? '', 300),
     description: clip(meta['og:description'] ?? meta.description ?? '', 600),

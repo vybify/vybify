@@ -204,9 +204,10 @@ begin
     end if;
   end loop;
 
-  -- 2. Act on them, including anything decided during a rehearsal.
+  -- 2. Act on them, including fresh decisions from a rehearsal.
   if cfg.mode = 'on' then
-    for j in select id from review.jobs where finished_at is not null and not applied order by id loop
+    for j in select id from review.jobs
+      where finished_at > now() - interval '1 day' and not applied order by id loop
       perform review.apply(j.id);
     end loop;
   end if;
@@ -223,12 +224,13 @@ begin
     ) last on true
     where case p.status
       when 'pending' then last.id is null
+        or (cfg.mode = 'on' and not last.applied and last.finished_at < now() - interval '1 day')
         or (last.outcome = 'error' and last.finished_at < now() - least(last.errors * last.errors * interval '5 minutes', interval '1 day'))
         or (last.outcome = 'unreachable' and last.applied and last.finished_at < now() - interval '4 hours')
       when 'approved' then cfg.mode = 'on' and (last.id is null or (last.finished_at is not null and
         last.finished_at < now() - case when last.outcome = 'approve' then interval '7 days' else interval '1 day' end))
       else false end
-    order by (p.status = 'approved'), last.finished_at nulls first, p.created_at
+    order by (p.status = 'approved'), greatest(p.created_at, last.finished_at)
     limit least(greatest(room, 0), 4)
   loop
     -- Rechecks only use quiet minutes, and leave most of the day's allowance for new posts.
@@ -246,6 +248,9 @@ begin
 end;
 $$;
 
+alter table review.settings enable row level security;
+alter table review.jobs enable row level security;
+alter table review.posts enable row level security;
 revoke all on all tables in schema review from public, anon, authenticated;
 revoke all on all functions in schema review from public, anon, authenticated;
 
