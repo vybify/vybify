@@ -8,9 +8,9 @@ on:
     - cron: '40 11 * * *'
   workflow_dispatch:
     inputs:
-      rechecks:
-        description: How many listings to recheck (empty for the usual number)
-        type: number
+      everything:
+        description: Recheck every listing now, for example after the rules change
+        type: boolean
 
 concurrency:
   group: grow-catalog
@@ -40,10 +40,11 @@ jobs:
           uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git@6fbea4d5f2500435ae0cd66ee9ca794d89afe927
           skillspector --version
 
-      - run: ${RECHECKS:+env RECHECKS_PER_RUN=$RECHECKS} node scripts/check-catalog.mjs report.json
+      - run: node scripts/check-catalog.mjs report.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          RECHECKS: ${{ inputs.rechecks }}
+          RECHECK_DAYS: ${{ inputs.everything && '0' || '7' }}
+          RECHECKS_PER_RUN: ${{ inputs.everything && '5000' || '250' }}
 
       - uses: actions/upload-artifact@v4
         with:

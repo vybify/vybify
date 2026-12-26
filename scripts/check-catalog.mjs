@@ -24,7 +24,7 @@ const TOKEN = process.env.GITHUB_TOKEN;
 if (!TOKEN) throw new Error('GITHUB_TOKEN is required');
 
 const NEW_PER_RUN = Number(process.env.NEW_PER_RUN ?? 40);
-const RECHECK_DAYS = 7;
+const RECHECK_DAYS = Number(process.env.RECHECK_DAYS ?? 7);
 const RETRY_DAYS = 30;
 const MIN_STARS = 100;
 const NEW_PER_REPO_PER_RUN = 3;
@@ -48,7 +48,7 @@ const checks = await readJson('src/data/checks.json');
 const passedOver = await readJson('src/data/passed-over.json');
 const listings = [...(await loadListings('skills')), ...(await loadListings('projects'))];
 // Enough for everything to come round weekly, with room for days that fall short.
-const RECHECKS_PER_RUN = Number(process.env.RECHECKS_PER_RUN ?? Math.max(200, Math.ceil(listings.length / 4)));
+const RECHECKS_PER_RUN = Math.max(Number(process.env.RECHECKS_PER_RUN ?? 200), Math.ceil(listings.length / 4));
 const slugs = new Set(listings.map((l) => l.id));
 const report = { date: today, added: [], checks: {}, passedOver: {} };
 
