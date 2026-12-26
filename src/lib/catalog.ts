@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { available, checkedOn } from './checks';
 
 export const SITE = 'https://vybify.com';
 
@@ -16,6 +16,8 @@ export interface CatalogEntry {
   github: string | null;
   vybify_url: string;
   added_at: string;
+  /** Day it last passed our checks (vybify.com/checked), or null for no badge. */
+  checked_on: string | null;
 }
 
 /** Trailing slash matches how Cloudflare serves prerendered pages (no redirect). */
@@ -34,7 +36,7 @@ export function loadCatalog(): Promise<CatalogEntry[]> {
 }
 
 async function buildCatalog(): Promise<CatalogEntry[]> {
-  const [projects, skills] = await Promise.all([getCollection('projects'), getCollection('skills')]);
+  const [projects, skills] = await Promise.all([available('projects'), available('skills')]);
   const entries: CatalogEntry[] = [
     ...projects.map((e) => ({
       id: `project:${e.id}`,
@@ -50,6 +52,7 @@ async function buildCatalog(): Promise<CatalogEntry[]> {
       github: e.data.github ?? null,
       vybify_url: pageUrl(`projects/${e.id}`),
       added_at: e.data.addedAt,
+      checked_on: checkedOn('project', e.id),
     })),
     ...skills.map((e) => ({
       id: `skill:${e.id}`,
@@ -65,6 +68,7 @@ async function buildCatalog(): Promise<CatalogEntry[]> {
       github: e.data.github ?? null,
       vybify_url: pageUrl(`skills/${e.id}`),
       added_at: e.data.addedAt,
+      checked_on: checkedOn('skill', e.id),
     })),
   ];
   return entries.sort((a, b) => a.id.localeCompare(b.id));

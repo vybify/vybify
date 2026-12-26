@@ -19,6 +19,8 @@ export interface Launch {
   image_url: string | null;
   maker_name: string | null;
   published_at: string;
+  /** When it passed its latest automatic review, or null if it didn't. */
+  checked_at: string | null;
 }
 
 export const launchPath = (slug: string) => `/launches/${encodeURIComponent(slug)}`;
@@ -46,6 +48,11 @@ export async function listLaunches(supabase: SupabaseClient, limit = 60): Promis
   return data as Launch[];
 }
 
+/** Live posts are reviewed again every week. A posted skill gets no badge: that review doesn't scan its files. */
+export function launchCheckedOn(l: Pick<Launch, 'checked_at' | 'type'>): string | null {
+  return l.type === 'project' && l.checked_at && Date.now() - Date.parse(l.checked_at) < 30 * 86_400_000 ? l.checked_at.slice(0, 10) : null;
+}
+
 export function toCatalogEntry(l: Launch): CatalogEntry {
   return {
     id: `launch:${l.slug}`,
@@ -61,6 +68,7 @@ export function toCatalogEntry(l: Launch): CatalogEntry {
     github: l.github,
     vybify_url: `${SITE}${launchPath(l.slug)}`,
     added_at: l.published_at.slice(0, 10),
+    checked_on: launchCheckedOn(l),
   };
 }
 

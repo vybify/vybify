@@ -1,13 +1,16 @@
 import type { APIRoute } from 'astro';
 import { loadCatalog, pageUrl, SITE } from '../lib/catalog';
+import { getCollection } from 'astro:content';
 
 export const prerender = true;
 
 export const GET: APIRoute = async () => {
-  const entries = await loadCatalog();
+  // Skills with nothing but a tagline are kept out of Google (see skills/[slug].astro).
+  const thin = new Set((await getCollection('skills')).filter((e) => !e.body?.trim()).map((e) => `skill:${e.id}`));
+  const entries = (await loadCatalog()).filter((e) => !thin.has(e.id));
   const urls = [
     `${SITE}/`,
-    ...['browse', 'projects', 'skills', 'starter'].map(pageUrl),
+    ...['browse', 'projects', 'skills', 'starter', 'checked'].map(pageUrl),
     ...entries.map((e) => e.vybify_url),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

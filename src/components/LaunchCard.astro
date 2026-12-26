@@ -1,20 +1,23 @@
 ---
 import type { Launch } from '../lib/launches';
-import { launchImage, launchPath } from '../lib/launches';
+import { launchCheckedOn, launchImage, launchPath } from '../lib/launches';
 import LaunchImage from './LaunchImage.astro';
+import CheckedBadge from './CheckedBadge.astro';
 
 interface Props {
   launch: Launch;
 }
 const { launch } = Astro.props;
+const checked = launchCheckedOn(launch);
 const builtWith = launch.built_with.slice(0, 2).join(', ');
 ---
 
 <article class="group relative overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] transition hover:border-[var(--color-border-strong)] hover:shadow-sm">
   <LaunchImage name={launch.name} image={launchImage(launch)} />
   <div class="p-4">
-    <h3 class="font-semibold truncate group-hover:text-[var(--color-accent)] transition">
-      <a href={launchPath(launch.slug)} class="after:absolute after:inset-0">{launch.name}</a>
+    <h3 class="flex items-center gap-1.5 font-semibold group-hover:text-[var(--color-accent)] transition">
+      <a href={launchPath(launch.slug)} class="truncate after:absolute after:inset-0">{launch.name}</a>
+      {checked && <CheckedBadge on={checked} small />}
     </h3>
     <p class="mt-1 text-sm text-[var(--color-fg-muted)] leading-snug line-clamp-2 min-h-[2.75em]">{launch.tagline}</p>
     <p class="mt-3 text-xs text-[var(--color-fg-muted)] truncate">

@@ -1,13 +1,13 @@
 ---
 export const prerender = true;
-import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Card from '../../components/Card.astro';
 import { withStars } from '../../lib/github';
+import { available } from '../../lib/checks';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  const skills = await getCollection('skills');
+  const projects = await available('projects');
+  const skills = await available('skills');
   const tags = new Set<string>();
   for (const e of [...projects, ...skills]) {
     for (const t of e.data.tags) tags.add(t.toLowerCase());
@@ -16,8 +16,8 @@ export async function getStaticPaths() {
 }
 
 const { tag } = Astro.params;
-const projects = (await withStars(await getCollection('projects'))).map((e) => ({ ...e, _type: 'project' as const }));
-const skills = (await withStars(await getCollection('skills'))).map((e) => ({ ...e, _type: 'skill' as const }));
+const projects = (await withStars(await available('projects'))).map((e) => ({ ...e, _type: 'project' as const }));
+const skills = (await withStars(await available('skills'))).map((e) => ({ ...e, _type: 'skill' as const }));
 
 const matches = [...projects, ...skills]
   .filter((e) => e.data.tags.map((t: string) => t.toLowerCase()).includes(tag!))

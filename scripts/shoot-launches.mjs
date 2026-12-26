@@ -80,14 +80,32 @@ async function capture(context, url) {
   if (/just a moment|attention required|access denied|verify you are human/i.test(await page.title())) throw new Error('blocked by a robot check');
   if (repo) await page.addStyleTag({ content: 'body{margin:0!important;background:#fff!important}img{width:1200px!important;height:630px!important;object-fit:cover}' });
   else await page.evaluate(hideCookieBanners);
-  // Never show something from inside the machine this runs on.
-  const { protocol, hostname } = new URL(page.url());
-  if (!/^https?:$/.test(protocol) || !/\.[a-z][a-z0-9-]+$/.test(hostname)) throw new Error('led to a private address');
-  const image = await page.screenshot({ type: 'jpeg', quality: 72, timeout: 15_000 });
+  const { hostname } = new URL(page.url());
+  await settledPicture(page);
+  // Closes most welcome popups.
+  await page.keyboard.press('Escape');
+  if (!repo) await page.evaluate(hidePopups);
+  const image = await settledPicture(page, 3);
+  // Never show something from inside the machine this runs on, or a site we were sent on to.
+  const end = new URL(page.url());
+  if (!/^https?:$/.test(end.protocol) || !/\.[a-z][a-z0-9-]+$/.test(end.hostname) || end.hostname !== hostname) throw new Error('led somewhere else');
   // An empty page squeezes down to almost nothing.
   if (image.length < 9_000) throw new Error('page came out blank');
   if (image.length > MAX_BYTES) throw new Error('picture too big');
   return image;
+}
+
+/** Many sites open with an intro. Wait until nothing has moved for 3 seconds, or take the last one if it never stops. */
+async function settledPicture(page, tries = 7) {
+  const take = () => page.screenshot({ type: 'jpeg', quality: 72, timeout: 15_000 });
+  let last = await take();
+  for (let i = 0, still = 0; i < tries && still < 2; i++) {
+    await page.waitForTimeout(1_500);
+    const next = await take();
+    still = next.equals(last) ? still + 1 : 0;
+    last = next;
+  }
+  return last;
 }
 
 /** A page can freeze its own tab, and some browser calls would then wait forever. */
@@ -102,6 +120,20 @@ function hideCookieBanners() {
   for (const el of document.querySelectorAll('body *')) {
     const { position } = getComputedStyle(el);
     if ((position === 'fixed' || position === 'sticky') && /cookie|consent/i.test(el.textContent ?? '') && (el.textContent ?? '').length < 1500) {
+      el.style.setProperty('display', 'none', 'important');
+    }
+  }
+}
+
+/** Runs in the page. Hides what floats over it, as long as there is a real page underneath. */
+function hidePopups() {
+  if (!document.body) return;
+  const all = document.body.innerText.length;
+  for (const el of document.querySelectorAll('body *')) {
+    const { position, zIndex } = getComputedStyle(el);
+    const { width, height } = el.getBoundingClientRect();
+    const covers = position === 'fixed' && Number(zIndex) > 0 && width >= innerWidth * 0.95 && height >= innerHeight * 0.95;
+    if ((covers || el.matches('[role="dialog"], dialog[open]')) && all - (el.innerText ?? '').length > 300) {
       el.style.setProperty('display', 'none', 'important');
     }
   }

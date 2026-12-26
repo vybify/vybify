@@ -1,71 +1,60 @@
-<!-- Shared upvote hydration script — include on any page with .vyb-upvote buttons -->
+<!-- Upvote buttons. Include on any page with .vyb-upvote buttons. After adding cards, dispatch 'vyb:cards'. -->
 <script>
-  const allBtns = document.querySelectorAll<HTMLButtonElement>('.vyb-upvote');
-  if (allBtns.length > 0) {
-    const entries = new Set<string>();
-    allBtns.forEach((btn) => {
-      const t = btn.dataset.entryType;
-      const s = btn.dataset.entrySlug;
-      if (t && s) entries.add(`${t}:${s}`);
-    });
+  const ON = ['border-[var(--color-accent)]', 'text-[var(--color-accent)]', 'bg-[var(--color-accent-soft)]'];
+  const OFF = ['text-[var(--color-fg-muted)]', 'border-[var(--color-border)]', 'bg-[var(--color-bg)]'];
+  const keyOf = (btn: HTMLElement) => `${btn.dataset.entryType}:${btn.dataset.entrySlug}`;
+  const known = new Map<string, { count: number; voted: boolean }>();
 
-    fetch(`/api/upvote-counts?entries=${[...entries].join(',')}`)
-      .then((r) => r.json())
-      .then(({ counts, voted }: { counts: Record<string, number>; voted: string[] }) => {
-        const votedSet = new Set(voted);
-        allBtns.forEach((btn) => {
-          const key = `${btn.dataset.entryType}:${btn.dataset.entrySlug}`;
-          const countEl = btn.querySelector('.vyb-upvote-count');
-          if (countEl) countEl.textContent = String(counts[key] ?? 0);
-          if (votedSet.has(key)) {
-            btn.classList.add('border-[var(--color-accent)]', 'text-[var(--color-accent)]', 'bg-[var(--color-accent-soft)]');
-            btn.classList.remove('text-[var(--color-fg-muted)]', 'border-[var(--color-border)]', 'bg-[var(--color-bg)]');
-            btn.dataset.voted = 'true';
-          }
-        });
-      })
-      .catch(() => {});
+  const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('.vyb-upvote')];
 
-    allBtns.forEach((btn) => {
-      btn.addEventListener('click', async (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const entryType = btn.dataset.entryType;
-        const entrySlug = btn.dataset.entrySlug;
-        if (!entryType || !entrySlug) return;
-
-        try {
-          const res = await fetch('/api/upvote', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ entry_type: entryType, entry_slug: entrySlug }),
-          });
-          if (res.status === 401) {
-            window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
-            return;
-          }
-          const { upvoted, count } = await res.json();
-          const countEl = btn.querySelector('.vyb-upvote-count');
-          if (countEl) countEl.textContent = String(count);
-
-          // Update all buttons for same entry (card + detail page might both exist)
-          document.querySelectorAll<HTMLButtonElement>(
-            `.vyb-upvote[data-entry-type="${entryType}"][data-entry-slug="${entrySlug}"]`
-          ).forEach((b) => {
-            const c = b.querySelector('.vyb-upvote-count');
-            if (c) c.textContent = String(count);
-            if (upvoted) {
-              b.classList.add('border-[var(--color-accent)]', 'text-[var(--color-accent)]', 'bg-[var(--color-accent-soft)]');
-              b.classList.remove('text-[var(--color-fg-muted)]', 'border-[var(--color-border)]', 'bg-[var(--color-bg)]');
-              b.dataset.voted = 'true';
-            } else {
-              b.classList.remove('border-[var(--color-accent)]', 'text-[var(--color-accent)]', 'bg-[var(--color-accent-soft)]');
-              b.classList.add('text-[var(--color-fg-muted)]', 'border-[var(--color-border)]', 'bg-[var(--color-bg)]');
-              b.dataset.voted = 'false';
-            }
-          });
-        } catch {}
-      });
-    });
+  function paint() {
+    for (const btn of buttons()) {
+      const state = known.get(keyOf(btn));
+      if (!state) continue;
+      btn.querySelector('.vyb-upvote-count')!.textContent = String(state.count);
+      for (const c of ON) btn.classList.toggle(c, state.voted);
+      for (const c of OFF) btn.classList.toggle(c, !state.voted);
+      btn.setAttribute('aria-pressed', String(state.voted));
+    }
   }
+
+  async function refresh() {
+    paint();
+    const missing = [...new Set(buttons().map(keyOf))].filter((key) => !known.has(key));
+    // In small groups, so the address never gets too long.
+    for (let i = 0; i < missing.length; i += 50) {
+      const group = missing.slice(i, i + 50);
+      try {
+        const res = await fetch(`/api/upvote-counts?entries=${encodeURIComponent(group.join(','))}`);
+        const { counts, voted }: { counts: Record<string, number>; voted: string[] } = await res.json();
+        // A vote cast while this was loading is newer than what came back.
+        for (const key of group) if (!known.has(key)) known.set(key, { count: counts[key] ?? 0, voted: voted.includes(key) });
+      } catch {}
+    }
+    paint();
+  }
+
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('.vyb-upvote');
+    if (!btn) return;
+    e.preventDefault();
+    try {
+      const res = await fetch('/api/upvote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ entry_type: btn.dataset.entryType, entry_slug: btn.dataset.entrySlug }),
+      });
+      if (res.status === 401) {
+        window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
+        return;
+      }
+      if (!res.ok) return;
+      const { upvoted, count } = await res.json();
+      known.set(keyOf(btn), { count, voted: upvoted });
+      paint();
+    } catch {}
+  });
+
+  document.addEventListener('vyb:cards', refresh);
+  refresh();
 </script>

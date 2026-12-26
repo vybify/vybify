@@ -5,17 +5,19 @@ import Layout from '../../layouts/Layout.astro';
 import Card from '../../components/Card.astro';
 import ClaimButton from '../../components/ClaimButton.astro';
 import UpvoteScript from '../../components/UpvoteScript.astro';
+import CheckedBadge from '../../components/CheckedBadge.astro';
+import { available, checkedOn, checkOf, formatDay, isGone } from '../../lib/checks';
 import { withStars, formatStars, formatDelta } from '../../lib/github';
 
 export async function getStaticPaths() {
   const allProjects = await withStars(await getCollection('projects'));
-  const allSkills = await withStars(await getCollection('skills'));
+  const allSkills = await withStars(await available('skills'));
 
   return allProjects.map((entry) => ({
     params: { slug: entry.id },
     props: {
       entry,
-      siblings: allProjects.filter((e) => e.id !== entry.id),
+      siblings: allProjects.filter((e) => e.id !== entry.id && !isGone('project', e.id)),
       otherType: allSkills,
     },
   }));
@@ -38,9 +40,12 @@ const related = [...siblings, ...otherType]
   .map((x) => x.e);
 
 const deltaStr = formatDelta(delta7d);
+const checked = checkedOn('project', entry.id);
+const check = checkOf('project', entry.id);
+const gone = isGone('project', entry.id);
 ---
 
-<Layout title={`${data.name} · vybify`} description={data.tagline}>
+<Layout title={`${data.name} · vybify`} description={data.tagline} noindex={gone}>
   <a href="/projects" class="inline-flex items-center gap-1.5 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-accent)] transition mb-6">
     <span aria-hidden="true">←</span> All projects
   </a>
@@ -58,6 +63,12 @@ const deltaStr = formatDelta(delta7d);
 
       <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-2">{data.name}</h1>
       <p class="text-lg text-[var(--color-fg-muted)] max-w-2xl leading-relaxed">{data.tagline}</p>
+      {checked && <p class="mt-4"><CheckedBadge on={checked} /></p>}
+      {gone && check && (
+        <p class="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          This project is no longer where its author published it. We last looked on {formatDay(check.on)}.
+        </p>
+      )}
 
       <div class="flex gap-2 mt-5">
         <a

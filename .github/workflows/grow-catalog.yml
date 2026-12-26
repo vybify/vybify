@@ -1,0 +1,89 @@
+name: Grow catalog
+
+# Rechecks listings and adds new skills that pass. See "Checked by Vybify" in CLAUDE.md.
+# The first job downloads and scans strangers' code, so it can't write to the repo.
+
+on:
+  schedule:
+    - cron: '40 11 * * *'
+  workflow_dispatch:
+    inputs:
+      rechecks:
+        description: How many listings to recheck (empty for the usual number)
+        type: number
+
+concurrency:
+  group: grow-catalog
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm ci --ignore-scripts
+
+      - name: Install the scanner
+        run: |
+          pipx install uv
+          uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git@6fbea4d5f2500435ae0cd66ee9ca794d89afe927
+          skillspector --version
+
+      - run: ${RECHECKS:+env RECHECKS_PER_RUN=$RECHECKS} node scripts/check-catalog.mjs report.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RECHECKS: ${{ inputs.rechecks }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report.json
+          retention-days: 7
+
+  save:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Kept away from the repo folder: only the values that pass validation get in.
+      - uses: actions/download-artifact@v4
+        with:
+          name: report
+          path: ${{ runner.temp }}/report
+
+      - run: node scripts/apply-catalog.mjs "$RUNNER_TEMP/report/report.json"
+
+      - name: Make sure the site still builds
+        run: npm ci && npm run build
+
+      - name: Save
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/content/skills src/data/checks.json src/data/passed-over.json src/data/github-stars.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'data: check listings and add new skills'
+          git pull --rebase origin main
+          git push
+          curl -fsS --retry 5 --retry-all-errors -X POST "$DEPLOY_HOOK_URL"
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}

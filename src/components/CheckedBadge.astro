@@ -1,0 +1,23 @@
+---
+import { formatDay } from '../lib/checks';
+
+interface Props {
+  /** Day of the last pass. */
+  on: string;
+  /** Icon only, for cards. */
+  small?: boolean;
+}
+const { on, small = false } = Astro.props;
+const label = `Checked by Vybify on ${formatDay(on)}`;
+---
+
+{small ? (
+  <span class="vyb-checked inline-flex shrink-0 text-[var(--color-positive)]" title={label} role="img" aria-label={label}>
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" /><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </span>
+) : (
+  <a href="/checked" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 py-1 pl-1.5 pr-3 text-sm font-medium text-emerald-800 hover:border-emerald-400 transition">
+    <svg width="18" height="18" viewBox="0 0 24 24" class="text-[var(--color-positive)]" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" /><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    <span>Checked by Vybify <span class="font-normal">· {formatDay(on)}</span></span>
+  </a>
+)}

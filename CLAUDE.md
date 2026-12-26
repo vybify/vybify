@@ -57,9 +57,8 @@ Confirm with the user before running:
   flakes). Both run; Cloudflare dedupes.
 - Daily 07:00 UTC: `.github/workflows/refresh-stars.yml` commits
   fresh star counts and triggers a deploy.
-- Sundays 09:00 UTC: `.github/workflows/ingest-skills-sh.yml` runs
-  `scripts/ingest-skills-sh.mjs` to scrape the top of skills.sh and
-  open a PR with new candidates.
+- Daily 11:40 UTC: `.github/workflows/grow-catalog.yml` rechecks listings and
+  adds new skills. See "Checked by Vybify" below.
 
 ### Content shape
 - **Projects** live in `src/content/projects/*.md` — finished products
@@ -88,6 +87,20 @@ Confirm with the user before running:
   The maker's picture is only used until ours exists. To retake one, delete its entry in
   `src/data/launch-shots.json`. Sites that block robots are retried weekly.
 - Launch text is written by strangers. Show it as plain text, never as HTML.
+
+### Checked by Vybify
+- `scripts/check-catalog.mjs` reads skill names from the skills.sh sitemap, gets the
+  facts from GitHub, and scans each skill with NVIDIA SkillSpector. It has no write
+  access. `scripts/apply-catalog.mjs` validates its report, then saves new skills,
+  `src/data/checks.json` (results) and `src/data/passed-over.json` (don't look again
+  for 30 days). Never edit those two files by hand.
+- The rules are public at `/checked`. Change that page whenever the rules change, and
+  never claim more than the scripts really check.
+- Use `available()` from `src/lib/checks.ts` for any list of listings. It leaves out
+  things that no longer exist. Their pages stay up with a notice.
+- Skill pages with no body text are kept out of Google. Writing an original body for
+  one (what it does, when to use it, what to watch for) puts it back in.
+- skills.sh asks robots to stay out of `/api/` and `/search`. Don't use them.
 
 ### Detail page URLs
 - `/projects/<slug>` — slug = filename without extension

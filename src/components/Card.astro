@@ -1,5 +1,8 @@
 ---
-import { formatStars, formatDelta } from '../lib/github';
+import { formatStars, formatDelta } from '../lib/format';
+import { badgeClass } from '../lib/badge-colors';
+import CheckedBadge from './CheckedBadge.astro';
+import { checkedOn } from '../lib/checks';
 import UpvoteScript from './UpvoteScript.astro';
 
 interface Props {
@@ -7,7 +10,7 @@ interface Props {
   name: string;
   tagline: string;
   href: string;
-  url: string;
+  url?: string;
   github?: string;
   author?: string;
   tags: string[];
@@ -17,68 +20,61 @@ interface Props {
   featured?: boolean;
   entryType?: 'project' | 'skill';
   entrySlug?: string;
+  /** Day it last passed our checks. Looked up when left out. */
+  checked?: string | null;
 }
 
 const { name, tagline, href, author, tags, stars, delta7d, badge, featured, entryType, entrySlug } = Astro.props;
+const checked = Astro.props.checked ?? (entryType && entrySlug ? checkedOn(entryType, entrySlug) : null);
 const deltaLabel = formatDelta(delta7d ?? null);
 const starsStr = formatStars(stars);
 
-const badgeColors: Record<string, string> = {
-  'Skill': 'bg-emerald-50 text-emerald-700',
-  'MCP': 'bg-purple-50 text-purple-700',
-  'Cursor': 'bg-sky-50 text-sky-700',
-  'GPT': 'bg-teal-50 text-teal-700',
-  'Agent': 'bg-orange-50 text-orange-700',
-  'IDE': 'bg-indigo-50 text-indigo-700',
-  'CLI': 'bg-slate-100 text-slate-700',
-  'Framework': 'bg-amber-50 text-amber-700',
-  'Automation': 'bg-rose-50 text-rose-700',
-  'Browser': 'bg-cyan-50 text-cyan-700',
-};
-const badgeClass = badge ? (badgeColors[badge] ?? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)]') : '';
 ---
 
 <article
+  data-part="card"
   class:list={[
     'group relative bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl px-5 py-4 transition',
     'hover:border-[var(--color-border-strong)] hover:shadow-sm',
     featured ? 'ring-1 ring-[var(--color-accent)]/20' : '',
   ]}
 >
-  <a href={href} class="absolute inset-0 rounded-xl" aria-label={name}></a>
+  <a data-part="link" href={href} class="absolute inset-0 rounded-xl" aria-label={name}></a>
 
   <div class="relative pointer-events-none flex items-start justify-between gap-4">
     <div class="min-w-0 flex-1">
       <div class="flex items-center gap-2 flex-wrap">
-        <h3 class="text-[17px] font-semibold text-[var(--color-fg)] group-hover:text-[var(--color-accent)] transition truncate">
+        <h3 data-part="name" class="text-[17px] font-semibold text-[var(--color-fg)] group-hover:text-[var(--color-accent)] transition truncate">
           {name}
         </h3>
+        {checked && <CheckedBadge on={checked} small />}
         {badge && (
-          <span class={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium uppercase tracking-wide ${badgeClass}`}>
+          <span data-part="badge" class={badgeClass(badge)}>
             {badge}
           </span>
         )}
         {featured && (
-          <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium uppercase tracking-wide bg-yellow-50 text-yellow-700 border border-yellow-200">
+          <span data-part="featured" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium uppercase tracking-wide bg-yellow-50 text-yellow-700 border border-yellow-200">
             Featured
           </span>
         )}
       </div>
 
-      <p class="mt-1 text-sm text-[var(--color-fg-muted)] leading-snug line-clamp-2">
+      <p data-part="tagline" class="mt-1 text-sm text-[var(--color-fg-muted)] leading-snug line-clamp-2">
         {tagline}
       </p>
 
       <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[var(--color-fg-muted)]">
         {author && (
           <>
-            <a href={`/author/${encodeURIComponent(author.toLowerCase())}`} class="pointer-events-auto hover:text-[var(--color-accent)] transition">{author}</a>
-            <span class="text-[var(--color-fg-faint)]" aria-hidden="true">·</span>
+            <a data-part="author" href={`/author/${encodeURIComponent(author.toLowerCase())}`} class="pointer-events-auto hover:text-[var(--color-accent)] transition">{author}</a>
+            <span data-part="dot" class="text-[var(--color-fg-faint)]" aria-hidden="true">·</span>
           </>
         )}
         <div class="relative pointer-events-auto flex flex-wrap gap-1.5">
           {tags.slice(0, 4).map((tag) => (
             <a
+              data-part="tag"
               href={`/tag/${encodeURIComponent(tag.toLowerCase())}`}
               class="inline-flex items-center px-1.5 py-0.5 rounded bg-[var(--color-bg)] text-[var(--color-fg-muted)] hover:bg-[var(--color-accent-soft)] hover:text-[var(--color-accent)] transition"
             >
@@ -94,10 +90,10 @@ const badgeClass = badge ? (badgeColors[badge] ?? 'bg-[var(--color-accent-soft)]
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="text-[var(--color-fg-faint)]">
           <path d="M12 2l2.9 6.9L22 10l-5.5 4.8L18 22l-6-3.6L6 22l1.5-7.2L2 10l7.1-1.1L12 2z" />
         </svg>
-        <span>{starsStr}</span>
+        <span data-part="stars">{starsStr}</span>
       </div>
       {deltaLabel && (
-        <div class="text-xs text-[var(--color-positive)] tnum">
+        <div data-part="delta" class="text-xs text-[var(--color-positive)] tnum">
           {deltaLabel} 7d
         </div>
       )}

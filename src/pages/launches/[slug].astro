@@ -1,10 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CheckedBadge from '../../components/CheckedBadge.astro';
 import LaunchImage from '../../components/LaunchImage.astro';
 import CopyableCommand from '../../components/CopyableCommand.astro';
 import UpvoteScript from '../../components/UpvoteScript.astro';
 import type { Launch } from '../../lib/launches';
-import { launchImage, launchPath, launchVoteSlug } from '../../lib/launches';
+import { launchCheckedOn, launchImage, launchPath, launchVoteSlug } from '../../lib/launches';
 import { SITE } from '../../lib/catalog';
 
 const { data, error } = await Astro.locals.supabase
@@ -20,6 +21,7 @@ if (!data) return new Response('We couldn’t find that launch.', { status: 404 
 
 const launch = data as Launch;
 const pageUrl = `${SITE}${launchPath(launch.slug)}`;
+const checked = launchCheckedOn(launch);
 const picture = launchImage(launch);
 // Social sites need the full address.
 const fullPicture = picture && URL.canParse(picture, SITE) ? new URL(picture, SITE).href : undefined;
@@ -55,6 +57,7 @@ const structuredData = {
     <p class="mt-3 text-sm text-[var(--color-fg-muted)]">
       {launch.maker_name && <>Made by <span class="font-medium text-[var(--color-fg)]">{launch.maker_name}</span> · </>}{posted}
     </p>
+    {checked && <p class="mt-4"><CheckedBadge on={checked} /></p>}
 
     <div class="mt-6 flex flex-wrap items-center gap-2">
       <a href={launch.url} target="_blank" rel="noopener ugc nofollow" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[var(--color-accent)] text-white text-sm font-medium hover:bg-[var(--color-accent-hover)] transition">

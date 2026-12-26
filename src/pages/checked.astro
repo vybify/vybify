@@ -1,0 +1,47 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+import CheckedBadge from '../components/CheckedBadge.astro';
+import { available, checkedOn } from '../lib/checks';
+
+const skills = await available('skills');
+const passed = skills.filter((e) => checkedOn('skill', e.id)).length;
+const today = new Date().toISOString().slice(0, 10);
+---
+
+<Layout
+  title="What “Checked by Vybify” means"
+  description="How Vybify checks AI agent skills and projects before giving them a badge, how often it checks again, and what the badge doesn’t cover."
+>
+  <article class="max-w-2xl">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">What “Checked by Vybify” means</h1>
+    <p class="mt-4"><CheckedBadge on={today} /></p>
+    <p class="mt-4 text-lg text-[var(--color-fg-muted)]">
+      A skill can tell your AI agent to run commands on your computer. The badge means a listing passed our checks, and the date is the last time it did.
+    </p>
+
+    <h2 class="mt-10 text-xl font-semibold">Skills</h2>
+    <ul class="mt-3 list-disc pl-5 space-y-2">
+      <li>The source is public on GitHub, and its owner hasn’t archived it.</li>
+      <li>The skill is really there, so the install command has something to install.</li>
+      <li>A security scan of everything the command installs comes back low risk. We use <a class="text-[var(--color-accent)] hover:underline" href="https://github.com/NVIDIA/skillspector" rel="noopener">SkillSpector</a>, NVIDIA’s open source scanner, and its own cutoff for low risk.</li>
+    </ul>
+    <p class="mt-3">{passed} of the {skills.length} skills listed here have the badge today. New skills we find ourselves need it to be listed at all. Skills posted by their makers are reviewed for spam, but we don’t scan their files yet, so they have no badge.</p>
+
+    <h2 class="mt-10 text-xl font-semibold">Projects</h2>
+    <ul class="mt-3 list-disc pl-5 space-y-2">
+      <li>The project’s site loads for our robot, at the address we list. Some good sites turn robots away, so they don’t get the badge.</li>
+      <li>Projects posted by their makers are also checked against a list of dangerous sites, and AI reviewers look for spam and unsafe content.</li>
+    </ul>
+
+    <h2 class="mt-10 text-xl font-semibold">How often</h2>
+    <p class="mt-3">About once a week. A listing that stops passing loses its badge. If a skill disappears from its source, or a project’s site stays down for a week, we stop recommending it.</p>
+
+    <h2 class="mt-10 text-xl font-semibold">What it doesn’t mean</h2>
+    <p class="mt-3">The checks are automatic, and no scan catches everything. The badge isn’t a promise that something is safe or good. Authors can also change a skill after we check it. Read the source before you install, especially if the skill runs scripts.</p>
+    <p class="mt-3">No badge isn’t an accusation either. The scanner is strict, and it flags some well-made skills because they do powerful things.</p>
+
+    <h2 class="mt-10 text-xl font-semibold">For AI agents</h2>
+    <p class="mt-3">Every result from our <a class="text-[var(--color-accent)] hover:underline" href="/llms.txt">agent connection and catalog</a> has a <code class="font-mono text-sm">checked_on</code> date, or null if it has no badge. Searches can be limited to checked listings with <code class="font-mono text-sm">checked_only</code>.</p>
+  </article>
+</Layout>

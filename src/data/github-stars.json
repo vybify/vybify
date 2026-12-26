@@ -538,5 +538,13 @@
   "xixu-me/skills": {
     "stars": 78,
     "fetchedAt": 1798208908599
+  },
+  "emilkowalski/skills": {
+    "stars": 68286,
+    "fetchedAt": 1798283499597
+  },
+  "google/agents-cli": {
+    "stars": 6645,
+    "fetchedAt": 1798283499597
   }
 }

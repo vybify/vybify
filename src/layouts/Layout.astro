@@ -6,6 +6,8 @@ interface Props {
   description?: string;
   image?: string;
   structuredData?: Record<string, unknown>;
+  /** Keep this page out of Google. */
+  noindex?: boolean;
 }
 
 const {
@@ -13,6 +15,7 @@ const {
   description = 'Find apps, games and tools people built with AI, and post your own.',
   image,
   structuredData,
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://vybify.com').href;
@@ -28,6 +31,7 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

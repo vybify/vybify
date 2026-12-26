@@ -10,15 +10,18 @@ export const GET: APIRoute = async () => {
   const entries = await loadCatalog();
   const projects = entries.filter((e) => e.type === 'project');
   const skills = entries.length - projects.length;
+  const checked = entries.filter((e) => e.type === 'skill' && e.checked_on).length;
   const text = `# Vybify
 
 > A directory of ${projects.length} vibe-coded projects and ${skills} skills and resources for AI coding agents.
 
 Listings are third-party work. Review a skill's source before installing it.
 
+${checked} skills currently carry a "Checked by Vybify" badge: their source is public, they are still installable, and an NVIDIA SkillSpector scan came back low risk. Checks repeat about once a week. [How we check](${SITE}/checked/)
+
 ## For agents
 
-- [MCP server](${SITE}/mcp): Streamable HTTP, no sign-in. Tools: search_vybify, get_entry
+- [MCP server](${SITE}/mcp): Streamable HTTP, no sign-in. Tools: search_vybify (checked_only limits it to checked listings), get_entry
 - [Full catalog](${SITE}/api/v1/catalog.json): every listing as JSON, including install commands
 
 ## Browse

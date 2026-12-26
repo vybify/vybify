@@ -1,12 +1,12 @@
 ---
 export const prerender = true;
-import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
 import { withStars } from '../lib/github';
+import { available } from '../lib/checks';
 
-const allSkills = await withStars(await getCollection('skills'));
-const allProjects = await withStars(await getCollection('projects'));
+const allSkills = await withStars(await available('skills'));
+const allProjects = await withStars(await available('projects'));
 
 const starterSkills = allSkills
   .filter((e) => e.data.starter)

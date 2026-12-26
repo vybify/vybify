@@ -1,119 +1,22 @@
 ---
-import { getCollection } from 'astro:content';
 import Card from './Card.astro';
-import { withStars } from '../lib/github';
+import { type BrowseType, browseItems } from '../lib/browse';
 
 interface Props {
-  type?: 'all' | 'project' | 'skill';
-  showHeader?: boolean;
+  type?: BrowseType;
 }
 
-const { type = 'all', showHeader = true } = Astro.props;
-
-const projectsRaw = await withStars(await getCollection('projects'));
-const skillsRaw = await withStars(await getCollection('skills'));
-
-const kindBadge: Record<string, string | undefined> = {
-  'mcp-server': 'MCP',
-  'claude-code-skill': 'Skill',
-  'cursor-rule': 'Cursor',
-  'custom-gpt': 'GPT',
-  other: undefined,
-};
-
-const tagBadgeMap: [string[], string][] = [
-  [['agent', 'autonomous'], 'Agent'],
-  [['ide', 'editor', 'vscode', 'jetbrains'], 'IDE'],
-  [['cli'], 'CLI'],
-  [['framework', 'sdk', 'library'], 'Framework'],
-  [['mcp'], 'MCP'],
-  [['automation'], 'Automation'],
-  [['browser'], 'Browser'],
-];
-
-function projectBadge(tags: string[]): string | undefined {
-  const lower = new Set(tags.map((t) => t.toLowerCase()));
-  for (const [keys, label] of tagBadgeMap) {
-    if (keys.some((k) => lower.has(k))) return label;
-  }
-  return undefined;
-}
-
-type EntryRow = {
-  _type: 'project' | 'skill';
-  _id: string;
-  data: any;
-  stars: number | null;
-  delta7d: number | null;
-  badge?: string;
-};
-
-const projects: EntryRow[] = projectsRaw.map((e) => ({
-  _type: 'project',
-  _id: `p-${e.id}`,
-  data: e.data,
-  stars: e.stars,
-  delta7d: e.delta7d,
-  badge: projectBadge(e.data.tags ?? []),
-}));
-
-const skills: EntryRow[] = skillsRaw.map((e) => ({
-  _type: 'skill',
-  _id: `s-${e.id}`,
-  data: e.data,
-  stars: e.stars,
-  delta7d: e.delta7d,
-  badge: kindBadge[e.data.kind],
-}));
-
-let entries: EntryRow[] = [];
-if (type === 'all' || type === 'project') entries.push(...projects);
-if (type === 'all' || type === 'skill') entries.push(...skills);
-
-// Default sort: stars desc
-entries.sort((a, b) => (b.stars ?? -1) - (a.stars ?? -1));
+const { type = 'all' } = Astro.props;
+const PAGE = 48;
+const entries = await browseItems(type);
 
 // Tag frequency for the chip row
-const tagCounts: Record<string, number> = {};
-for (const e of entries) {
-  for (const t of e.data.tags ?? []) {
-    const key = t.toLowerCase();
-    tagCounts[key] = (tagCounts[key] ?? 0) + 1;
-  }
-}
-const topTags = Object.entries(tagCounts)
-  .sort((a, b) => b[1] - a[1])
-  .map(([t]) => t)
-  .slice(0, 18);
-
-// Hot score: rewards velocity relative to size + recency
-// Formula: (delta7d / ln(stars + 2)) * recencyBoost
-// recencyBoost: entries added in last 14 days get 2x, last 30 get 1.5x
-function computeHotScore(e: EntryRow): number {
-  const delta = e.delta7d ?? 0;
-  const stars = e.stars ?? 0;
-  if (delta <= 0 && stars <= 0) return 0;
-  const velocity = delta / Math.log(stars + 2);
-  const addedMs = new Date(e.data.addedAt).getTime();
-  const ageMs = Date.now() - addedMs;
-  const ageDays = ageMs / 86400000;
-  const recencyBoost = ageDays <= 14 ? 2 : ageDays <= 30 ? 1.5 : 1;
-  return velocity * recencyBoost;
-}
-
-// Search index payload
-const searchIndex = entries.map((e) => ({
-  i: e._id,
-  n: e.data.name,
-  t: e.data.tagline,
-  tags: (e.data.tags ?? []).map((x: string) => x.toLowerCase()),
-  bw: e.data.builtWith ?? [],
-  author: e.data.author ?? '',
-}));
+const tagCounts = new Map<string, number>();
+for (const e of entries) for (const t of e.g) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+const topTags = [...tagCounts].sort((a, b) => b[1] - a[1]).map(([t]) => t).slice(0, 18);
 ---
 
-<section class="vyb-search" data-default-type={type}>
-  {showHeader && (
+<section class="vyb-search" data-default-type={type} data-page={PAGE}>
     <div class="mb-6">
       <div class="relative">
         <svg
@@ -152,6 +55,11 @@ const searchIndex = entries.map((e) => ({
           <button data-sort="alpha" class="px-3 py-1.5 rounded-md text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] transition">A–Z</button>
         </div>
 
+        <label class="inline-flex items-center gap-2 px-3 py-2 text-sm bg-[var(--color-card)] border border-[var(--color-border)] rounded-lg cursor-pointer">
+          <input id="vyb-checked-only" type="checkbox" class="accent-[var(--color-positive)]" />
+          Checked only
+        </label>
+
         <span class="ml-auto text-sm text-[var(--color-fg-muted)] tnum">
           <span id="vyb-count">{entries.length}</span> results
         </span>
@@ -170,42 +78,29 @@ const searchIndex = entries.map((e) => ({
         </div>
       )}
     </div>
-  )}
 
   <div id="vyb-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-    {entries.map((e) => {
-      const detailHref = `/${e._type === 'project' ? 'projects' : 'skills'}/${e._id.slice(2)}`;
-      return (
-        <div
-          class="vyb-card"
-          data-id={e._id}
-          data-type={e._type}
-          data-stars={e.stars ?? -1}
-          data-delta={e.delta7d ?? 0}
-          data-hot={computeHotScore(e).toFixed(4)}
-          data-added={e.data.addedAt}
-          data-name={e.data.name.toLowerCase()}
-          data-tags={(e.data.tags ?? []).map((t: string) => t.toLowerCase()).join('|')}
-          data-installable={e._type === 'skill' && e.data.install ? 'yes' : 'no'}
-        >
-          <Card
-            name={e.data.name}
-            tagline={e.data.tagline}
-            href={detailHref}
-            url={e.data.url}
-            github={e.data.github}
-            author={e.data.author}
-            tags={e.data.tags ?? []}
-            stars={e.stars}
-            delta7d={e.delta7d}
-            badge={e.badge}
-            featured={e.data.featured}
-            entryType={e._type}
-            entrySlug={e._id.slice(2)}
-          />
-        </div>
-      );
-    })}
+    {entries.slice(0, PAGE).map((e) => (
+      <div class="vyb-card">
+        <Card
+          name={e.n}
+          tagline={e.t}
+          href={`/${e.i[0] === 'p' ? 'projects' : 'skills'}/${e.i.slice(2)}`}
+          author={e.a || undefined}
+          tags={e.g}
+          stars={e.s}
+          delta7d={e.d}
+          badge={e.b}
+          featured={!!e.f}
+          entryType={e.i[0] === 'p' ? 'project' : 'skill'}
+          entrySlug={e.i.slice(2)}
+        />
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-6 text-center">
+    <button id="vyb-more" type="button" hidden={entries.length <= PAGE} class="px-5 py-2.5 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-card)] text-sm font-medium hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition">Show more</button>
   </div>
 
   <p id="vyb-empty" class="hidden text-center text-[var(--color-fg-muted)] py-16">
@@ -213,167 +108,207 @@ const searchIndex = entries.map((e) => ({
   </p>
 </section>
 
-<script type="application/json" id="vyb-data" set:html={JSON.stringify(searchIndex)} />
+<!-- Cards after the first page are built from this one, so a card only has one design. -->
+<template id="vyb-card-template">
+  <div class="vyb-card">
+    <Card name="name" tagline="tagline" href="/" author="author" tags={['tag']} stars={0} delta7d={1} badge="Skill" featured entryType="skill" entrySlug="slug" checked="2026-01-01" />
+  </div>
+</template>
 
 <script>
   import Fuse from 'fuse.js';
+  import type { BrowseItem } from '../lib/browse';
+  import { badgeClass } from '../lib/badge-colors';
+  import { formatDelta, formatStars } from '../lib/format';
 
-  const root = document.querySelector('.vyb-search') as HTMLElement | null;
-  const dataNode = document.getElementById('vyb-data');
-  if (!root || !dataNode) {
-    // No-op if the component didn't render
-  } else {
-    const data = JSON.parse(dataNode.textContent || '[]');
-    const fuse = new Fuse(data, {
-      keys: [
-        { name: 'n', weight: 2 },
-        { name: 't', weight: 1 },
-        { name: 'tags', weight: 1.5 },
-        { name: 'bw', weight: 1 },
-        { name: 'author', weight: 0.5 },
-      ],
-      threshold: 0.4,
-      ignoreLocation: true,
-      minMatchCharLength: 2,
-    });
+  type Sort = 'stars' | 'hot' | 'rising' | 'recent' | 'alpha';
 
+  const root = document.querySelector<HTMLElement>('.vyb-search');
+  if (root) {
+    const type = root.dataset.defaultType!;
+    const page = Number(root.dataset.page);
     const grid = document.getElementById('vyb-grid')!;
-    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.vyb-card'));
+    const template = document.getElementById('vyb-card-template') as HTMLTemplateElement;
+    const more = document.getElementById('vyb-more') as HTMLButtonElement;
     const countEl = document.getElementById('vyb-count')!;
     const emptyEl = document.getElementById('vyb-empty')!;
+    const input = document.getElementById('vyb-q') as HTMLInputElement;
+    const checkedOnly = document.getElementById('vyb-checked-only') as HTMLInputElement;
 
-    let activeType: 'all' | 'project' | 'skill' =
-      (root.dataset.defaultType as any) || 'all';
+    let activeType = type;
+    let activeSort: Sort = 'stars';
+    let shown = page;
     const activeTags = new Set<string>();
-    let activeSort: 'stars' | 'hot' | 'rising' | 'recent' | 'alpha' = 'stars';
-    let activeQuery = '';
+
+    let loading: Promise<{ items: BrowseItem[]; fuse: Fuse<BrowseItem> }> | undefined;
+    const load = () =>
+      (loading ??= fetch(`/browse-data/${type}.json`)
+        .then((res) => {
+          if (!res.ok) throw new Error(`status ${res.status}`);
+          return res.json();
+        })
+        .then((items: BrowseItem[]) => ({
+          items,
+          fuse: new Fuse(items, {
+            keys: [
+              { name: 'n', weight: 2 },
+              { name: 'g', weight: 1.5 },
+              { name: 't', weight: 1 },
+              { name: 'w', weight: 1 },
+              { name: 'a', weight: 0.5 },
+            ],
+            threshold: 0.4,
+            ignoreLocation: true,
+            minMatchCharLength: 2,
+          }),
+        }))
+        .catch((err) => {
+          loading = undefined;
+          throw err;
+        }));
+
+    const compare: Record<Sort, (a: BrowseItem, b: BrowseItem) => number> = {
+      stars: (a, b) => (b.s ?? -1) - (a.s ?? -1),
+      hot: (a, b) => b.h - a.h || b.d - a.d || (b.s ?? -1) - (a.s ?? -1),
+      rising: (a, b) => b.d - a.d || (b.s ?? -1) - (a.s ?? -1),
+      recent: (a, b) => b.on.localeCompare(a.on) || (b.s ?? -1) - (a.s ?? -1),
+      alpha: (a, b) => a.n.localeCompare(b.n),
+    };
+
+    function card(e: BrowseItem): Node {
+      const node = template.content.cloneNode(true) as DocumentFragment;
+      const $ = <T extends HTMLElement>(part: string) => node.querySelector<T>(`[data-part="${part}"]`)!;
+      const link = $<HTMLAnchorElement>('link');
+      link.href = `/${e.i[0] === 'p' ? 'projects' : 'skills'}/${encodeURIComponent(e.i.slice(2))}`;
+      link.setAttribute('aria-label', e.n);
+      $('name').textContent = e.n;
+      $('tagline').textContent = e.t;
+      if (e.b) {
+        $('badge').textContent = e.b;
+        $('badge').className = badgeClass(e.b);
+      } else $('badge').remove();
+      if (!e.f) {
+        $('featured').remove();
+        $('card').classList.remove('ring-1', 'ring-[var(--color-accent)]/20');
+      }
+      const check = node.querySelector<HTMLElement>('.vyb-checked')!;
+      if (e.c) {
+        check.title = `Checked by Vybify on ${e.c}`;
+        check.setAttribute('aria-label', check.title);
+      } else check.remove();
+      if (e.a) {
+        $<HTMLAnchorElement>('author').href = `/author/${encodeURIComponent(e.a.toLowerCase())}`;
+        $('author').textContent = e.a;
+      } else {
+        $('author').remove();
+        $('dot').remove();
+      }
+      const tag = $<HTMLAnchorElement>('tag');
+      tag.replaceWith(...e.g.slice(0, 4).map((t) => {
+        const a = tag.cloneNode() as HTMLAnchorElement;
+        a.href = `/tag/${encodeURIComponent(t)}`;
+        a.textContent = t;
+        return a;
+      }));
+      $('stars').textContent = formatStars(e.s);
+      const delta = formatDelta(e.d);
+      if (delta) $('delta').textContent = `${delta} 7d`;
+      else $('delta').remove();
+      const vote = node.querySelector<HTMLElement>('.vyb-upvote')!;
+      vote.dataset.entryType = e.i[0] === 'p' ? 'project' : 'skill';
+      vote.dataset.entrySlug = e.i.slice(2);
+      vote.setAttribute('aria-label', `Upvote ${e.n}`);
+      return node;
+    }
+
+    let latest = 0;
+    async function update() {
+      const turn = ++latest;
+      let data;
+      try {
+        data = await load();
+      } catch {
+        if (turn !== latest) return;
+        // Old results under a new filter would be wrong.
+        grid.replaceChildren();
+        countEl.textContent = '0';
+        more.hidden = true;
+        emptyEl.textContent = 'Search couldn’t load. Refresh to try again.';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      if (turn !== latest) return;
+      const query = input.value.trim();
+      const found = (query.length >= 2 ? data.fuse.search(query).map((m) => m.item) : [...data.items]).filter((e) =>
+        (activeType === 'all' || (activeType === 'project' ? e.i[0] === 'p' : e.i[0] === 's' && (type === 'skill' || e.x))) &&
+        (!checkedOnly.checked || e.c) &&
+        [...activeTags].every((t) => e.g.includes(t)));
+      // A search on the default sort shows the best matches first.
+      if (query.length < 2 || activeSort !== 'stars') found.sort(compare[activeSort]);
+      grid.replaceChildren(...found.slice(0, shown).map(card));
+      countEl.textContent = String(found.length);
+      emptyEl.textContent = 'No matches. Try a different search.';
+      emptyEl.classList.toggle('hidden', found.length > 0);
+      more.hidden = found.length <= shown;
+      document.dispatchEvent(new Event('vyb:cards'));
+    }
+    const restart = () => {
+      shown = page;
+      update();
+    };
 
     function setActive(group: string, value: string) {
-      root.querySelectorAll<HTMLElement>(`.${group} button`).forEach((btn) => {
-        const v = (btn.dataset[group.replace('vyb-', '')] || '') as string;
-        const isActive = v === value;
-        btn.dataset.active = isActive ? 'true' : 'false';
-        if (isActive) {
-          btn.classList.add('bg-[var(--color-bg)]', 'text-[var(--color-fg)]', 'font-medium');
-          btn.classList.remove('text-[var(--color-fg-muted)]');
-        } else {
-          btn.classList.remove('bg-[var(--color-bg)]', 'text-[var(--color-fg)]', 'font-medium');
-          btn.classList.add('text-[var(--color-fg-muted)]');
-        }
+      root!.querySelectorAll<HTMLElement>(`.${group} button`).forEach((btn) => {
+        const on = btn.dataset[group.replace('vyb-', '')] === value;
+        btn.setAttribute('aria-selected', String(on));
+        btn.classList.toggle('bg-[var(--color-bg)]', on);
+        btn.classList.toggle('text-[var(--color-fg)]', on);
+        btn.classList.toggle('font-medium', on);
+        btn.classList.toggle('text-[var(--color-fg-muted)]', !on);
       });
     }
 
-    function applySort() {
-      const visible = cards.filter((c) => !c.hidden);
-      visible.sort((a, b) => {
-        const sa = +a.dataset.stars!, sb = +b.dataset.stars!;
-        const da = +a.dataset.delta!, db = +b.dataset.delta!;
-        const ha = +a.dataset.hot!, hb = +b.dataset.hot!;
-        const aa = a.dataset.added!, ab = b.dataset.added!;
-        const na = a.dataset.name!, nb = b.dataset.name!;
-        switch (activeSort) {
-          case 'stars': return sb - sa;
-          case 'hot': return hb - ha || db - da || sb - sa;
-          case 'rising': return db - da || sb - sa;
-          case 'recent': return ab.localeCompare(aa) || sb - sa;
-          case 'alpha': return na.localeCompare(nb);
-        }
-      });
-      visible.forEach((c) => grid.appendChild(c));
-    }
-
-    function applyFilter() {
-      let allowed: Set<string> | null = null;
-      if (activeQuery.trim().length >= 2) {
-        const matches = fuse.search(activeQuery.trim());
-        allowed = new Set(matches.map((m: any) => m.item.i));
-      }
-
-      let count = 0;
-      for (const card of cards) {
-        const id = card.dataset.id!;
-        const t = card.dataset.type!;
-        const tags = (card.dataset.tags || '').split('|').filter(Boolean);
-
-        let visible = allowed === null ? true : allowed.has(id);
-        if (activeType !== 'all' && t !== activeType) visible = false;
-        // Skills filter additionally narrows to entries with an install command
-        if (activeType === 'skill' && card.dataset.installable !== 'yes') visible = false;
-        if (activeTags.size > 0) {
-          for (const wanted of activeTags) {
-            if (!tags.includes(wanted)) {
-              visible = false;
-              break;
-            }
-          }
-        }
-
-        card.hidden = !visible;
-        if (visible) count++;
-      }
-
-      countEl.textContent = String(count);
-      emptyEl.classList.toggle('hidden', count > 0);
-      applySort();
-    }
-
-    // Search input
-    const input = document.getElementById('vyb-q') as HTMLInputElement | null;
-    input?.addEventListener('input', (e) => {
-      activeQuery = (e.target as HTMLInputElement).value;
-      applyFilter();
+    input.addEventListener('focus', () => load().catch(() => {}), { once: true });
+    input.addEventListener('input', restart);
+    checkedOnly.addEventListener('change', restart);
+    more.addEventListener('click', () => {
+      shown += page;
+      update();
     });
-
-    // Type pills
-    root.querySelectorAll<HTMLButtonElement>('.vyb-type button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeType = btn.dataset.type as any;
-        setActive('vyb-type', activeType);
-        applyFilter();
-      });
-    });
-
-    // Sort pills
-    root.querySelectorAll<HTMLButtonElement>('.vyb-sort button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeSort = btn.dataset.sort as any;
-        setActive('vyb-sort', activeSort);
-        applyFilter();
-      });
-    });
-
-    // Tag chips
-    root.querySelectorAll<HTMLButtonElement>('.vyb-tags button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const t = btn.dataset.tag!;
-        if (activeTags.has(t)) {
-          activeTags.delete(t);
-          btn.classList.remove('bg-[var(--color-accent-soft)]', 'text-[var(--color-accent)]', 'border-[var(--color-accent)]/40');
-          btn.classList.add('bg-[var(--color-card)]', 'text-[var(--color-fg-muted)]', 'border-[var(--color-border)]');
-        } else {
-          activeTags.add(t);
-          btn.classList.add('bg-[var(--color-accent-soft)]', 'text-[var(--color-accent)]', 'border-[var(--color-accent)]/40');
-          btn.classList.remove('bg-[var(--color-card)]', 'text-[var(--color-fg-muted)]', 'border-[var(--color-border)]');
-        }
-        applyFilter();
-      });
-    });
+    root.querySelectorAll<HTMLButtonElement>('.vyb-type button').forEach((btn) => btn.addEventListener('click', () => {
+      activeType = btn.dataset.type!;
+      setActive('vyb-type', activeType);
+      restart();
+    }));
+    root.querySelectorAll<HTMLButtonElement>('.vyb-sort button').forEach((btn) => btn.addEventListener('click', () => {
+      activeSort = btn.dataset.sort as Sort;
+      setActive('vyb-sort', activeSort);
+      restart();
+    }));
+    root.querySelectorAll<HTMLButtonElement>('.vyb-tags button').forEach((btn) => btn.addEventListener('click', () => {
+      const t = btn.dataset.tag!;
+      const on = !activeTags.delete(t);
+      if (on) activeTags.add(t);
+      btn.setAttribute('aria-pressed', String(on));
+      for (const c of ['bg-[var(--color-accent-soft)]', 'text-[var(--color-accent)]', 'border-[var(--color-accent)]/40']) btn.classList.toggle(c, on);
+      for (const c of ['bg-[var(--color-card)]', 'text-[var(--color-fg-muted)]', 'border-[var(--color-border)]']) btn.classList.toggle(c, !on);
+      restart();
+    }));
 
     // Keyboard shortcut: '/' focuses search
     document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName ?? '')) {
         e.preventDefault();
-        input?.focus();
+        input.focus();
       }
     });
 
-    // Initial active state
     setActive('vyb-type', activeType);
     setActive('vyb-sort', activeSort);
 
     // Auto-focus search if arrived via ?search=1
     if (new URLSearchParams(window.location.search).has('search')) {
-      input?.focus();
+      input.focus();
       history.replaceState(null, '', window.location.pathname);
     }
   }

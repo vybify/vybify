@@ -6,17 +6,19 @@ import Card from '../../components/Card.astro';
 import ClaimButton from '../../components/ClaimButton.astro';
 import CopyableCommand from '../../components/CopyableCommand.astro';
 import UpvoteScript from '../../components/UpvoteScript.astro';
+import CheckedBadge from '../../components/CheckedBadge.astro';
+import { available, checkedOn, checkOf, formatDay, isGone } from '../../lib/checks';
 import { withStars, formatStars, formatDelta } from '../../lib/github';
 
 export async function getStaticPaths() {
   const allSkills = await withStars(await getCollection('skills'));
-  const allProjects = await withStars(await getCollection('projects'));
+  const allProjects = await withStars(await available('projects'));
 
   return allSkills.map((entry) => ({
     params: { slug: entry.id },
     props: {
       entry,
-      siblings: allSkills.filter((e) => e.id !== entry.id),
+      siblings: allSkills.filter((e) => e.id !== entry.id && !isGone('skill', e.id)),
       otherType: allProjects,
     },
   }));
@@ -39,6 +41,9 @@ const related = [...siblings, ...otherType]
   .map((x) => x.e);
 
 const deltaStr = formatDelta(delta7d);
+const checked = checkedOn('skill', entry.id);
+const check = checkOf('skill', entry.id);
+const gone = isGone('skill', entry.id);
 
 const kindLabel: Record<string, string> = {
   'claude-code-skill': 'Claude Code skill',
@@ -49,7 +54,8 @@ const kindLabel: Record<string, string> = {
 };
 ---
 
-<Layout title={`${data.name} · vybify`} description={data.tagline}>
+{/* A page with only a line of text is no use in a search result yet. */}
+<Layout title={`${data.name} · vybify`} description={data.tagline} noindex={!hasBody || gone}>
   <a href="/skills" class="inline-flex items-center gap-1.5 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-accent)] transition mb-6">
     <span aria-hidden="true">←</span> All skills
   </a>
@@ -67,6 +73,12 @@ const kindLabel: Record<string, string> = {
 
       <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-2">{data.name}</h1>
       <p class="text-lg text-[var(--color-fg-muted)] max-w-2xl leading-relaxed">{data.tagline}</p>
+      {checked && <p class="mt-4"><CheckedBadge on={checked} /></p>}
+      {gone && check && (
+        <p class="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          This skill is no longer where its author published it. We last looked on {formatDay(check.on)}.
+        </p>
+      )}
 
       <div class="flex gap-2 mt-5">
         <a
@@ -96,7 +108,7 @@ const kindLabel: Record<string, string> = {
       </div>
     </div>
 
-    {data.install && (
+    {data.install && !gone && (
       <div class="mt-6">
         <CopyableCommand command={data.install} label="Install" entryType="skill" entrySlug={entry.id} />
       </div>
@@ -164,6 +176,21 @@ const kindLabel: Record<string, string> = {
 
     <ClaimButton entryType="skill" entrySlug={entry.id} />
   </article>
+
+  {checked && check?.commit && (
+    <section class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-6 sm:p-8 mb-8">
+      <h2 class="text-lg font-semibold mb-3">What we checked</h2>
+      <ul class="space-y-2 text-[var(--color-fg-soft)]">
+        <li>The skill is in its public GitHub source, so the install command has something to install.</li>
+        <li>NVIDIA’s SkillSpector scan of its files came back low risk.</li>
+        <li>{check.scripts ? 'It includes scripts that can run on your computer. Read them before you install.' : 'We found no scripts in it. It’s written instructions for your agent.'}</li>
+        {check.license && <li>License: {check.license}</li>}
+      </ul>
+      <p class="mt-4 text-sm text-[var(--color-fg-muted)]">
+        Checked {formatDay(check.on)}, <a href={`https://github.com/${data.github}/tree/${check.commit}`} rel="noopener" class="text-[var(--color-accent)] hover:underline">this version of the source</a>. An automatic check can miss things. <a href="/checked" class="text-[var(--color-accent)] hover:underline">How we check</a>
+      </p>
+    </section>
+  )}
 
   {hasBody && Content && (
     <section class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-6 sm:p-8 mb-8">

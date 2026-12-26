@@ -1,5 +1,6 @@
 ---
 import CardCompact from './CardCompact.astro';
+import { checkedOn } from '../lib/checks';
 
 interface Entry {
   _type: 'project' | 'skill';
@@ -54,6 +55,7 @@ const { title, subtitle, viewAllHref, entries, layout = 'single' } = Astro.props
           delta7d={e.delta7d}
           badge={e.badge}
           featured={e.data.featured}
+          checked={checkedOn(e._type, e._id.slice(2))}
         />
       );
     })}

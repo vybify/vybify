@@ -1,10 +1,10 @@
 ---
 export const prerender = true;
-import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import CategoryRow from '../components/CategoryRow.astro';
 import LatestLaunches from '../components/LatestLaunches.astro';
 import { withStars } from '../lib/github';
+import { available } from '../lib/checks';
 
 const kindBadge: Record<string, string | undefined> = {
   'mcp-server': 'MCP',
@@ -33,8 +33,8 @@ function projectBadge(tags: string[]): string | undefined {
   return undefined;
 }
 
-const projectsRaw = await withStars(await getCollection('projects'));
-const skillsRaw = await withStars(await getCollection('skills'));
+const projectsRaw = await withStars(await available('projects'));
+const skillsRaw = await withStars(await available('skills'));
 
 const projects = projectsRaw.map((e) => ({
   _type: 'project' as const,
@@ -139,6 +139,8 @@ const topSkills = skills
   <CategoryRow title="Skills for your agent" subtitle="Add-ons for Claude Code, Cursor and others" viewAllHref="/skills" entries={topSkills} />
 
   <p class="mt-12 text-[var(--color-fg-muted)]">
+    We check listings about once a week. <a href="/checked" class="text-[var(--color-accent)] hover:underline">See what the green tick means</a>.
+    
     Looking for something specific? <a href="/browse?search=1" class="text-[var(--color-accent)] hover:underline">Search all {all.length} listings</a>
   </p>
 </Layout>

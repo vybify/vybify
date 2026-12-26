@@ -1,9 +1,9 @@
 ---
 export const prerender = true;
-import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Card from '../../components/Card.astro';
 import { withStars } from '../../lib/github';
+import { available } from '../../lib/checks';
 
 const kindBadge: Record<string, string | undefined> = {
   'mcp-server': 'MCP', 'claude-code-skill': 'Skill', 'cursor-rule': 'Cursor', 'custom-gpt': 'GPT', other: undefined,
@@ -22,8 +22,8 @@ function projectBadge(tags: string[]): string | undefined {
 }
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  const skills = await getCollection('skills');
+  const projects = await available('projects');
+  const skills = await available('skills');
   const authors = new Set<string>();
   for (const e of [...projects, ...skills]) {
     if (e.data.author) authors.add(e.data.author.toLowerCase());
@@ -32,8 +32,8 @@ export async function getStaticPaths() {
 }
 
 const { author } = Astro.params;
-const projects = (await withStars(await getCollection('projects'))).map((e) => ({ ...e, _type: 'project' as const }));
-const skills = (await withStars(await getCollection('skills'))).map((e) => ({ ...e, _type: 'skill' as const }));
+const projects = (await withStars(await available('projects'))).map((e) => ({ ...e, _type: 'project' as const }));
+const skills = (await withStars(await available('skills'))).map((e) => ({ ...e, _type: 'skill' as const }));
 
 const matches = [...projects, ...skills]
   .filter((e) => e.data.author?.toLowerCase() === author)
