@@ -1,0 +1,90 @@
+{
+  "agent-skills-hub": {
+    "url": "https://agentskillshub.dev/",
+    "failed": "2026-12-26"
+  },
+  "ai-anime-generator": {
+    "url": "https://ai-anime.io/",
+    "v": "d8ed5d24"
+  },
+  "car-customizer": {
+    "url": "https://car-customizer.online/",
+    "v": "9667a606"
+  },
+  "caricature-maker": {
+    "url": "https://caricature-maker.online/",
+    "v": "cf8b54f4"
+  },
+  "dnd-map-maker": {
+    "url": "https://dndmapmaker.com/",
+    "v": "5a5471eb"
+  },
+  "faceless-reels-ai": {
+    "url": "https://facelessreels-ai.com/",
+    "v": "d3dc041f"
+  },
+  "hol-guard": {
+    "url": "https://hol.org/guard",
+    "v": "258f233a"
+  },
+  "honey-i-shrunk-the-ai": {
+    "url": "https://github.com/Green-PT/honey-for-devs",
+    "v": "8c12b136"
+  },
+  "image3d": {
+    "url": "https://image3d.io/",
+    "failed": "2026-12-26"
+  },
+  "lut-generator": {
+    "url": "https://ailutgenerator.online/",
+    "v": "2b90715f"
+  },
+  "marketingskills": {
+    "url": "https://marketing-skills.com",
+    "v": "b4f88278"
+  },
+  "motion-control-ai": {
+    "url": "https://motioncontrolai.online/",
+    "v": "096c4f0a"
+  },
+  "mystylelens": {
+    "url": "https://mystylelens.com/",
+    "v": "711a579e"
+  },
+  "onehop": {
+    "url": "https://onehop.ai",
+    "v": "80930cfe"
+  },
+  "prepgo": {
+    "url": "https://prepgo.com/",
+    "v": "b3ea5912"
+  },
+  "realistic-ai-image-generator": {
+    "url": "https://realisticaiimagegenerator.online/",
+    "v": "780f7abe"
+  },
+  "repoforai-mcp": {
+    "url": "https://repoforai.com/developers",
+    "v": "ec8e4211"
+  },
+  "routemux": {
+    "url": "https://routemux.com",
+    "v": "24e53b7c"
+  },
+  "scientific-figure-ai": {
+    "url": "https://scientificfigureai.com/",
+    "v": "1bfad7c9"
+  },
+  "studyx": {
+    "url": "https://studyx.ai/",
+    "v": "94967e8f"
+  },
+  "stylelatex": {
+    "url": "https://stylelatex.com/",
+    "v": "75b8fbf6"
+  },
+  "teachquill": {
+    "url": "https://teachquill.com/",
+    "v": "9399f329"
+  }
+}

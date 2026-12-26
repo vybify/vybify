@@ -1,0 +1,90 @@
+name: Launch pictures
+
+# Takes a picture of each new launch and stores it with the site.
+# The first job opens strangers' sites, so it can't write to the repo.
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: launch-shots
+
+permissions: {}
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.66.1
+
+      - run: node scripts/shoot-launches.mjs
+
+      - run: mkdir out && cp -R public/shots out/shots && cp src/data/launch-shots.json out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: out
+          retention-days: 3
+
+  save:
+    needs: shoot
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      # Kept away from the repo folder until checked: a tampered file could take over git.
+      - uses: actions/download-artifact@v4
+        with:
+          name: shots
+          path: ${{ runner.temp }}/shots
+
+      - name: Accept only small JPEGs and a well-formed list
+        run: |
+          cd "$RUNNER_TEMP/shots"
+          mkdir -p shots
+          bad=$(find . -mindepth 1 ! -path ./shots ! \( -type f \( -path ./launch-shots.json -o -regex '\./shots/[a-z0-9-]+\.jpg' \) -size -1200 \))
+          # One test per line: the shell only stops on the last test of a && chain.
+          test -z "$bad"
+          test ! -L shots
+          test -d shots
+          test -f launch-shots.json
+          for f in shots/*.jpg; do
+            [ -e "$f" ] || continue
+            [ "$(file --mime-type -b "$f")" = image/jpeg ]
+          done
+          jq -e 'type == "object" and all(to_entries[]; (.key | test("^[a-z0-9-]+$")) and (.value.url | type == "string") and (if .value.v then (.value.v | test("^[0-9a-f]{8}$")) else (.value.failed | test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")) end))' launch-shots.json > /dev/null
+          jq -r 'to_entries[] | select(.value.v) | .key' launch-shots.json | while read -r slug; do test -f "shots/$slug.jpg"; done
+
+      - name: Save
+        run: |
+          rm -rf public/shots
+          mkdir -p public/shots
+          cp "$RUNNER_TEMP"/shots/launch-shots.json src/data/launch-shots.json
+          find "$RUNNER_TEMP/shots/shots" -name '*.jpg' -exec cp {} public/shots/ \;
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A public/shots src/data/launch-shots.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'data: add launch pictures'
+          git pull --rebase origin main
+          git push
+          curl -fsS --retry 5 --retry-all-errors -X POST "$DEPLOY_HOOK_URL"
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}

@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { type CatalogEntry, loadCatalog, SITE } from './catalog';
+import shots from '../data/launch-shots.json';
 
 /** A row of the public `launches` view: an approved submission. */
 export interface Launch {
@@ -21,6 +22,16 @@ export interface Launch {
 }
 
 export const launchPath = (slug: string) => `/launches/${encodeURIComponent(slug)}`;
+
+/**
+ * Our own picture of the project, which its maker can't change. The maker's shows only
+ * until we have tried: a site that blocks us doesn't get to keep one it could swap.
+ */
+export function launchImage(l: Pick<Launch, 'slug' | 'url' | 'image_url'>): string | null {
+  const shot = (shots as Record<string, { url: string; v?: string }>)[l.slug];
+  if (shot?.url !== l.url) return l.image_url;
+  return shot.v ? `/shots/${l.slug}.jpg?v=${shot.v}` : null;
+}
 
 /** Upvotes share one table, so launches get their own prefix there. */
 export const launchVoteSlug = (id: string) => `launch:${id}`;

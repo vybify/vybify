@@ -83,6 +83,10 @@ Confirm with the user before running:
   `/api/review`, which runs `src/lib/review.ts` (blocklist, link check, AI votes).
   Approved posts go live in minutes; live posts are rechecked weekly. Pause it with
   `update review.settings set mode = 'off'`. Decisions are logged in `review.jobs`.
+- Pictures: `.github/workflows/launch-shots.yml` runs `scripts/shoot-launches.mjs` every
+  3 hours, takes our own screenshot of each new launch, and commits it to `public/shots`.
+  The maker's picture is only used until ours exists. To retake one, delete its entry in
+  `src/data/launch-shots.json`. Sites that block robots are retried weekly.
 - Launch text is written by strangers. Show it as plain text, never as HTML.
 
 ### Detail page URLs
