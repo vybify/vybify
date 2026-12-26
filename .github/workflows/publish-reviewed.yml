@@ -24,6 +24,7 @@ jobs:
     outputs:
       number: ${{ steps.pick.outputs.number }}
       sha: ${{ steps.pick.outputs.sha }}
+      base: ${{ steps.pick.outputs.base }}
       hold: ${{ steps.pick.outputs.hold }}
     steps:
       - uses: actions/checkout@v4
@@ -45,18 +46,16 @@ jobs:
       contents: read
     outputs:
       ok: ${{ steps.build.outcome == 'success' }}
-      main: ${{ steps.main.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ needs.pick.outputs.base }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - id: main
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - run: npm ci --ignore-scripts
       # A failure here is noted on the pull request instead of failing the run.
       - id: build
         continue-on-error: true
@@ -64,7 +63,6 @@ jobs:
           git config user.name build
           git config user.email build@localhost
           git merge --no-edit "$SHA"
-          npm ci --ignore-scripts
           npm run build
           test -s dist/index.html
           test -s dist/skills/index.html
@@ -86,8 +84,16 @@ jobs:
       SHA: ${{ needs.pick.outputs.sha }}
       HOLD: ${{ needs.pick.outputs.hold }}
     steps:
+      # The reviewer may have changed its mind, or the branch, since this run started.
+      - name: Still approved?
+        id: still
+        run: |
+          gh pr view "$NUMBER" --json body,headRefOid,state,isDraft,baseRefName > pr.json
+          last=$(jq -r .body pr.json | tr -d '\r' | grep -iE '^[^[:alnum:]_]*review([^[:alnum:]_]|$)' | tail -1)
+          if jq -e --arg sha "$SHA" '.headRefOid == $sha and .state == "OPEN" and (.isDraft | not) and .baseRefName == "main"' pr.json > /dev/null \
+            && [[ "$last" == *": Ready at $SHA"* ]]; then echo 'yes=true' >> "$GITHUB_OUTPUT"; else echo 'No longer approved.'; fi
       - name: Publish
-        if: ${{ !needs.pick.outputs.hold && needs.build.outputs.ok == 'true' }}
+        if: ${{ steps.still.outputs.yes && !needs.pick.outputs.hold && needs.build.outputs.ok == 'true' }}
         run: |
           # Something else went live since the build: try again next hour, on top of it.
           [ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$BUILT_ON" ] || { echo 'main moved'; exit 0; }
@@ -95,12 +101,12 @@ jobs:
           gh pr merge "$NUMBER" --squash --delete-branch --match-head-commit "$SHA"
           curl -fsS --retry 5 --retry-all-errors -X POST "$DEPLOY_HOOK_URL"
         env:
-          BUILT_ON: ${{ needs.build.outputs.main }}
+          BUILT_ON: ${{ needs.pick.outputs.base }}
           DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
       - name: Say why it didn't publish
-        if: ${{ needs.pick.outputs.hold || needs.build.outputs.ok != 'true' }}
+        if: ${{ steps.still.outputs.yes && (needs.pick.outputs.hold || needs.build.outputs.ok != 'true') }}
         run: |
           if [ -n "$HOLD" ]; then note="Needs Jake, because $HOLD"; else note="Needs work: it doesn't merge or build with the current site"; fi
-          gh pr view "$NUMBER" --json body --jq .body > body.md
+          jq -r .body pr.json > body.md
           printf '\n\nReview %s: %s\n' "$(date -u +%F)" "$note" >> body.md
           gh pr edit "$NUMBER" --body-file body.md

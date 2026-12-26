@@ -11,9 +11,10 @@ const BRANCH = /^jake\/(build|search|scout)-[\w.-]+$/;
 
 const OPEN = [
   /^src\/content\/(projects|skills)\/[\w.-]+\.md$/,
-  /^src\/(components|layouts)\/[\w./-]+\.astro$/,
+  /^src\/components\/[\w./-]+\.astro$/,
   /^src\/styles\/[\w.-]+\.css$/,
-  /^src\/pages\/[\w./[\]-]+\.(astro|ts)$/,
+  /^src\/pages\/[\w./[\]-]+\.astro$/,
+  /^src\/pages\/(sitemap\.xml|llms\.txt|browse-data\/\[type\]\.json)\.ts$/,
   /^src\/lib\/(badge-colors|browse|catalog|format|github)\.ts$/,
   /^public\/[\w./-]+\.(png|jpg|jpeg|webp|svg|ico)$/,
 ];
@@ -25,9 +26,11 @@ const CLOSED = [
 ];
 const IMAGE = /\.(png|jpe?g|webp|ico)$/;
 // A file that touches accounts, data, keys or payments goes to Jake whichever line changed.
-const SENSITIVE = /supabase|\/api\/(?!v1\/)|\/auth\/|\blocals\b|cookie|\benv\b|child_process|["']node:|\beval\b|new Function|stripe|paypal|checkout|type=["']?password|lib\/(review|link-preview)|<script[^>]*\bsrc\s*=\s*["'{`]?\s*(https?:)?\/\/|\bimport\s*\(\s*["'`]https?:/i;
+const SENSITIVE = /supabase|\/api\/(?!v1\/)|\/auth\/|\blocals\b|cookie|\benv\b|child_process|["']node:|\beval\b|new Function|stripe|paypal|checkout|type=["']?password|(lib|\.)\/(review|link-preview)\b|<script[^>]*\bsrc\s*=\s*["'{`]?\s*(https?:)?\/\/|\bimport\s*\(\s*["'`]https?:/i;
 // Listings and drawings are not code. Scripts or embeds in one would run for every visitor.
 const ACTIVE = /<\s*(script|iframe|object|embed|form|meta|link|base)\b|<[^>]*\bon[a-z]+\s*=|javascript:|data:text/i;
+// New code that sends or loads something.
+const REACHES_OUT = /\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|createElement\(\s*["'`]script|<\s*(form|iframe|object|embed)\b/i;
 
 /**
  * Why Jake has to look at this change, or null if it may publish.
@@ -42,11 +45,11 @@ export function reasonToHold(files) {
     if (after === null && /^src\/(content|pages)\//.test(path)) return `it removes or renames ${path}`;
     if (after !== null && mode !== '100644') return `${path} is not a normal file`;
     if (IMAGE.test(path)) continue;
-    for (const text of [before, after]) {
-      const hit = text?.match(content || path.endsWith('.svg') ? ACTIVE : SENSITIVE)?.[0];
-      // Text that was already in a listing is not this change's doing.
-      if (hit && !(content && text === before) && !(content && before?.includes(hit))) return `${path} involves "${hit}"`;
-    }
+    const old = new Set(before?.split('\n'));
+    const added = (after ?? '').split('\n').filter((l) => !old.has(l)).join('\n');
+    const notCode = content || path.endsWith('.svg');
+    const hit = notCode ? added.match(ACTIVE) : before?.match(SENSITIVE) ?? after?.match(SENSITIVE) ?? added.match(REACHES_OUT);
+    if (hit) return `${path} involves "${hit[0]}"`;
   }
   return null;
 }
@@ -59,16 +62,19 @@ export function readyCommit(body) {
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 50_000_000 });
 
-/** Read from the approved commit itself, so nothing pushed meanwhile can slip in. */
-export function changedFiles(sha, base = 'origin/main') {
-  const start = git('merge-base', base, sha).trim();
+/**
+ * What the site would change by, with the approved commit merged into it as it is now.
+ * Throws if the two don't merge.
+ */
+export function changedFiles(sha, start = 'origin/main') {
+  const merged = git('merge-tree', '--write-tree', start, sha).split('\n')[0];
   const show = (commit, path) => (IMAGE.test(path) ? '' : git('show', `${commit}:${path}`));
-  const fields = git('diff', '--raw', '--no-renames', '--no-abbrev', '-z', start, sha).split('\0').filter(Boolean);
+  const fields = git('diff', '--raw', '--no-renames', '--no-abbrev', '-z', start, merged).split('\0').filter(Boolean);
   const files = [];
   for (let i = 0; i < fields.length; i += 2) {
     const [, mode, , , status] = fields[i].split(' ');
     const path = fields[i + 1];
-    files.push({ path, mode, before: status === 'A' ? null : show(start, path), after: status === 'D' ? null : show(sha, path) });
+    files.push({ path, mode, before: status === 'A' ? null : show(start, path), after: status === 'D' ? null : show(merged, path) });
   }
   return files;
 }
@@ -92,8 +98,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const next = ready[Number(process.env.GITHUB_RUN_NUMBER ?? 0) % ready.length];
   if (!next) console.log('Nothing is ready.');
   else {
-    const hold = reasonToHold(changedFiles(next.head.sha));
+    const base = git('rev-parse', 'origin/main').trim();
+    let hold = null;
+    try {
+      hold = reasonToHold(changedFiles(next.head.sha, base));
+    } catch (e) {
+      // 1 means it doesn't merge: the build step finds that too, and says so on the pull request.
+      if (e.status !== 1) throw e;
+    }
     console.log(`#${next.number}: ${hold ? `needs Jake, ${hold}` : 'may publish'}`);
-    if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `number=${next.number}\nsha=${next.head.sha}\nhold=${(hold ?? '').replace(/[^\w ./"[\]-]/g, '')}\n`);
+    if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `number=${next.number}\nsha=${next.head.sha}\nbase=${base}\nhold=${(hold ?? '').replace(/[^\w ./"[\]-]/g, '')}\n`);
   }
 }
