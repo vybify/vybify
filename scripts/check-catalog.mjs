@@ -126,7 +126,7 @@ async function findCandidates() {
     const repo = `${owner}/${name}`;
     const key = `${repo}/${skill}`.toLowerCase();
     const last = passedOver[key];
-    if (listed.has(key) || (last && daysSince(last) < RETRY_DAYS)) continue;
+    if (repo.length > 150 || skill.length > 100 || listed.has(key) || (last && daysSince(last) < RETRY_DAYS)) continue;
     if ((perRepo.get(repo.toLowerCase()) ?? 0) >= MAX_PER_REPO) continue;
     const repoLast = passedOver[repo.toLowerCase()];
     if (repoLast && daysSince(repoLast) < RETRY_DAYS) continue;
@@ -216,8 +216,8 @@ async function checkRepo({ repo, recheck, fresh }) {
     await git('clone', '--quiet', '--depth', '1', '--no-checkout', '--separate-git-dir', join(temp, 'git'), `https://github.com/${repo}`, dir);
     // Look at the sizes before unpacking: a small download can hold enormous files.
     const files = (await git('-C', dir, 'ls-tree', '-r', '-l', '-z', 'HEAD')).stdout.split('\0').filter(Boolean).map((line) => {
-      const [, mode, size, path] = line.match(/^(\d+) \w+ \w+ +(\d+|-)\t([\s\S]*)$/);
-      return { path, size: Number(size) || 0, linked: mode === '120000' || mode === '160000' };
+      const [, mode, hash, size, path] = line.match(/^(\d+) \w+ (\w+) +(\d+|-)\t([\s\S]*)$/);
+      return { path, hash, size: Number(size) || 0, linked: mode === '120000' || mode === '160000' };
     });
     if (files.some((f) => /(^|\/)skill\.md$/i.test(f.path) && f.size > 500_000) || files.length > MAX_FILES || files.reduce((sum, f) => sum + f.size, 0) > MAX_FILES_BYTES) {
       if (fresh.length) report.passedOver[repo.toLowerCase()] = today;
@@ -227,7 +227,13 @@ async function checkRepo({ repo, recheck, fresh }) {
     await git('-C', dir, 'checkout', '--quiet', 'HEAD');
     const commit = (await git('-C', dir, 'rev-parse', '--short=10', 'HEAD')).stdout.trim();
     const skills = await discoverSkills(dir);
-    const everything = await discoverSkills(dir, undefined, { fullDepth: true, includeDuplicateNames: true, includeInternal: true });
+    // Every skill file there is, also where the installer wouldn't normally look.
+    const everything = await Promise.all(files.filter((f) => !f.linked && /(^|\/)skill\.md$/i.test(f.path)).map(async (f) => {
+      const path = f.path.split('/').slice(0, -1).join('/');
+      const name = frontmatter(await readFile(join(dir, f.path), 'utf8').catch(() => ''))?.name;
+      return { path, name: typeof name === 'string' ? name.trim() : '' };
+    }));
+    const contents = (path) => files.filter((f) => !path || f.path.startsWith(`${path}/`)).map((f) => `${f.hash} ${f.path.slice(path ? path.length + 1 : 0)}`).join('\n');
 
     /** The skill the installer would pick, or why we can't vouch for it. */
     const pick = async (name) => {
@@ -237,6 +243,11 @@ async function checkRepo({ repo, recheck, fresh }) {
         // Part of it lives somewhere else, so a scan of this folder would miss that part.
         const own = files.filter((f) => !path || f.path.startsWith(`${path}/`));
         if (own.some((f) => f.linked)) return { why: 'not-scanned' };
+        // On a Mac or Windows, Foo and foo are one folder, so files from one can replace the other's.
+        const inside = files.filter((f) => !path || f.path.toLowerCase().startsWith(`${path.toLowerCase()}/`)).map((f) => f.path.toLowerCase());
+        if (inside.length !== own.length || new Set(inside).size !== inside.length) return { why: 'not-scanned' };
+        // Copies are common and fine. A different skill under the same name is not: people could get that one.
+        if (filterSkills(everything, [name]).some((copy) => contents(copy.path) !== contents(path))) return { why: 'not-scanned' };
         for (const f of own.filter((f) => f.size > 100 && f.size < 250)) {
           if ((await readFile(join(dir, f.path), 'utf8')).startsWith('version https://git-lfs')) return { why: 'not-scanned' };
         }
