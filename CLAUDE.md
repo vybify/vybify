@@ -8,7 +8,11 @@ work, some of them scheduled in the cloud.
 - Work on a branch named `jake/feature-name`, started from an up-to-date `main`.
 - Before pushing, run `git pull origin main --rebase`.
 - Pushing to `main` deploys the live site.
-- Scheduled cloud runs open a pull request and never merge it. Jake approves.
+- Scheduled cloud runs open a pull request and never merge it themselves. Once the
+  review agent marks one ready, `.github/workflows/publish-reviewed.yml` publishes it
+  (Jake's rule, Dec 26 2026). Sign-in, the database, payments and the submission checks
+  still need Jake. `scripts/ready-prs.mjs` decides which is which: never loosen it
+  without asking him.
 - If git refuses a push, STOP and ask Jake. Do not "fix" it with --force.
 
 ### Don'ts (these have broken things before)
@@ -16,7 +20,7 @@ work, some of them scheduled in the cloud.
 - Don't run `git reset --hard` on shared branches.
 - Don't commit `.env`, GitHub PATs, Cloudflare API tokens, deploy hook URLs,
   or anything that looks like a credential.
-- Don't auto-merge PRs.
+- Don't merge PRs by hand or turn on auto-merge. Only the job above publishes them.
 - If you're unsure whether a change is safe, ASK THE USER first.
 
 ### Before any destructive operation

@@ -1,0 +1,106 @@
+name: Publish reviewed work
+
+# Publishes pull requests from our agents once the review agent marks them ready.
+# What may publish without Jake is decided in scripts/ready-prs.mjs, always read from main.
+# One at a time, so each is built together with everything published before it.
+
+on:
+  schedule:
+    - cron: '25 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: publish-reviewed
+
+permissions: {}
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      number: ${{ steps.pick.outputs.number }}
+      sha: ${{ steps.pick.outputs.sha }}
+      hold: ${{ steps.pick.outputs.hold }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - id: pick
+        run: node scripts/ready-prs.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  build:
+    needs: pick
+    if: needs.pick.outputs.number && !needs.pick.outputs.hold
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      ok: ${{ steps.build.outcome == 'success' }}
+      main: ${{ steps.main.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: main
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      # A failure here is noted on the pull request instead of failing the run.
+      - id: build
+        continue-on-error: true
+        run: |
+          git config user.name build
+          git config user.email build@localhost
+          git merge --no-edit "$SHA"
+          npm ci --ignore-scripts
+          npm run build
+          test -s dist/index.html
+          test -s dist/skills/index.html
+        env:
+          SHA: ${{ needs.pick.outputs.sha }}
+
+  publish:
+    needs: [pick, build]
+    if: ${{ !cancelled() && needs.pick.outputs.number && (needs.pick.outputs.hold || needs.build.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ needs.pick.outputs.number }}
+      SHA: ${{ needs.pick.outputs.sha }}
+      HOLD: ${{ needs.pick.outputs.hold }}
+    steps:
+      - name: Publish
+        if: ${{ !needs.pick.outputs.hold && needs.build.outputs.ok == 'true' }}
+        run: |
+          # Something else went live since the build: try again next hour, on top of it.
+          [ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$BUILT_ON" ] || { echo 'main moved'; exit 0; }
+          # Refuses if anything was added after the review.
+          gh pr merge "$NUMBER" --squash --delete-branch --match-head-commit "$SHA"
+          curl -fsS --retry 5 --retry-all-errors -X POST "$DEPLOY_HOOK_URL"
+        env:
+          BUILT_ON: ${{ needs.build.outputs.main }}
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+      - name: Say why it didn't publish
+        if: ${{ needs.pick.outputs.hold || needs.build.outputs.ok != 'true' }}
+        run: |
+          if [ -n "$HOLD" ]; then note="Needs Jake, because $HOLD"; else note="Needs work: it doesn't merge or build with the current site"; fi
+          gh pr view "$NUMBER" --json body --jq .body > body.md
+          printf '\n\nReview %s: %s\n' "$(date -u +%F)" "$note" >> body.md
+          gh pr edit "$NUMBER" --body-file body.md
