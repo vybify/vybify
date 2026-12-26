@@ -546,5 +546,13 @@
   "google/agents-cli": {
     "stars": 6645,
     "fetchedAt": 1798283499597
+  },
+  "lllllllama/rigorpilot-skills": {
+    "stars": 472,
+    "fetchedAt": 1798304769742
+  },
+  "uizze/uizze": {
+    "stars": 440,
+    "fetchedAt": 1798304769744
   }
 }

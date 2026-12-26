@@ -183,6 +183,68 @@
   "on": "2026-12-26",
   "ok": true
  },
+ "skill:aaron-he-zhu-seo-geo-claude-skills-backlink-analyzer": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:addyosmani-web-quality-skills-accessibility": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "afa8da9421",
+  "print": "fa667c530ee1639d",
+  "scripts": false,
+  "license": "MIT",
+  "since": "2026-12-26"
+ },
+ "skill:addyosmani-web-quality-skills-best-practices": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "afa8da9421",
+  "print": "931fd2778622f74d",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:addyosmani-web-quality-skills-core-web-vitals": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "afa8da9421",
+  "print": "b75122e1d5f3dd5a",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:addyosmani-web-quality-skills-performance": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "afa8da9421",
+  "print": "fafb365546e6e01f",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:addyosmani-web-quality-skills-seo": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "afa8da9421",
+  "print": "801a19000ee9d381",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:addyosmani-web-quality-skills-web-quality-audit": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "afa8da9421",
+  "print": "c45a6ae1d9fd31a8",
+  "scripts": true,
+  "license": "MIT"
+ },
+ "skill:agent-rules": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
  "skill:agentspace-so-agent-skills-gpt-image-2": {
   "on": "2026-12-26",
   "ok": true,
@@ -200,6 +262,42 @@
   "scripts": false,
   "license": "MIT",
   "since": "2026-12-26"
+ },
+ "skill:alchaincyf-huashu-design-huashu-design": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:alchaincyf-nuwa-skill-huashu-nuwa": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:antfu-skills-antfu-issue-triage": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "33347c73b1",
+  "print": "c0f26a91b8ce937f",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:antfu-skills-antfu-query": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "33347c73b1",
+  "print": "dfeb42799a72f434",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:antfu-skills-antfu-simplify": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "33347c73b1",
+  "print": "cbf3f0b87e668511",
+  "scripts": false,
+  "license": "MIT"
  },
  "skill:antfu-skills-nuxt": {
   "on": "2026-12-26",
@@ -247,6 +345,670 @@
   "why": "skill-gone",
   "since": "2026-12-26"
  },
+ "skill:antfu-skills-vueuse-functions": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:anthropic-cookbook": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:anthropic-quickstarts": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:anthropic-skills": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:anthropics-skills-algorithmic-art": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "719bc4d770",
+  "print": "decb796ff1d747a5",
+  "scripts": true,
+  "since": "2026-12-26"
+ },
+ "skill:anthropics-skills-brand-guidelines": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "719bc4d770",
+  "print": "57b46037ca0f925b",
+  "scripts": false
+ },
+ "skill:anthropics-skills-canvas-design": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "719bc4d770",
+  "print": "9a5b431206889bb7",
+  "scripts": false
+ },
+ "skill:anthropics-skills-claude-api": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:anthropics-skills-doc-coauthoring": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "719bc4d770",
+  "print": "f63c766255ff3a52",
+  "scripts": false
+ },
+ "skill:anthropics-skills-docx": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "719bc4d770",
+  "print": "aff85c5ee7fc889e",
+  "scripts": true,
+  "since": "2026-12-26"
+ },
+ "skill:anthropics-skills-frontend-design": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "719bc4d770",
+  "print": "c822102ac421c74a",
+  "scripts": false
+ },
+ "skill:anthropics-skills-internal-comms": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "719bc4d770",
+  "print": "43123fe37941da35",
+  "scripts": false
+ },
+ "skill:anthropics-skills-mcp-builder": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "719bc4d770",
+  "print": "7d4d19ec8274c1ee",
+  "scripts": true,
+  "since": "2026-12-26"
+ },
+ "skill:anthropics-skills-pdf": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "719bc4d770",
+  "print": "a0826b753b0a8510",
+  "scripts": true
+ },
+ "skill:anthropics-skills-pptx": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "719bc4d770",
+  "print": "7d24c0a818019c0b",
+  "scripts": true,
+  "since": "2026-12-26"
+ },
+ "skill:anthropics-skills-skill-creator": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "719bc4d770",
+  "print": "c9cb67caf5ebbd2f",
+  "scripts": true,
+  "since": "2026-12-26"
+ },
+ "skill:anthropics-skills-slack-gif-creator": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "719bc4d770",
+  "print": "aecce31f0b50e5cf",
+  "scripts": true
+ },
+ "skill:anthropics-skills-template-skill": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "719bc4d770",
+  "print": "21d50a0d6fa38fe3",
+  "scripts": false
+ },
+ "skill:anthropics-skills-theme-factory": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "719bc4d770",
+  "print": "b84e32d3098f73b9",
+  "scripts": false,
+  "since": "2026-12-26"
+ },
+ "skill:anthropics-skills-web-artifacts-builder": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "719bc4d770",
+  "print": "27a62962725993cf",
+  "scripts": true
+ },
+ "skill:anthropics-skills-webapp-testing": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "719bc4d770",
+  "print": "b091f35eb5e27492",
+  "scripts": true,
+  "since": "2026-12-26"
+ },
+ "skill:anthropics-skills-xlsx": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "719bc4d770",
+  "print": "297c817d1470e600",
+  "scripts": true,
+  "since": "2026-12-26"
+ },
+ "skill:arvindrk-extract-design-system-extract-design-system": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "1873741ba8",
+  "print": "56c9f4d9279be815",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:avdlee-swiftui-agent-skill-swiftui-expert-skill": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "5d05fea14f",
+  "print": "e0c8c0297e014e3f",
+  "scripts": true,
+  "license": "MIT",
+  "since": "2026-12-26"
+ },
+ "skill:awesome-claude-code": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:awesome-cursor-rules": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:awesome-mcp": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:better-auth-skills-better-auth-best-practices": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "20c9e88a5c",
+  "print": "150aa024ca008a5f",
+  "scripts": false
+ },
+ "skill:better-auth-skills-better-auth-security-best-practices": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "20c9e88a5c",
+  "print": "6eddf10836a6d2c3",
+  "scripts": false
+ },
+ "skill:better-auth-skills-create-auth": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "20c9e88a5c",
+  "print": "dd1d9fb124b0f05c",
+  "scripts": false
+ },
+ "skill:better-auth-skills-create-auth-skill": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:better-auth-skills-email-and-password-best-practices": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:better-auth-skills-organization-best-practices": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:better-auth-skills-two-factor-authentication-best-practices": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:browser-use-browser-use-browser-use": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "fb2d8d0d31",
+  "print": "df9ef68d1c896d16",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:callstackincubator-agent-skills-create-react-native-library": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "59e9d17446",
+  "print": "d7af0c67631cc08a",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:callstackincubator-agent-skills-react-native-best-practices": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "59e9d17446",
+  "print": "2d8cf5257c176a6e",
+  "scripts": false,
+  "license": "MIT",
+  "since": "2026-12-26"
+ },
+ "skill:callstackincubator-agent-skills-react-navigation": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "59e9d17446",
+  "print": "5ddd8b3b3640eba5",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:callstackincubator-agent-skills-validate-skills": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "59e9d17446",
+  "print": "57e42b88dd23abec",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:ccusage": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:charon-fan-agent-playbook-self-improving-agent": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "be7a9d7d17",
+  "print": "eb19a2a5721d0124",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:claude-code-router": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:claude-task-master": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:cloudflare-skills-cloudflare": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "632f781b4a",
+  "print": "729fc01774d1a8fa",
+  "scripts": false,
+  "license": "Apache-2.0",
+  "since": "2026-12-26"
+ },
+ "skill:cloudflare-skills-durable-objects": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "632f781b4a",
+  "print": "22e081e8270c6c67",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:cloudflare-skills-web-perf": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "632f781b4a",
+  "print": "fbdea3d2fdec8508",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:cloudflare-skills-workers-best-practices": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "632f781b4a",
+  "print": "c31e472c590dc05b",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:cloudflare-skills-wrangler": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "632f781b4a",
+  "print": "cddc9e24a2a06c32",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:context7": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:copilot-for-azure": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-ab-test-setup": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-ad-creative": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "52e78c716a",
+  "print": "ca40491139cf295c",
+  "scripts": false,
+  "license": "MIT",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-ai-seo": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "52e78c716a",
+  "print": "4a0da59c38089d93",
+  "scripts": true,
+  "license": "MIT",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-analytics-tracking": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-churn-prevention": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "1423ace419b626eb",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-cold-email": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "52e78c716a",
+  "print": "62d1dee922afbe95",
+  "scripts": false,
+  "license": "MIT",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-competitor-alternatives": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-content-strategy": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "3d2398ec9fa58c6e",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-copy-editing": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "8feebc2cd2d87172",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-copywriting": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "cc1fa76b3c286b94",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-customer-research": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "4aa31d134b44d6b2",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-email-sequence": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-form-cro": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-free-tool-strategy": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-launch-strategy": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-lead-magnets": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "0816404b7658401d",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-marketing-ideas": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "64a73fee7babc75d",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-marketing-psychology": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "5deebb8df16e04dc",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-onboarding-cro": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-page-cro": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-paid-ads": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-paywall-upgrade-cro": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-popup-cro": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-pricing-strategy": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-product-marketing-context": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-programmatic-seo": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "0fff7e799464d019",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-referral-program": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-revops": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "a07722783b7181ab",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-sales-enablement": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "0200d895f90d40a5",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-schema-markup": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-seo-audit": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "f491912d5c1ddf73",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-signup-flow-cro": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:coreyhaines31-marketingskills-site-architecture": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "52e78c716a",
+  "print": "8d8286b22e202e42",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:coreyhaines31-marketingskills-social-content": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:currents-dev-playwright-best-practices-skill-playwright-best-practices": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "0b75b5835a",
+  "print": "c98dc46a8b2d995c",
+  "scripts": false,
+  "license": "MIT",
+  "since": "2026-12-26"
+ },
+ "skill:cursor-directory": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:dammyjay93-interface-design-interface-design": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "2f9be32068",
+  "print": "19268e1eb9d23896",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:degausai-wonda-wonda-cli": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "source-gone",
+  "since": "2026-12-26"
+ },
+ "skill:emilkowalski-skill-emil-design-eng": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "82d613b20a",
+  "print": "35d43a5af3b469b1",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:emilkowalski-skills-animation-vocabulary": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "82d613b20a",
+  "print": "a16363cf22b11933",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:emilkowalski-skills-apple-design": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "82d613b20a",
+  "print": "55643322653d8d7f",
+  "scripts": false,
+  "license": "MIT"
+ },
  "skill:emilkowalski-skills-emil-design-eng": {
   "on": "2026-12-26",
   "ok": true,
@@ -255,6 +1017,478 @@
   "scripts": false,
   "license": "MIT"
  },
+ "skill:expo-skills-building-native-ui": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:expo-skills-eas-update-insights": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "759923e0f3",
+  "print": "6cb5f79c8c99bf4e",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:expo-skills-expo-api-routes": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:expo-skills-expo-cicd-workflows": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:expo-skills-expo-deployment": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:expo-skills-expo-dev-client": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "759923e0f3",
+  "print": "cd06bb7f990df5c4",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:expo-skills-expo-native-ui": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "759923e0f3",
+  "print": "ef27a294070c6dc9",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:expo-skills-expo-tailwind-setup": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:expo-skills-expo-ui": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "759923e0f3",
+  "print": "b2078edc9d8ab8db",
+  "scripts": true,
+  "license": "MIT"
+ },
+ "skill:expo-skills-native-data-fetching": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:expo-skills-upgrading-expo": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:expo-skills-use-dom": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:fastmcp": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:firebase-agent-skills-developing-genkit-dart": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:firebase-agent-skills-developing-genkit-go": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:firebase-agent-skills-developing-genkit-js": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:firebase-agent-skills-firebase-ai-logic": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:firebase-agent-skills-firebase-app-hosting-basics": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "0cda37b501",
+  "print": "88d6cc7060aba909",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:firebase-agent-skills-firebase-auth-basics": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "0cda37b501",
+  "print": "c6e1a822cb20ea4a",
+  "scripts": false,
+  "license": "Apache-2.0",
+  "since": "2026-12-26"
+ },
+ "skill:firebase-agent-skills-firebase-basics": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "0cda37b501",
+  "print": "e513006986cbff45",
+  "scripts": false,
+  "license": "Apache-2.0",
+  "since": "2026-12-26"
+ },
+ "skill:firebase-agent-skills-firebase-data-connect": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "0cda37b501",
+  "print": "6a2127eee55ef5d4",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:firebase-agent-skills-firebase-firestore-enterprise-native-mode": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:firebase-agent-skills-firebase-firestore-standard": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:firebase-agent-skills-firebase-hosting-basics": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "0cda37b501",
+  "print": "182d0f382a3f8880",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:firebase-agent-skills-firestore-security-rules-auditor": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:firecrawl-cli-firecrawl": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "b48d9e732b",
+  "print": "23bfcb2add7422b2",
+  "scripts": false
+ },
+ "skill:firecrawl-cli-firecrawl-agent": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "b48d9e732b",
+  "print": "c93fb5f0146b07cb",
+  "scripts": false
+ },
+ "skill:firecrawl-cli-firecrawl-browser": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:firecrawl-cli-firecrawl-crawl": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "b48d9e732b",
+  "print": "a21a6def8577cc89",
+  "scripts": false
+ },
+ "skill:firecrawl-cli-firecrawl-developer-index": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "b48d9e732b",
+  "print": "6cbd7f3dd284c79f",
+  "scripts": false
+ },
+ "skill:firecrawl-cli-firecrawl-download": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "b48d9e732b",
+  "print": "70a72297889798a3",
+  "scripts": false
+ },
+ "skill:firecrawl-cli-firecrawl-interact": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "b48d9e732b",
+  "print": "b3c8494b43441fa8",
+  "scripts": false
+ },
+ "skill:firecrawl-cli-firecrawl-map": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "b48d9e732b",
+  "print": "c2acf57b48a4108f",
+  "scripts": false
+ },
+ "skill:firecrawl-cli-firecrawl-parse": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "b48d9e732b",
+  "print": "15e5d3c5b8405713",
+  "scripts": false
+ },
+ "skill:firecrawl-cli-firecrawl-research-index": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "b48d9e732b",
+  "print": "9910f59d2c562010",
+  "scripts": false
+ },
+ "skill:firecrawl-cli-firecrawl-scrape": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "b48d9e732b",
+  "print": "58378c621a12acc7",
+  "scripts": false
+ },
+ "skill:firecrawl-cli-firecrawl-search": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "b48d9e732b",
+  "print": "2d19437e2c7275f8",
+  "scripts": false
+ },
+ "skill:firecrawl-skills-firecrawl": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "8c54cb496d",
+  "print": "23bfcb2add7422b2",
+  "scripts": false,
+  "license": "ISC"
+ },
+ "skill:firecrawl-skills-firecrawl-build-interact": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "8c54cb496d",
+  "print": "40ec752e45c63f4e",
+  "scripts": false,
+  "license": "ISC"
+ },
+ "skill:firecrawl-skills-firecrawl-build-onboarding": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "8c54cb496d",
+  "print": "ae076dd1cee0bac5",
+  "scripts": false,
+  "license": "ISC",
+  "since": "2026-12-26"
+ },
+ "skill:firecrawl-skills-firecrawl-build-scrape": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "8c54cb496d",
+  "print": "78f8b87e6cf44300",
+  "scripts": false,
+  "license": "ISC"
+ },
+ "skill:firecrawl-skills-firecrawl-build-search": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "8c54cb496d",
+  "print": "02e0c00af3b92f3c",
+  "scripts": false,
+  "license": "ISC"
+ },
+ "skill:firecrawl-skills-firecrawl-scrape": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "8c54cb496d",
+  "print": "58378c621a12acc7",
+  "scripts": false,
+  "license": "ISC"
+ },
+ "skill:firecrawl-skills-firecrawl-search": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "8c54cb496d",
+  "print": "2d19437e2c7275f8",
+  "scripts": false,
+  "license": "ISC"
+ },
+ "skill:franalgaba-grimoire-grimoire-polymarket": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "2cca3994a2",
+  "print": "b17248f97913caa3",
+  "scripts": false
+ },
+ "skill:get-convex-agent-skills-convex": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "d06f2e4ec0",
+  "print": "76aeb6917a861c46",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:get-convex-agent-skills-convex-create-component": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "d06f2e4ec0",
+  "print": "faf1f87ec963c39f",
+  "scripts": true,
+  "license": "Apache-2.0"
+ },
+ "skill:get-convex-agent-skills-convex-migration-helper": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:get-convex-agent-skills-convex-performance-audit": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:get-convex-agent-skills-convex-quickstart": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:get-convex-agent-skills-convex-setup-auth": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:github-awesome-copilot-chrome-devtools": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "72b50b3a8e",
+  "print": "524e3b3aed801550",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:github-awesome-copilot-create-readme": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "72b50b3a8e",
+  "print": "1ec5229eff2d540f",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:github-awesome-copilot-documentation-writer": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "72b50b3a8e",
+  "print": "cafb669f26f338da",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:github-awesome-copilot-excalidraw-diagram-generator": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "72b50b3a8e",
+  "print": "3490f2796adca6b9",
+  "scripts": true,
+  "license": "MIT"
+ },
+ "skill:github-awesome-copilot-gh-cli": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:github-awesome-copilot-git-commit": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "72b50b3a8e",
+  "print": "3a427fb0917560f9",
+  "scripts": false,
+  "license": "MIT",
+  "since": "2026-12-26"
+ },
+ "skill:github-awesome-copilot-java-springboot": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "72b50b3a8e",
+  "print": "9e0e38856024b56d",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:github-awesome-copilot-memory-merger": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "72b50b3a8e",
+  "print": "ce4aa128da6ac03a",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:github-awesome-copilot-multi-stage-dockerfile": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "72b50b3a8e",
+  "print": "5b1b8f33aaed2088",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:github-awesome-copilot-playwright-generate-test": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "72b50b3a8e",
+  "print": "9b20e2a9cecdc01d",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:github-awesome-copilot-postgresql-optimization": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "72b50b3a8e",
+  "print": "ef308a4803e5beaf",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:github-awesome-copilot-prd": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "72b50b3a8e",
+  "print": "9a8fc84a405bff9e",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:github-awesome-copilot-refactor": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "72b50b3a8e",
+  "print": "a28e19da1da661b0",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:google-agents-cli-google-agents-cli-observability": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "e03bee121c",
+  "print": "a51d9e51cb8ea89f",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
  "skill:google-agents-cli-google-agents-cli-publish": {
   "on": "2026-12-26",
   "ok": true,
@@ -262,6 +1496,560 @@
   "print": "8fb528a4451d515d",
   "scripts": false,
   "license": "Apache-2.0"
+ },
+ "skill:google-agents-cli-google-agents-cli-scaffold": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "e03bee121c",
+  "print": "cf0a71282ed42c2a",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:google-agents-cli-google-agents-cli-workflow": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "e03bee121c",
+  "print": "1720588d705e9f09",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:google-gemini-gemini-skills-gemini-api-dev": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "f4f25e3c8b",
+  "print": "cdb11101107d1d7c",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:google-gemini-gemini-skills-gemini-live-api-dev": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "f4f25e3c8b",
+  "print": "99dbb2b3330e2d9d",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:google-labs-code-stitch-skills-design-md": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "5f0a59a4b5",
+  "print": "44cc3b02deb3df9e",
+  "scripts": false,
+  "license": "Apache-2.0",
+  "since": "2026-12-26"
+ },
+ "skill:google-labs-code-stitch-skills-enhance-prompt": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "5f0a59a4b5",
+  "print": "2364f6f7ff65366c",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:google-labs-code-stitch-skills-react-3acomponents": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "skill-gone",
+  "since": "2026-12-26"
+ },
+ "skill:google-labs-code-stitch-skills-react-vite-dashboard": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "5f0a59a4b5",
+  "print": "a521bcd71035a4fe",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:google-labs-code-stitch-skills-remotion": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "5f0a59a4b5",
+  "print": "558bca78c1ecafef",
+  "scripts": true,
+  "license": "Apache-2.0",
+  "since": "2026-12-26"
+ },
+ "skill:google-labs-code-stitch-skills-shadcn-ui": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "scan",
+  "commit": "5f0a59a4b5",
+  "print": "0429b341324520d9",
+  "scripts": true,
+  "license": "Apache-2.0",
+  "since": "2026-12-26"
+ },
+ "skill:google-labs-code-stitch-skills-site-md": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "5f0a59a4b5",
+  "print": "190af9fe31431d69",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:google-labs-code-stitch-skills-stitch-design": {
+  "on": "2026-12-26",
+  "ok": false,
+  "why": "not-scanned",
+  "since": "2026-12-26"
+ },
+ "skill:google-labs-code-stitch-skills-stitch-loop": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "5f0a59a4b5",
+  "print": "cd88b45a5d11f2bd",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:google-labs-code-stitch-skills-taste-design": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "5f0a59a4b5",
+  "print": "c40c1276c0d669cc",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-admin-reports": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "9908b5667d25dec9",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-calendar": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "c3dcc2c700c261c4",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-calendar-agenda": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "3207006c569ea911",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-calendar-insert": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "df8e13f36dd26928",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-chat": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "322f7f5c88b08f15",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-chat-send": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "7da6085283910cbd",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-docs": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "a381b88be76ae4f6",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-docs-write": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "4be62de5c915590f",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-drive": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "e7eadc4734f03f7a",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-drive-upload": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "d7882a75b15f2e85",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-events": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "5725445900877f93",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-events-renew": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "528d683b1ddbaebc",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-events-subscribe": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "73673b441b3145af",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-forms": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "a5862479cfe1a915",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-gmail": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "7a44f3ae284e12aa",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-gmail-forward": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "d363c1e07e88c03d",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-gmail-reply": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "fd09168bf6f7940c",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-gmail-reply-all": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "5ac517440c991dff",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-gmail-send": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "bcbf8a774c553859",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-gmail-triage": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "92b93dce8c5fc143",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-gmail-watch": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "78f3b51c6bc03f8b",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-keep": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "64b02f1c66d0e5d9",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-meet": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "a1a795b1834b68e2",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-people": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "6dd7986165063894",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-shared": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "edfd5cec2fc85ae4",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-sheets": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "9c77bd1360d722d0",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-sheets-append": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "0a2878c3c6f40926",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-sheets-read": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "55618620ed747475",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-slides": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "6bb0e3acb7f6ba30",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-tasks": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "cd6ab5344b9c805a",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-workflow": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "2928190be3351a06",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-workflow-email-to-task": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "c0fba8465c0bbcdf",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-workflow-file-announce": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "72575703c38e5b55",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-workflow-meeting-prep": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "f547c7972b34f3ff",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-workflow-standup-report": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "b47acd035a31ee7e",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-gws-workflow-weekly-digest": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "3c6e3248eb6b8240",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-persona-content-creator": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "43e38a4cae2e062f",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-persona-customer-support": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "52aef21f01caddc7",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-persona-event-coordinator": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "172a2660e34f4789",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-persona-exec-assistant": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "efa6b318d47c13c1",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-persona-it-admin": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "424492db9bc5f77e",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-persona-project-manager": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "2abf1a5cdd2cd8e2",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-persona-researcher": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "3c80f7805879dea0",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-persona-team-lead": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "153bb68d3066a637",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-recipe-backup-sheet-as-csv": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "13b0b0c87b60068c",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-recipe-batch-invite-to-event": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "3241487c352b5d66",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-recipe-block-focus-time": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "8ad6a9cd40957419",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-recipe-bulk-download-folder": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "b4eb8d00714e8dad",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:googleworkspace-cli-recipe-collect-form-responses": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "a03c82b813",
+  "print": "fb4cf04d3cc78de1",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:juliusbrussee-caveman-cavecrew": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "95227c7c98",
+  "print": "7b7cc9d1970824db",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:juliusbrussee-caveman-caveman-explore": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "95227c7c98",
+  "print": "32d7622322ce6e61",
+  "scripts": true,
+  "license": "Apache-2.0"
+ },
+ "skill:juliusbrussee-caveman-caveman-stats": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "95227c7c98",
+  "print": "b5bce76d0ae84513",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:lllllllama-rigorpilot-skills-env-and-assets-bootstrap": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "47036640f3",
+  "print": "eb4b3630ab44ee91",
+  "scripts": true,
+  "license": "MIT"
+ },
+ "skill:lllllllama-rigorpilot-skills-paper-context-resolver": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "47036640f3",
+  "print": "51e1cc6ea760e491",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:lllllllama-rigorpilot-skills-repo-intake-and-plan": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "47036640f3",
+  "print": "75b62950f9b9eea1",
+  "scripts": true,
+  "license": "MIT"
  },
  "skill:remotion-dev-skills-remotion-interactivity": {
   "on": "2026-12-26",
@@ -276,5 +2064,21 @@
   "commit": "2d814248b8",
   "print": "12fa7e424e7b9ef8",
   "scripts": false
+ },
+ "skill:uizze-uizze-image-to-ui": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "9295123326",
+  "print": "829f3dd26b5d15db",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:uizze-uizze-uizze-ui": {
+  "on": "2026-12-26",
+  "ok": true,
+  "commit": "9295123326",
+  "print": "0c5510535d8a2ac8",
+  "scripts": false,
+  "license": "MIT"
  }
 }
