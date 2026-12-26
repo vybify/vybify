@@ -5,7 +5,7 @@ import LaunchImage from '../../components/LaunchImage.astro';
 import CopyableCommand from '../../components/CopyableCommand.astro';
 import UpvoteScript from '../../components/UpvoteScript.astro';
 import type { Launch } from '../../lib/launches';
-import { launchCheckedOn, launchImage, launchPath, launchVoteSlug } from '../../lib/launches';
+import { launchCheckedOn, launchImage, launchPath, launchVoteSlug, makerName } from '../../lib/launches';
 import { SITE } from '../../lib/catalog';
 
 const { data, error } = await Astro.locals.supabase
@@ -19,7 +19,7 @@ if (error) {
 }
 if (!data) return new Response('We couldn’t find that launch.', { status: 404 });
 
-const launch = data as Launch;
+const launch: Launch = { ...(data as Launch), maker_name: makerName(data.maker_name) };
 const pageUrl = `${SITE}${launchPath(launch.slug)}`;
 const checked = launchCheckedOn(launch);
 const picture = launchImage(launch);

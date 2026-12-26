@@ -35,6 +35,9 @@ export function launchImage(l: Pick<Launch, 'slug' | 'url' | 'image_url'>): stri
   return shot.v ? `/shots/${l.slug}.jpg?v=${shot.v}` : null;
 }
 
+/** Some makers paste links into the name field. */
+export const makerName = (name: string | null) => name?.replace(/\s*(https?:\/\/|www\.).*$/is, '').trim() || null;
+
 /** Upvotes share one table, so launches get their own prefix there. */
 export const launchVoteSlug = (id: string) => `launch:${id}`;
 
@@ -45,7 +48,7 @@ export async function listLaunches(supabase: SupabaseClient, limit = 60): Promis
     .order('published_at', { ascending: false })
     .limit(limit);
   if (error) throw new Error(`Could not load launches: ${error.message}`);
-  return data as Launch[];
+  return (data as Launch[]).map((l) => ({ ...l, maker_name: makerName(l.maker_name) }));
 }
 
 /** Live posts are reviewed again every week. A posted skill gets no badge: that review doesn't scan its files. */

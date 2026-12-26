@@ -51,6 +51,7 @@ if (Astro.request.method === 'POST') {
   else if (builtWith.length > 12 || builtWith.join(',').length > 400) formError = 'That’s a lot of tools. List the main ones.';
   else if ([...values.body].length > 5000) formError = 'Keep the story under 5,000 characters.';
   else if ([...values.maker_name].length > 80) formError = 'Keep your name under 80 characters.';
+  else if (/https?:\/\/|www\./i.test(values.maker_name)) formError = 'Enter just your name, without a link.';
   else if (values.install.length > 500) formError = 'Keep the install command under 500 characters.';
   else if (isSkill && !KINDS.some(([k]) => k === values.kind)) formError = 'Choose what kind of skill it is.';
   else {
