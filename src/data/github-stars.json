@@ -574,5 +574,49 @@
   "greensock/gsap-skills": {
     "stars": 20546,
     "fetchedAt": 1798380575193
+  },
+  "mcollina/skills": {
+    "stars": 2008,
+    "fetchedAt": 1798392880509
+  },
+  "browser-act/skills": {
+    "stars": 6499,
+    "fetchedAt": 1798392880511
+  },
+  "addyosmani/agent-skills": {
+    "stars": 126986,
+    "fetchedAt": 1798392880511
+  },
+  "typesafe-ai/skills": {
+    "stars": 2957,
+    "fetchedAt": 1798392880511
+  },
+  "herdrdev/herdr": {
+    "stars": 56618,
+    "fetchedAt": 1798392880512
+  },
+  "obsidianmd/obsidian-skills": {
+    "stars": 60069,
+    "fetchedAt": 1798392880512
+  },
+  "jakubkrehel/make-interfaces-feel-better": {
+    "stars": 4726,
+    "fetchedAt": 1798392880513
+  },
+  "nexscope-ai/amazon-skills": {
+    "stars": 994,
+    "fetchedAt": 1798392880513
+  },
+  "jakubkrehel/skills": {
+    "stars": 14654,
+    "fetchedAt": 1798392880514
+  },
+  "nexscope-ai/ecommerce-skills": {
+    "stars": 1941,
+    "fetchedAt": 1798392880514
+  },
+  "cursor/plugins": {
+    "stars": 28051,
+    "fetchedAt": 1798392880515
   }
 }
