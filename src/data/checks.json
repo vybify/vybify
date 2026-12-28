@@ -52,7 +52,7 @@
   "ok": true
  },
  "project:copass-harness": {
-  "on": "2026-12-27",
+  "on": "2026-12-28",
   "ok": false,
   "why": "link",
   "since": "2026-12-26"
@@ -120,13 +120,13 @@
   "ok": true
  },
  "project:openui": {
-  "on": "2026-12-27",
+  "on": "2026-12-28",
   "ok": false,
   "why": "link",
   "since": "2026-12-26"
  },
  "project:plandex": {
-  "on": "2026-12-27",
+  "on": "2026-12-28",
   "ok": false,
   "why": "link",
   "since": "2026-12-26"
@@ -160,7 +160,7 @@
   "ok": true
  },
  "project:sweep": {
-  "on": "2026-12-27",
+  "on": "2026-12-28",
   "ok": false,
   "why": "link",
   "since": "2026-12-26"
@@ -197,6 +197,22 @@
   "scripts": false,
   "license": "MIT"
  },
+ "skill:addyosmani-agent-skills-debugging-and-error-recovery": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "702dac3bb2",
+  "print": "d5bd1246ab4da3ee",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:addyosmani-agent-skills-documentation-and-adrs": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "702dac3bb2",
+  "print": "82382d65ecd9b9ef",
+  "scripts": false,
+  "license": "MIT"
+ },
  "skill:addyosmani-agent-skills-frontend-ui-engineering": {
   "on": "2026-12-27",
   "ok": true,
@@ -210,6 +226,14 @@
   "ok": true,
   "commit": "702dac3bb2",
   "print": "065b4ceef6aa75b5",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:addyosmani-agent-skills-planning-and-task-breakdown": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "702dac3bb2",
+  "print": "af12d57838effa0e",
   "scripts": false,
   "license": "MIT"
  },
@@ -615,6 +639,13 @@
   "why": "not-scanned",
   "since": "2026-12-26"
  },
+ "skill:bmad-code-org-bmad-method-bmad-agent-pm": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "2047f07bc8",
+  "print": "5ab36c64607cf847",
+  "scripts": false
+ },
  "skill:browser-act-skills-browser-act": {
   "on": "2026-12-27",
   "ok": true,
@@ -691,6 +722,30 @@
   "why": "not-scanned",
   "since": "2026-12-26"
  },
+ "skill:cloudai-x-threejs-skills-threejs-animation": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "9dd1234d3a",
+  "print": "5bb802829a5b9af2",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:cloudai-x-threejs-skills-threejs-fundamentals": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "9dd1234d3a",
+  "print": "897ea93f32e1b7da",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:cloudai-x-threejs-skills-threejs-shaders": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "9dd1234d3a",
+  "print": "59cdf1d8495c32cc",
+  "scripts": false,
+  "license": "MIT"
+ },
  "skill:cloudflare-skills-cloudflare": {
   "on": "2026-12-26",
   "ok": false,
@@ -722,6 +777,22 @@
   "ok": true,
   "commit": "632f781b4a",
   "print": "22e081e8270c6c67",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:cloudflare-skills-gateway-workers": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "632f781b4a",
+  "print": "6cb2c000443c523c",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:cloudflare-skills-k2": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "632f781b4a",
+  "print": "795123eae74f3a07",
   "scripts": false,
   "license": "Apache-2.0"
  },
@@ -770,6 +841,14 @@
   "ok": true,
   "commit": "632f781b4a",
   "print": "c31e472c590dc05b",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:cloudflare-skills-workers-profiling": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "632f781b4a",
+  "print": "d55f7c3d3f5f1ed3",
   "scripts": false,
   "license": "Apache-2.0"
  },
@@ -1127,6 +1206,14 @@
   "scripts": false,
   "license": "MIT"
  },
+ "skill:emilkowalski-skills-break-ui": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "3ee2f065be",
+  "print": "66e626f6e9134f4b",
+  "scripts": false,
+  "license": "MIT"
+ },
  "skill:emilkowalski-skills-emil-design-eng": {
   "on": "2026-12-26",
   "ok": true,
@@ -1140,6 +1227,22 @@
   "ok": true,
   "commit": "82d613b20a",
   "print": "cb07e1f0862f5f9d",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:emilkowalski-skills-gestures": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "3ee2f065be",
+  "print": "e615d183ec42ee99",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:emilkowalski-skills-mobile-native": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "3ee2f065be",
+  "print": "2044304914e1a20b",
   "scripts": false,
   "license": "MIT"
  },
@@ -1496,12 +1599,60 @@
   "scripts": false,
   "license": "ISC"
  },
+ "skill:flutter-agent-plugins-flutter-apply-architecture-best-practices": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "4525385100",
+  "print": "ffc41e36e7543904",
+  "scripts": false,
+  "license": "BSD-3-Clause"
+ },
+ "skill:flutter-agent-plugins-flutter-build-responsive-layout": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "4525385100",
+  "print": "df13b5074b53fc34",
+  "scripts": false,
+  "license": "BSD-3-Clause"
+ },
+ "skill:flutter-agent-plugins-flutter-fix-layout-issues": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "4525385100",
+  "print": "4d3da2695414163e",
+  "scripts": false,
+  "license": "BSD-3-Clause"
+ },
  "skill:franalgaba-grimoire-grimoire-polymarket": {
   "on": "2026-12-26",
   "ok": true,
   "commit": "2cca3994a2",
   "print": "b17248f97913caa3",
   "scripts": false
+ },
+ "skill:gamedev-skills-awesome-gamedev-agent-skills-game-feel": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "07bce98d05",
+  "print": "aa2b408736000759",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:gamedev-skills-awesome-gamedev-agent-skills-game-ui-ux": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "07bce98d05",
+  "print": "ffcd6f97e5f5c9c2",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:gamedev-skills-awesome-gamedev-agent-skills-level-design": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "07bce98d05",
+  "print": "30bc9082f301d6e0",
+  "scripts": false,
+  "license": "Apache-2.0"
  },
  "skill:get-convex-agent-skills-convex": {
   "on": "2026-12-26",
@@ -2409,6 +2560,14 @@
   "scripts": false,
   "license": "MIT"
  },
+ "skill:greensock-gsap-skills-gsap-frameworks": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "aed9cfd327",
+  "print": "3741b1edf3f96648",
+  "scripts": false,
+  "license": "MIT"
+ },
  "skill:greensock-gsap-skills-gsap-performance": {
   "on": "2026-12-27",
   "ok": true,
@@ -2425,6 +2584,14 @@
   "scripts": false,
   "license": "MIT"
  },
+ "skill:greensock-gsap-skills-gsap-react": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "aed9cfd327",
+  "print": "cdb62235a01fa80c",
+  "scripts": false,
+  "license": "MIT"
+ },
  "skill:greensock-gsap-skills-gsap-scrolltrigger": {
   "on": "2026-12-26",
   "ok": true,
@@ -2438,6 +2605,14 @@
   "ok": true,
   "commit": "aed9cfd327",
   "print": "00a74bd324f4fd14",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:greensock-gsap-skills-gsap-utils": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "aed9cfd327",
+  "print": "d7c9645993a16eec",
   "scripts": false,
   "license": "MIT"
  },
@@ -2570,6 +2745,30 @@
   "ok": true,
   "commit": "a7f13f86a0",
   "print": "b936bd1fce411591",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:humanlayer-skills-improve-claude-md": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "4d69d20f6e",
+  "print": "5cefbc58a34c9407",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:humanlayer-skills-show-me": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "4d69d20f6e",
+  "print": "9479ff23dd5f15f3",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:humanlayer-skills-visual-pr": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "4d69d20f6e",
+  "print": "afb054802f433962",
   "scripts": false,
   "license": "MIT"
  },
@@ -2782,11 +2981,35 @@
   "scripts": false,
   "license": "MIT"
  },
+ "skill:jakubkrehel-skills-better-accessibility": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "0c1a63218b",
+  "print": "8edfbaf8002f4aed",
+  "scripts": false,
+  "license": "MIT"
+ },
  "skill:jakubkrehel-skills-better-colors": {
   "on": "2026-12-27",
   "ok": true,
   "commit": "0c1a63218b",
   "print": "822decbbd6c0b85e",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:jakubkrehel-skills-better-interface": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "0c1a63218b",
+  "print": "c223c31adf8939f7",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:jakubkrehel-skills-better-layout": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "0c1a63218b",
+  "print": "445df74ea1719bdc",
   "scripts": false,
   "license": "MIT"
  },
@@ -3886,6 +4109,13 @@
   "license": "Apache-2.0",
   "since": "2026-12-26"
  },
+ "skill:multica-ai-andrej-karpathy-skills-karpathy-guidelines": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "2c60614193",
+  "print": "27784d673c7145e8",
+  "scripts": false
+ },
  "skill:neondatabase-agent-skills-neon-postgres": {
   "on": "2026-12-26",
   "ok": false,
@@ -4292,6 +4522,14 @@
   "why": "not-scanned",
   "since": "2026-12-26"
  },
+ "skill:petergyang-no-ai-slop-no-ai-slop": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "000650b156",
+  "print": "590d5c772780b820",
+  "scripts": false,
+  "license": "MIT"
+ },
  "skill:pexoai-pexo-skills-pexo-agent": {
   "on": "2026-12-26",
   "ok": false,
@@ -4380,6 +4618,30 @@
   "print": "c816342b87cc4c08",
   "scripts": false
  },
+ "skill:samber-cc-skills-golang-golang-code-style": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "545e9d9aaf",
+  "print": "420fc9b61f89dc55",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:samber-cc-skills-golang-golang-concurrency": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "545e9d9aaf",
+  "print": "5fe9d45c53c7f421",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:samber-cc-skills-golang-golang-error-handling": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "545e9d9aaf",
+  "print": "540d000c989d98a9",
+  "scripts": false,
+  "license": "MIT"
+ },
  "skill:scrapegraphai-just-scrape-just-scrape": {
   "on": "2026-12-26",
   "ok": true,
@@ -4404,6 +4666,14 @@
   "license": "MIT",
   "since": "2026-12-26"
  },
+ "skill:shadcn-ui-ui-migrate-radix-to-base": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "42c55c5e1b",
+  "print": "52162ad4717ac76d",
+  "scripts": false,
+  "license": "MIT"
+ },
  "skill:sickn33-antigravity-awesome-skills-docker-expert": {
   "on": "2026-12-26",
   "ok": false,
@@ -4417,6 +4687,30 @@
   "print": "761983d763fdfaae",
   "scripts": false,
   "license": "MIT"
+ },
+ "skill:software-mansion-argent-argent-create-e2e": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "60db3af376",
+  "print": "9cad6709c4e746a7",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:software-mansion-argent-argent-lens": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "60db3af376",
+  "print": "17834bbe02d475bc",
+  "scripts": false,
+  "license": "Apache-2.0"
+ },
+ "skill:software-mansion-argent-argent-metro-debugger": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "60db3af376",
+  "print": "54b74cb53f78af8b",
+  "scripts": false,
+  "license": "Apache-2.0"
  },
  "skill:solana-foundation-solana-dev-skill-solana-dev": {
   "on": "2026-12-26",
@@ -4842,6 +5136,30 @@
   "ok": false,
   "why": "not-scanned",
   "since": "2026-12-26"
+ },
+ "skill:vuejs-ai-skills-vue-pinia-best-practices": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "198f0cd8f7",
+  "print": "d73b39386d46689a",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:vuejs-ai-skills-vue-router-best-practices": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "198f0cd8f7",
+  "print": "825997cd36e51fb4",
+  "scripts": false,
+  "license": "MIT"
+ },
+ "skill:vuejs-ai-skills-vue-testing-best-practices": {
+  "on": "2026-12-28",
+  "ok": true,
+  "commit": "198f0cd8f7",
+  "print": "0b8c8b5c19413261",
+  "scripts": false,
+  "license": "MIT"
  },
  "skill:vyralcontent-content-skills-viral-captions-and-ctas": {
   "on": "2026-12-27",

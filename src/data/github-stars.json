@@ -618,5 +618,45 @@
   "cursor/plugins": {
     "stars": 28345,
     "fetchedAt": 1798478806408
+  },
+  "cloudai-x/threejs-skills": {
+    "stars": 5803,
+    "fetchedAt": 1798494315521
+  },
+  "multica-ai/andrej-karpathy-skills": {
+    "stars": 243648,
+    "fetchedAt": 1798494315522
+  },
+  "flutter/agent-plugins": {
+    "stars": 3284,
+    "fetchedAt": 1798494315523
+  },
+  "samber/cc-skills-golang": {
+    "stars": 4216,
+    "fetchedAt": 1798494315524
+  },
+  "vuejs-ai/skills": {
+    "stars": 3491,
+    "fetchedAt": 1798494315524
+  },
+  "humanlayer/skills": {
+    "stars": 6190,
+    "fetchedAt": 1798494315525
+  },
+  "gamedev-skills/awesome-gamedev-agent-skills": {
+    "stars": 18915,
+    "fetchedAt": 1798494315526
+  },
+  "software-mansion/argent": {
+    "stars": 3447,
+    "fetchedAt": 1798494315526
+  },
+  "petergyang/no-ai-slop": {
+    "stars": 14449,
+    "fetchedAt": 1798494315527
+  },
+  "bmad-code-org/bmad-method": {
+    "stars": 57474,
+    "fetchedAt": 1798494315527
   }
 }
