@@ -51,6 +51,31 @@ export async function listLaunches(supabase: SupabaseClient, limit = 60): Promis
   return (data as Launch[]).map((l) => ({ ...l, maker_name: makerName(l.maker_name) }));
 }
 
+export const RISING = { votedWithinDays: 14, postedWithinDays: 60 };
+
+/**
+ * Recent launches that people upvoted lately, most votes first and newer ones winning ties.
+ * Both limits are short so a new maker can get in, and an old favourite can't stay for good.
+ */
+export async function listRising(supabase: SupabaseClient, launches: Launch[], limit = 3): Promise<Launch[]> {
+  const since = (days: number) => Date.now() - days * 86_400_000;
+  const { data, error } = await supabase
+    .from('upvotes')
+    .select('entry_slug')
+    .like('entry_slug', 'launch:%')
+    .gte('created_at', new Date(since(RISING.votedWithinDays)).toISOString())
+    .order('created_at', { ascending: false })
+    .limit(1000);
+  if (error) throw new Error(`Could not load votes: ${error.message}`);
+  const votes = new Map<string, number>();
+  for (const { entry_slug } of data) votes.set(entry_slug, (votes.get(entry_slug) ?? 0) + 1);
+  const count = (l: Launch) => votes.get(launchVoteSlug(l.id)) ?? 0;
+  return launches
+    .filter((l) => count(l) > 0 && Date.parse(l.published_at) >= since(RISING.postedWithinDays))
+    .sort((a, b) => count(b) - count(a) || Date.parse(b.published_at) - Date.parse(a.published_at))
+    .slice(0, limit);
+}
+
 /** Live posts are reviewed again every week. A posted skill gets no badge: that review doesn't scan its files. */
 export function launchCheckedOn(l: Pick<Launch, 'checked_at' | 'type'>): string | null {
   return l.type === 'project' && l.checked_at && Date.now() - Date.parse(l.checked_at) < 30 * 86_400_000 ? l.checked_at.slice(0, 10) : null;

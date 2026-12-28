@@ -3,6 +3,7 @@ export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import CategoryRow from '../components/CategoryRow.astro';
 import LatestLaunches from '../components/LatestLaunches.astro';
+import RisingLaunches from '../components/RisingLaunches.astro';
 import { withStars } from '../lib/github';
 import { available } from '../lib/checks';
 
@@ -130,8 +131,10 @@ const topSkills = skills
     </LatestLaunches>
   </section>
 
+  <RisingLaunches server:defer />
+
   {hot.length > 0 && (
-    <CategoryRow title="Rising this week" subtitle="Gaining GitHub stars fastest" viewAllHref="/browse" entries={hot} />
+    <CategoryRow title="Gaining stars this week" subtitle="Tools and skills growing fastest on GitHub" viewAllHref="/browse" entries={hot} />
   )}
 
   <CategoryRow title="Build with these" subtitle="Editors and agents people use to make things" viewAllHref="/projects" entries={buildTools} />
