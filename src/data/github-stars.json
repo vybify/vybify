@@ -658,5 +658,41 @@
   "bmad-code-org/bmad-method": {
     "stars": 57499,
     "fetchedAt": 1798558458016
+  },
+  "stripe/link-cli": {
+    "stars": 980,
+    "fetchedAt": 1798571452667
+  },
+  "firecrawl/firecrawl-workflows": {
+    "stars": 262,
+    "fetchedAt": 1798571452667
+  },
+  "backnotprop/pstack": {
+    "stars": 9955,
+    "fetchedAt": 1798571452668
+  },
+  "lusor-ai/lusor": {
+    "stars": 3056,
+    "fetchedAt": 1798571452668
+  },
+  "mitsuhiko/gh-issue-sync": {
+    "stars": 173,
+    "fetchedAt": 1798571452669
+  },
+  "stripe/ai": {
+    "stars": 2176,
+    "fetchedAt": 1798571452669
+  },
+  "elevenlabs/skills": {
+    "stars": 689,
+    "fetchedAt": 1798571452669
+  },
+  "apollographql/skills": {
+    "stars": 145,
+    "fetchedAt": 1798571452669
+  },
+  "jakubantalik/transitions.dev": {
+    "stars": 8667,
+    "fetchedAt": 1798571452670
   }
 }
