@@ -41,6 +41,9 @@ const today = new Date().toISOString().slice(0, 10);
     <p class="mt-3">The checks are automatic, and no scan catches everything. The badge isn’t a promise that something is safe or good. Authors can also change a skill after we check it. Read the source before you install, especially if the skill runs scripts.</p>
     <p class="mt-3">No badge isn’t an accusation either. The scanner is strict, and it flags some well-made skills because they do powerful things.</p>
 
+    <h2 class="mt-10 text-xl font-semibold">For skill authors</h2>
+    <p class="mt-3">If your skill has the badge, its Vybify page has a version for your README. The date updates when we check again. If the skill stops passing, the badge changes to “Listed on Vybify”.</p>
+
     <h2 class="mt-10 text-xl font-semibold">For AI agents</h2>
     <p class="mt-3">Every result from our <a class="text-[var(--color-accent)] hover:underline" href="/llms.txt">agent connection and catalog</a> has a <code class="font-mono text-sm">checked_on</code> date, or null if it has no badge. Searches can be limited to checked listings with <code class="font-mono text-sm">checked_only</code>.</p>
   </article>

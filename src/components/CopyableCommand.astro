@@ -4,19 +4,21 @@ interface Props {
   label?: string;
   entryType?: 'project' | 'skill';
   entrySlug?: string;
+  /** Show a $ in front. Turn off for text that isn't a command. */
+  prompt?: boolean;
 }
 
-const { command, label, entryType, entrySlug } = Astro.props;
+const { command, label, entryType, entrySlug, prompt = true } = Astro.props;
 ---
 
 <div class="vyb-copy">
   {label && <p class="label mb-2">{label}</p>}
   <div class="relative group/copy">
-    <pre class="bg-[var(--color-fg)] text-white text-sm font-mono pl-4 pr-[5.5rem] py-3.5 rounded-xl overflow-x-auto" data-track-type={entryType} data-track-slug={entrySlug}><code><span class="text-white/40 select-none mr-2">$</span><span class="vyb-copy-text">{command}</span></code></pre>
+    <pre class="bg-[var(--color-fg)] text-white text-sm font-mono pl-4 pr-[5.5rem] py-3.5 rounded-xl overflow-x-auto" data-track-type={entryType} data-track-slug={entrySlug}><code>{prompt && <span class="text-white/40 select-none mr-2">$</span>}<span class="vyb-copy-text">{command}</span></code></pre>
     <button
       type="button"
       class="vyb-copy-btn absolute top-1/2 -translate-y-1/2 right-2 flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-white text-[var(--color-fg)] hover:bg-white/90 active:scale-95 transition-all shadow-sm"
-      aria-label="Copy command to clipboard"
+      aria-label={prompt ? 'Copy command to clipboard' : 'Copy to clipboard'}
     >
       <svg class="vyb-copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
