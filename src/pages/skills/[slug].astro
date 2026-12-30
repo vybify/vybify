@@ -8,6 +8,7 @@ import CopyableCommand from '../../components/CopyableCommand.astro';
 import UpvoteScript from '../../components/UpvoteScript.astro';
 import CheckedBadge from '../../components/CheckedBadge.astro';
 import { available, checkedOn, checkOf, formatDay, isGone } from '../../lib/checks';
+import { pageUrl, SITE } from '../../lib/catalog';
 import { withStars, formatStars, formatDelta } from '../../lib/github';
 
 export async function getStaticPaths() {
@@ -44,6 +45,8 @@ const deltaStr = formatDelta(delta7d);
 const checked = checkedOn('skill', entry.id);
 const check = checkOf('skill', entry.id);
 const gone = isGone('skill', entry.id);
+const badge = `${SITE}/badge/${entry.id}.svg`;
+const badgeCode = `[![Vybify](${badge})](${pageUrl(`skills/${entry.id}`)})`;
 
 const kindLabel: Record<string, string> = {
   'claude-code-skill': 'Claude Code skill',
@@ -200,6 +203,15 @@ const kindLabel: Record<string, string> = {
       <div class="prose">
         <Content />
       </div>
+    </section>
+  )}
+
+  {checked && (
+    <section class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-6 sm:p-8 mb-8">
+      <h2 class="text-lg font-semibold mb-2">Is this your skill?</h2>
+      <p class="mb-4 text-[var(--color-fg-soft)]">Show people it passed. Paste this into your README on GitHub. The date updates each time we check again.</p>
+      <img src={`/badge/${entry.id}.svg`} alt={`Checked by Vybify, ${formatDay(checked)}`} width="215" height="28" loading="lazy" class="mb-4" />
+      <CopyableCommand command={badgeCode} label="README badge" prompt={false} />
     </section>
   )}
 
