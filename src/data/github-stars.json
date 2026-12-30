@@ -694,5 +694,25 @@
   "jakubantalik/transitions.dev": {
     "stars": 8694,
     "fetchedAt": 1798642237512
+  },
+  "warpdotdev/common-skills": {
+    "stars": 793,
+    "fetchedAt": 1798656368810
+  },
+  "millionco/react-doctor": {
+    "stars": 15384,
+    "fetchedAt": 1798656368812
+  },
+  "kunchenguid/lavish-axi": {
+    "stars": 4805,
+    "fetchedAt": 1798656368812
+  },
+  "github/gh-stack": {
+    "stars": 1846,
+    "fetchedAt": 1798656368812
+  },
+  "getsentry/skills": {
+    "stars": 1283,
+    "fetchedAt": 1798656368812
   }
 }
