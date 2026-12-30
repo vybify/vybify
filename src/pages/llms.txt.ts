@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { loadCatalog, SITE } from '../lib/catalog';
+import { BEST_LISTS, loadCatalog, pageUrl, SITE } from '../lib/catalog';
 
 export const prerender = true;
 
@@ -23,6 +23,10 @@ ${checked} skills currently carry a "Checked by Vybify" badge: their source is p
 
 - [MCP server](${SITE}/mcp): Streamable HTTP, no sign-in. Tools: search_vybify (checked_only limits it to checked listings), get_entry
 - [Full catalog](${SITE}/api/v1/catalog.json): every listing as JSON, including install commands
+
+## Picked for a need
+
+${BEST_LISTS.map((l) => `- [Best skills for ${l.need}](${pageUrl(`best/${l.slug}`)}): ${l.description}`).join('\n')}
 
 ## Browse
 

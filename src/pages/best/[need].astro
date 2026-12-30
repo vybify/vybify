@@ -1,0 +1,82 @@
+---
+export const prerender = true;
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CheckedBadge from '../../components/CheckedBadge.astro';
+import CopyableCommand from '../../components/CopyableCommand.astro';
+import { checkedOn, checkOf } from '../../lib/checks';
+import { BEST_LISTS, pageUrl, type BestList } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return BEST_LISTS.map((list) => ({ params: { need: list.slug }, props: { list } }));
+}
+
+const { list } = Astro.props as { list: BestList };
+const skills = new Map((await getCollection('skills')).map((e) => [e.id, e]));
+
+// A pick that loses its badge drops off the list at the next deploy.
+const picks = list.picks.flatMap(([slug, why]) => {
+  const entry: CollectionEntry<'skills'> | undefined = skills.get(slug);
+  const day = checkedOn('skill', slug);
+  return entry && day ? [{ entry, why, day, scripts: checkOf('skill', slug)?.scripts }] : [];
+});
+
+const title = `Best skills for ${list.need}`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: title,
+  itemListElement: picks.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.entry.data.name,
+    url: pageUrl(`skills/${p.entry.id}`),
+  })),
+};
+---
+
+<Layout title={`${title} · vybify`} description={list.description} structuredData={structuredData} noindex={!picks.length}>
+  <a href="/skills" class="inline-flex items-center gap-1.5 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-accent)] transition mb-6">
+    <span aria-hidden="true">←</span> All skills
+  </a>
+
+  <div class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">{title}</h1>
+    <p class="text-lg text-[var(--color-fg-muted)]">{list.intro}</p>
+    <p class="mt-3 text-sm text-[var(--color-fg-muted)]">
+      We chose these by reading what each skill tells the agent to do. We haven’t tested them against each other. Every one has the <a href="/checked" class="text-[var(--color-accent)] hover:underline">Checked by Vybify</a> badge, which means an automatic safety scan, not a promise.
+    </p>
+
+    {picks.length ? (
+      <ol class="mt-8 space-y-4">
+        {picks.map(({ entry, why, day, scripts }) => (
+          <li class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-5 sm:p-6 min-w-0">
+            <h2 class="text-xl font-semibold break-words">
+              <a href={`/skills/${entry.id}`} class="hover:text-[var(--color-accent)] transition">{entry.data.name}</a>
+            </h2>
+            {entry.data.author && <p class="text-sm text-[var(--color-fg-muted)]">by {entry.data.author}</p>}
+            <p class="mt-3 text-[var(--color-fg-soft)] leading-relaxed">{why}</p>
+            <p class="mt-3"><CheckedBadge on={day} /></p>
+            {scripts && <p class="mt-2 text-sm text-[var(--color-fg-muted)]">Includes scripts that can run on your computer. Read them before you install.</p>}
+            {entry.data.install && (
+              <div class="mt-4">
+                <CopyableCommand command={entry.data.install} label="Install" entryType="skill" entrySlug={entry.id} />
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="mt-8">None of our picks has a current badge right now. <a href="/skills" class="text-[var(--color-accent)] hover:underline">Browse all skills</a>.</p>
+    )}
+
+    <h2 class="mt-12 text-lg font-semibold mb-3">Other lists</h2>
+    <ul class="flex flex-wrap gap-2">
+      {BEST_LISTS.filter((l) => l.slug !== list.slug).map((l) => (
+        <li>
+          <a href={`/best/${l.slug}`} class="inline-flex px-3 py-2 rounded-full text-sm border border-[var(--color-border)] bg-[var(--color-card)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition">Best for {l.need}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Layout>

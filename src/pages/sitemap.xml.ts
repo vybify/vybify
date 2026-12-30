@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { loadCatalog, pageUrl, SITE } from '../lib/catalog';
+import { BEST_LISTS, loadCatalog, pageUrl, SITE } from '../lib/catalog';
 import { getCollection } from 'astro:content';
 
 export const prerender = true;
@@ -11,6 +11,7 @@ export const GET: APIRoute = async () => {
   const urls = [
     `${SITE}/`,
     ...['browse', 'projects', 'skills', 'starter', 'checked'].map(pageUrl),
+    ...BEST_LISTS.map((l) => pageUrl(`best/${l.slug}`)),
     ...entries.map((e) => e.vybify_url),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
