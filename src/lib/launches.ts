@@ -64,6 +64,8 @@ export async function listRising(supabase: SupabaseClient, launches: Launch[], l
     .select('entry_slug')
     .like('entry_slug', 'launch:%')
     .gte('created_at', new Date(since(RISING.votedWithinDays)).toISOString())
+    // Someone could write a vote directly with a date in the future, and it would never age out.
+    .lte('created_at', new Date().toISOString())
     .order('created_at', { ascending: false })
     .limit(1000);
   if (error) throw new Error(`Could not load votes: ${error.message}`);
