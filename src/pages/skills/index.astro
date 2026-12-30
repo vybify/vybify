@@ -2,12 +2,19 @@
 export const prerender = true;
 import Layout from '../../layouts/Layout.astro';
 import SearchableGrid from '../../components/SearchableGrid.astro';
+import { BEST_LISTS } from '../../lib/catalog';
 ---
 
 <Layout title="Skills · vybify">
   <section class="mb-6">
     <h1 class="text-2xl sm:text-3xl font-semibold text-[var(--color-fg)] mb-1">Skills</h1>
     <p class="text-[var(--color-fg-muted)]">Skills, MCP servers, and rule packs — ranked by GitHub stars.</p>
+    <nav aria-label="Best skills by need" class="mt-4 flex flex-wrap items-center gap-2">
+      <span class="text-sm text-[var(--color-fg-muted)]">Best skills for</span>
+      {BEST_LISTS.map((l) => (
+        <a href={`/best/${l.slug}`} class="inline-flex px-3 py-1.5 rounded-full text-sm border border-[var(--color-border)] bg-[var(--color-card)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition">{l.need}</a>
+      ))}
+    </nav>
   </section>
 
   <SearchableGrid type="skill" />
