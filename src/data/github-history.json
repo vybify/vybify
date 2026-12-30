@@ -19,6 +19,10 @@
     {
       "date": "2026-12-29",
       "stars": 57028
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 57079
     }
   ],
   "reworkd/AgentGPT": [
@@ -41,6 +45,10 @@
     {
       "date": "2026-12-29",
       "stars": 36259
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 36260
     }
   ],
   "Aider-AI/aider": [
@@ -63,6 +71,10 @@
     {
       "date": "2026-12-29",
       "stars": 50648
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 50651
     }
   ],
   "Significant-Gravitas/AutoGPT": [
@@ -85,6 +97,10 @@
     {
       "date": "2026-12-29",
       "stars": 188819
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 188830
     }
   ],
   "stackblitz/bolt.new": [
@@ -107,6 +123,10 @@
     {
       "date": "2026-12-29",
       "stars": 16638
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 16636
     }
   ],
   "browser-use/browser-use": [
@@ -129,6 +149,10 @@
     {
       "date": "2026-12-29",
       "stars": 124639
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 124700
     }
   ],
   "anthropics/claude-code": [
@@ -151,6 +175,10 @@
     {
       "date": "2026-12-29",
       "stars": 160883
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 160987
     }
   ],
   "getAsterisk/claudia": [
@@ -172,6 +200,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 22497
+    },
+    {
+      "date": "2026-12-30",
       "stars": 22497
     }
   ],
@@ -195,6 +227,10 @@
     {
       "date": "2026-12-29",
       "stars": 72431
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 72449
     }
   ],
   "getagentseal/codeburn": [
@@ -217,6 +253,10 @@
     {
       "date": "2026-12-29",
       "stars": 12214
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 12222
     }
   ],
   "sourcegraph/cody-public-snapshot": [
@@ -239,6 +279,10 @@
     {
       "date": "2026-12-29",
       "stars": 3787
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 3786
     }
   ],
   "continuedev/continue": [
@@ -261,6 +305,10 @@
     {
       "date": "2026-12-29",
       "stars": 36752
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 36758
     }
   ],
   "olane-labs/copass-harness": [
@@ -282,6 +330,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 4
+    },
+    {
+      "date": "2026-12-30",
       "stars": 4
     }
   ],
@@ -305,6 +357,10 @@
     {
       "date": "2026-12-29",
       "stars": 62381
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 62406
     }
   ],
   "stitionai/devika": [
@@ -327,6 +383,10 @@
     {
       "date": "2026-12-29",
       "stars": 19541
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 19540
     }
   ],
   "firecrawl/firecrawl": [
@@ -349,6 +409,10 @@
     {
       "date": "2026-12-29",
       "stars": 225369
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 225948
     }
   ],
   "block/goose": [
@@ -371,6 +435,10 @@
     {
       "date": "2026-12-29",
       "stars": 58358
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 58391
     }
   ],
   "AntonOsika/gpt-engineer": [
@@ -393,6 +461,10 @@
     {
       "date": "2026-12-29",
       "stars": 54895
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 54889
     }
   ],
   "Pythagora-io/gpt-pilot": [
@@ -415,6 +487,10 @@
     {
       "date": "2026-12-29",
       "stars": 33605
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 33604
     }
   ],
   "safishamsi/graphify": [
@@ -437,6 +513,10 @@
     {
       "date": "2026-12-29",
       "stars": 166316
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 166961
     }
   ],
   "langchain-ai/langchain": [
@@ -459,6 +539,10 @@
     {
       "date": "2026-12-29",
       "stars": 151334
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 151364
     }
   ],
   "geekan/MetaGPT": [
@@ -481,6 +565,10 @@
     {
       "date": "2026-12-29",
       "stars": 71883
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 71892
     }
   ],
   "OpenInterpreter/open-interpreter": [
@@ -503,6 +591,10 @@
     {
       "date": "2026-12-29",
       "stars": 69152
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 69158
     }
   ],
   "All-Hands-AI/OpenHands": [
@@ -525,6 +617,10 @@
     {
       "date": "2026-12-29",
       "stars": 96658
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 96715
     }
   ],
   "wandb/openui": [
@@ -547,6 +643,10 @@
     {
       "date": "2026-12-29",
       "stars": 23114
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 23118
     }
   ],
   "plandex-ai/plandex": [
@@ -569,6 +669,10 @@
     {
       "date": "2026-12-29",
       "stars": 15945
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 15943
     }
   ],
   "qodo-ai/pr-agent": [
@@ -591,6 +695,10 @@
     {
       "date": "2026-12-29",
       "stars": 17342
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 17362
     }
   ],
   "smallcloudai/refact": [
@@ -612,6 +720,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 3532
+    },
+    {
+      "date": "2026-12-30",
       "stars": 3532
     }
   ],
@@ -635,6 +747,10 @@
     {
       "date": "2026-12-29",
       "stars": 110983
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 111091
     }
   ],
   "abi/screenshot-to-code": [
@@ -657,6 +773,10 @@
     {
       "date": "2026-12-29",
       "stars": 81967
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 81968
     }
   ],
   "shadcn-ui/ui": [
@@ -679,6 +799,10 @@
     {
       "date": "2026-12-29",
       "stars": 131955
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 132050
     }
   ],
   "smol-ai/developer": [
@@ -700,6 +824,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 12165
+    },
+    {
+      "date": "2026-12-30",
       "stars": 12165
     }
   ],
@@ -723,6 +851,10 @@
     {
       "date": "2026-12-29",
       "stars": 21050
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 21052
     }
   ],
   "sweepai/sweep": [
@@ -744,6 +876,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 7693
+    },
+    {
+      "date": "2026-12-30",
       "stars": 7693
     }
   ],
@@ -767,6 +903,10 @@
     {
       "date": "2026-12-29",
       "stars": 33911
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 33907
     }
   ],
   "zed-industries/zed": [
@@ -789,6 +929,10 @@
     {
       "date": "2026-12-29",
       "stars": 97818
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 97892
     }
   ],
   "aaron-he-zhu/seo-geo-claude-skills": [
@@ -811,6 +955,10 @@
     {
       "date": "2026-12-29",
       "stars": 270
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 273
     }
   ],
   "addyosmani/web-quality-skills": [
@@ -833,6 +981,10 @@
     {
       "date": "2026-12-29",
       "stars": 3379
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 3382
     }
   ],
   "steipete/agent-rules": [
@@ -855,6 +1007,10 @@
     {
       "date": "2026-12-29",
       "stars": 5654
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 5653
     }
   ],
   "agentspace-so/agent-skills": [
@@ -876,6 +1032,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 17
+    },
+    {
+      "date": "2026-12-30",
       "stars": 17
     }
   ],
@@ -899,6 +1059,10 @@
     {
       "date": "2026-12-29",
       "stars": 11
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 11
     }
   ],
   "alchaincyf/huashu-design": [
@@ -921,6 +1085,10 @@
     {
       "date": "2026-12-29",
       "stars": 33008
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 33050
     }
   ],
   "alchaincyf/nuwa-skill": [
@@ -943,6 +1111,10 @@
     {
       "date": "2026-12-29",
       "stars": 41578
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 41632
     }
   ],
   "antfu/skills": [
@@ -965,6 +1137,10 @@
     {
       "date": "2026-12-29",
       "stars": 6178
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 6183
     }
   ],
   "anthropics/anthropic-cookbook": [
@@ -987,6 +1163,10 @@
     {
       "date": "2026-12-29",
       "stars": 56992
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 57031
     }
   ],
   "anthropics/anthropic-quickstarts": [
@@ -1009,6 +1189,10 @@
     {
       "date": "2026-12-29",
       "stars": 22883
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 22897
     }
   ],
   "anthropics/skills": [
@@ -1031,6 +1215,10 @@
     {
       "date": "2026-12-29",
       "stars": 213416
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 213691
     }
   ],
   "arvindrk/extract-design-system": [
@@ -1053,6 +1241,10 @@
     {
       "date": "2026-12-29",
       "stars": 435
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 437
     }
   ],
   "avdlee/swiftui-agent-skill": [
@@ -1074,6 +1266,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 4004
+    },
+    {
+      "date": "2026-12-30",
       "stars": 4004
     }
   ],
@@ -1097,6 +1293,10 @@
     {
       "date": "2026-12-29",
       "stars": 61026
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 61091
     }
   ],
   "PatrickJS/awesome-cursorrules": [
@@ -1119,6 +1319,10 @@
     {
       "date": "2026-12-29",
       "stars": 41276
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 41280
     }
   ],
   "punkpeye/awesome-mcp-servers": [
@@ -1141,6 +1345,10 @@
     {
       "date": "2026-12-29",
       "stars": 99715
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 99746
     }
   ],
   "better-auth/skills": [
@@ -1162,6 +1370,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 241
+    },
+    {
+      "date": "2026-12-30",
       "stars": 241
     }
   ],
@@ -1185,6 +1397,10 @@
     {
       "date": "2026-12-29",
       "stars": 1760
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 1762
     }
   ],
   "ryoppippi/ccusage": [
@@ -1207,6 +1423,10 @@
     {
       "date": "2026-12-29",
       "stars": 20088
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 20106
     }
   ],
   "charon-fan/agent-playbook": [
@@ -1228,6 +1448,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 93
+    },
+    {
+      "date": "2026-12-30",
       "stars": 93
     }
   ],
@@ -1251,6 +1475,10 @@
     {
       "date": "2026-12-29",
       "stars": 38755
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 38764
     }
   ],
   "eyaltoledano/claude-task-master": [
@@ -1273,6 +1501,10 @@
     {
       "date": "2026-12-29",
       "stars": 28680
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 28683
     }
   ],
   "cloudflare/skills": [
@@ -1295,6 +1527,10 @@
     {
       "date": "2026-12-29",
       "stars": 3818
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 3823
     }
   ],
   "upstash/context7": [
@@ -1317,6 +1553,10 @@
     {
       "date": "2026-12-29",
       "stars": 67121
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 67165
     }
   ],
   "microsoft/github-copilot-for-azure": [
@@ -1338,6 +1578,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 280
+    },
+    {
+      "date": "2026-12-30",
       "stars": 280
     }
   ],
@@ -1361,6 +1605,10 @@
     {
       "date": "2026-12-29",
       "stars": 69332
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 69681
     }
   ],
   "currents-dev/playwright-best-practices-skill": [
@@ -1383,6 +1631,10 @@
     {
       "date": "2026-12-29",
       "stars": 468
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 469
     }
   ],
   "pontusab/cursor.directory": [
@@ -1404,6 +1656,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 4034
+    },
+    {
+      "date": "2026-12-30",
       "stars": 4034
     }
   ],
@@ -1427,6 +1683,10 @@
     {
       "date": "2026-12-29",
       "stars": 6272
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 6278
     }
   ],
   "emilkowalski/skill": [
@@ -1449,6 +1709,10 @@
     {
       "date": "2026-12-29",
       "stars": 69132
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 69363
     }
   ],
   "expo/skills": [
@@ -1471,6 +1735,10 @@
     {
       "date": "2026-12-29",
       "stars": 4485
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 4490
     }
   ],
   "jlowin/fastmcp": [
@@ -1493,6 +1761,10 @@
     {
       "date": "2026-12-29",
       "stars": 29172
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 29183
     }
   ],
   "firebase/agent-skills": [
@@ -1515,6 +1787,10 @@
     {
       "date": "2026-12-29",
       "stars": 571
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 573
     }
   ],
   "firecrawl/cli": [
@@ -1537,6 +1813,10 @@
     {
       "date": "2026-12-29",
       "stars": 727
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 728
     }
   ],
   "firecrawl/skills": [
@@ -1559,6 +1839,10 @@
     {
       "date": "2026-12-29",
       "stars": 219
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 220
     }
   ],
   "franalgaba/grimoire": [
@@ -1580,6 +1864,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 6
+    },
+    {
+      "date": "2026-12-30",
       "stars": 6
     }
   ],
@@ -1603,6 +1891,10 @@
     {
       "date": "2026-12-29",
       "stars": 71
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 71
     }
   ],
   "github/awesome-copilot": [
@@ -1625,6 +1917,10 @@
     {
       "date": "2026-12-29",
       "stars": 42542
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 42562
     }
   ],
   "google-gemini/gemini-skills": [
@@ -1647,6 +1943,10 @@
     {
       "date": "2026-12-29",
       "stars": 8629
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 8738
     }
   ],
   "google-labs-code/stitch-skills": [
@@ -1669,6 +1969,10 @@
     {
       "date": "2026-12-29",
       "stars": 19153
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 19181
     }
   ],
   "googleworkspace/cli": [
@@ -1691,6 +1995,10 @@
     {
       "date": "2026-12-29",
       "stars": 32961
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 32976
     }
   ],
   "halthelobster/proactive-agent": [
@@ -1712,6 +2020,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 22
+    },
+    {
+      "date": "2026-12-30",
       "stars": 22
     }
   ],
@@ -1735,6 +2047,10 @@
     {
       "date": "2026-12-29",
       "stars": 4
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 4
     }
   ],
   "heygen-com/hyperframes": [
@@ -1757,6 +2073,10 @@
     {
       "date": "2026-12-29",
       "stars": 116157
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 116792
     }
   ],
   "hugmouse/skills": [
@@ -1778,6 +2098,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 3
+    },
+    {
+      "date": "2026-12-30",
       "stars": 3
     }
   ],
@@ -1801,6 +2125,10 @@
     {
       "date": "2026-12-29",
       "stars": 3491
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 3507
     }
   ],
   "ibelick/ui-skills": [
@@ -1823,6 +2151,10 @@
     {
       "date": "2026-12-29",
       "stars": 12778
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 12796
     }
   ],
   "pbakaus/impeccable": [
@@ -1845,6 +2177,10 @@
     {
       "date": "2026-12-29",
       "stars": 132657
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 133637
     }
   ],
   "infsh-skills/skills": [
@@ -1867,6 +2203,10 @@
     {
       "date": "2026-12-29",
       "stars": 851
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 853
     }
   ],
   "intellectronica/agent-skills": [
@@ -1889,6 +2229,10 @@
     {
       "date": "2026-12-29",
       "stars": 306
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 307
     }
   ],
   "jeffallan/claude-skills": [
@@ -1911,6 +2255,10 @@
     {
       "date": "2026-12-29",
       "stars": 12838
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 12847
     }
   ],
   "jimliu/baoyu-skills": [
@@ -1933,6 +2281,10 @@
     {
       "date": "2026-12-29",
       "stars": 28821
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 28850
     }
   ],
   "juliusbrussee/caveman": [
@@ -1955,6 +2307,10 @@
     {
       "date": "2026-12-29",
       "stars": 129400
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 129567
     }
   ],
   "kadajett/agent-nestjs-skills": [
@@ -1976,6 +2332,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 308
+    },
+    {
+      "date": "2026-12-30",
       "stars": 308
     }
   ],
@@ -1999,6 +2359,10 @@
     {
       "date": "2026-12-29",
       "stars": 60221
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 60282
     }
   ],
   "larksuite/cli": [
@@ -2021,6 +2385,10 @@
     {
       "date": "2026-12-29",
       "stars": 18524
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 18540
     }
   ],
   "leonxlnx/taste-skill": [
@@ -2043,6 +2411,10 @@
     {
       "date": "2026-12-29",
       "stars": 134902
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 135306
     }
   ],
   "lllllllama/ai-paper-reproduction-skill": [
@@ -2064,6 +2436,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 472
+    },
+    {
+      "date": "2026-12-30",
       "stars": 472
     }
   ],
@@ -2087,6 +2463,10 @@
     {
       "date": "2026-12-29",
       "stars": 117
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 118
     }
   ],
   "mastra-ai/skills": [
@@ -2108,6 +2488,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 113
+    },
+    {
+      "date": "2026-12-30",
       "stars": 113
     }
   ],
@@ -2131,6 +2515,10 @@
     {
       "date": "2026-12-29",
       "stars": 360359
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 361902
     }
   ],
   "modelcontextprotocol/servers": [
@@ -2153,6 +2541,10 @@
     {
       "date": "2026-12-29",
       "stars": 93287
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 93309
     }
   ],
   "mem0ai/mem0": [
@@ -2175,6 +2567,10 @@
     {
       "date": "2026-12-29",
       "stars": 71135
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 71172
     }
   ],
   "microsoft/azure-skills": [
@@ -2197,6 +2593,10 @@
     {
       "date": "2026-12-29",
       "stars": 1734
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 1736
     }
   ],
   "microsoft/playwright-cli": [
@@ -2219,6 +2619,10 @@
     {
       "date": "2026-12-29",
       "stars": 16271
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 16288
     }
   ],
   "neondatabase/agent-skills": [
@@ -2240,6 +2644,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 132
+    },
+    {
+      "date": "2026-12-30",
       "stars": 132
     }
   ],
@@ -2263,6 +2671,10 @@
     {
       "date": "2026-12-29",
       "stars": 175544
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 176362
     }
   ],
   "obra/superpowers": [
@@ -2285,6 +2697,10 @@
     {
       "date": "2026-12-29",
       "stars": 345433
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 345897
     }
   ],
   "op7418/humanizer-zh": [
@@ -2307,6 +2723,10 @@
     {
       "date": "2026-12-29",
       "stars": 25890
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 25965
     }
   ],
   "othmanadi/planning-with-files": [
@@ -2329,6 +2749,10 @@
     {
       "date": "2026-12-29",
       "stars": 28861
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 28879
     }
   ],
   "pexoai/pexo-skills": [
@@ -2350,6 +2774,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 849
+    },
+    {
+      "date": "2026-12-30",
       "stars": 849
     }
   ],
@@ -2373,6 +2801,10 @@
     {
       "date": "2026-12-29",
       "stars": 41645
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 41678
     }
   ],
   "remotion-dev/skills": [
@@ -2395,6 +2827,10 @@
     {
       "date": "2026-12-29",
       "stars": 10560
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 10629
     }
   ],
   "resciencelab/opc-skills": [
@@ -2417,6 +2853,10 @@
     {
       "date": "2026-12-29",
       "stars": 1968
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 1969
     }
   ],
   "roin-orca/skills": [
@@ -2438,6 +2878,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 18
+    },
+    {
+      "date": "2026-12-30",
       "stars": 18
     }
   ],
@@ -2461,6 +2905,10 @@
     {
       "date": "2026-12-29",
       "stars": 79
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 79
     }
   ],
   "shadcn/ui": [
@@ -2483,6 +2931,10 @@
     {
       "date": "2026-12-29",
       "stars": 131955
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 132051
     }
   ],
   "sickn33/antigravity-awesome-skills": [
@@ -2505,6 +2957,10 @@
     {
       "date": "2026-12-29",
       "stars": 55891
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 55973
     }
   ],
   "sleekdotdesign/agent-skills": [
@@ -2526,6 +2982,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 611
+    },
+    {
+      "date": "2026-12-30",
       "stars": 611
     }
   ],
@@ -2549,6 +3009,10 @@
     {
       "date": "2026-12-29",
       "stars": 610
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 611
     }
   ],
   "soultrace-ai/soultrace-skill": [
@@ -2570,6 +3034,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 23
+    },
+    {
+      "date": "2026-12-30",
       "stars": 23
     }
   ],
@@ -2593,6 +3061,10 @@
     {
       "date": "2026-12-29",
       "stars": 117
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 117
     }
   ],
   "steipete/clawdis": [
@@ -2615,6 +3087,10 @@
     {
       "date": "2026-12-29",
       "stars": 397022
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 397106
     }
   ],
   "sugarforever/01coder-agent-skills": [
@@ -2636,6 +3112,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 141
+    },
+    {
+      "date": "2026-12-30",
       "stars": 141
     }
   ],
@@ -2659,6 +3139,10 @@
     {
       "date": "2026-12-29",
       "stars": 3311
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 3316
     }
   ],
   "SuperClaude-Org/SuperClaude_Framework": [
@@ -2681,6 +3165,10 @@
     {
       "date": "2026-12-29",
       "stars": 24037
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 24035
     }
   ],
   "tavily-ai/skills": [
@@ -2702,6 +3190,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 504
+    },
+    {
+      "date": "2026-12-30",
       "stars": 504
     }
   ],
@@ -2725,6 +3217,10 @@
     {
       "date": "2026-12-29",
       "stars": 6846
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 6862
     }
   ],
   "useai-pro/openclaw-skills-security": [
@@ -2747,6 +3243,10 @@
     {
       "date": "2026-12-29",
       "stars": 76
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 75
     }
   ],
   "vercel-labs/agent-skills": [
@@ -2769,6 +3269,10 @@
     {
       "date": "2026-12-29",
       "stars": 36504
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 36546
     }
   ],
   "vercel/ai": [
@@ -2791,6 +3295,10 @@
     {
       "date": "2026-12-29",
       "stars": 28789
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 28807
     }
   ],
   "vercel-labs/next-skills": [
@@ -2812,6 +3320,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 999
+    },
+    {
+      "date": "2026-12-30",
       "stars": 999
     }
   ],
@@ -2835,6 +3347,10 @@
     {
       "date": "2026-12-29",
       "stars": 45652
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 45768
     }
   ],
   "vercel/turborepo": [
@@ -2857,6 +3373,10 @@
     {
       "date": "2026-12-29",
       "stars": 31543
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 31537
     }
   ],
   "wshobson/agents": [
@@ -2879,6 +3399,10 @@
     {
       "date": "2026-12-29",
       "stars": 44244
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 44277
     }
   ],
   "xixu-me/skills": [
@@ -2901,6 +3425,10 @@
     {
       "date": "2026-12-29",
       "stars": 78
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 78
     }
   ],
   "emilkowalski/skills": [
@@ -2915,6 +3443,10 @@
     {
       "date": "2026-12-29",
       "stars": 69132
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 69363
     }
   ],
   "google/agents-cli": [
@@ -2929,6 +3461,10 @@
     {
       "date": "2026-12-29",
       "stars": 6660
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 6666
     }
   ],
   "greensock/gsap-skills": [
@@ -2943,6 +3479,10 @@
     {
       "date": "2026-12-29",
       "stars": 20655
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 20708
     }
   ],
   "higgsfield-ai/skills": [
@@ -2957,6 +3497,10 @@
     {
       "date": "2026-12-29",
       "stars": 2284
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 2354
     }
   ],
   "lllllllama/rigorpilot-skills": [
@@ -2970,6 +3514,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 472
+    },
+    {
+      "date": "2026-12-30",
       "stars": 472
     }
   ],
@@ -2985,6 +3533,10 @@
     {
       "date": "2026-12-29",
       "stars": 443
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 444
     }
   ],
   "uxpilot-ai/frontend-design-skill": [
@@ -2999,6 +3551,10 @@
     {
       "date": "2026-12-29",
       "stars": 214
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 215
     }
   ],
   "vyralcontent/content-skills": [
@@ -3013,6 +3569,10 @@
     {
       "date": "2026-12-29",
       "stars": 600
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 609
     }
   ],
   "wind-alice/alicemarket": [
@@ -3027,6 +3587,10 @@
     {
       "date": "2026-12-29",
       "stars": 283
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 283
     }
   ],
   "addyosmani/agent-skills": [
@@ -3037,6 +3601,10 @@
     {
       "date": "2026-12-29",
       "stars": 127365
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 127533
     }
   ],
   "browser-act/skills": [
@@ -3046,6 +3614,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 6511
+    },
+    {
+      "date": "2026-12-30",
       "stars": 6511
     }
   ],
@@ -3057,6 +3629,10 @@
     {
       "date": "2026-12-29",
       "stars": 29591
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 31919
     }
   ],
   "herdrdev/herdr": [
@@ -3067,6 +3643,10 @@
     {
       "date": "2026-12-29",
       "stars": 56830
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 56907
     }
   ],
   "jakubkrehel/make-interfaces-feel-better": [
@@ -3077,6 +3657,10 @@
     {
       "date": "2026-12-29",
       "stars": 4733
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 4734
     }
   ],
   "jakubkrehel/skills": [
@@ -3087,6 +3671,10 @@
     {
       "date": "2026-12-29",
       "stars": 14734
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 14771
     }
   ],
   "mcollina/skills": [
@@ -3096,6 +3684,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 2008
+    },
+    {
+      "date": "2026-12-30",
       "stars": 2008
     }
   ],
@@ -3107,6 +3699,10 @@
     {
       "date": "2026-12-29",
       "stars": 999
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 1000
     }
   ],
   "nexscope-ai/ecommerce-skills": [
@@ -3117,6 +3713,10 @@
     {
       "date": "2026-12-29",
       "stars": 1978
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 1993
     }
   ],
   "obsidianmd/obsidian-skills": [
@@ -3127,6 +3727,10 @@
     {
       "date": "2026-12-29",
       "stars": 60221
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 60282
     }
   ],
   "typesafe-ai/skills": [
@@ -3137,66 +3741,164 @@
     {
       "date": "2026-12-29",
       "stars": 2957
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 2959
     }
   ],
   "bmad-code-org/bmad-method": [
     {
       "date": "2026-12-29",
       "stars": 57499
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 57537
     }
   ],
   "cloudai-x/threejs-skills": [
     {
       "date": "2026-12-29",
       "stars": 5833
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 5860
     }
   ],
   "flutter/agent-plugins": [
     {
       "date": "2026-12-29",
       "stars": 3285
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 3293
     }
   ],
   "gamedev-skills/awesome-gamedev-agent-skills": [
     {
       "date": "2026-12-29",
       "stars": 19161
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 19454
     }
   ],
   "humanlayer/skills": [
     {
       "date": "2026-12-29",
       "stars": 6195
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 6198
     }
   ],
   "multica-ai/andrej-karpathy-skills": [
     {
       "date": "2026-12-29",
       "stars": 243845
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 244065
     }
   ],
   "petergyang/no-ai-slop": [
     {
       "date": "2026-12-29",
       "stars": 14463
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 14484
     }
   ],
   "samber/cc-skills-golang": [
     {
       "date": "2026-12-29",
       "stars": 4221
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 4226
     }
   ],
   "software-mansion/argent": [
     {
       "date": "2026-12-29",
       "stars": 3451
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 3454
     }
   ],
   "vuejs-ai/skills": [
     {
       "date": "2026-12-29",
       "stars": 3491
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 3507
+    }
+  ],
+  "apollographql/skills": [
+    {
+      "date": "2026-12-30",
+      "stars": 146
+    }
+  ],
+  "backnotprop/pstack": [
+    {
+      "date": "2026-12-30",
+      "stars": 10133
+    }
+  ],
+  "elevenlabs/skills": [
+    {
+      "date": "2026-12-30",
+      "stars": 690
+    }
+  ],
+  "firecrawl/firecrawl-workflows": [
+    {
+      "date": "2026-12-30",
+      "stars": 263
+    }
+  ],
+  "jakubantalik/transitions.dev": [
+    {
+      "date": "2026-12-30",
+      "stars": 8694
+    }
+  ],
+  "lusor-ai/lusor": [
+    {
+      "date": "2026-12-30",
+      "stars": 3165
+    }
+  ],
+  "mitsuhiko/gh-issue-sync": [
+    {
+      "date": "2026-12-30",
+      "stars": 173
+    }
+  ],
+  "stripe/ai": [
+    {
+      "date": "2026-12-30",
+      "stars": 2179
+    }
+  ],
+  "stripe/link-cli": [
+    {
+      "date": "2026-12-30",
+      "stars": 985
     }
   ]
 }
