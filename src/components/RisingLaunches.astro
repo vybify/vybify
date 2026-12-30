@@ -1,0 +1,24 @@
+---
+import { listLaunches, listRising } from '../lib/launches';
+import LaunchCard from './LaunchCard.astro';
+
+// Shows nothing at all until somebody has upvoted a recent launch.
+const rising = await listLaunches(Astro.locals.supabase)
+  .then((launches) => listRising(Astro.locals.supabase, launches))
+  .catch((err) => {
+    console.error(err);
+    return [];
+  });
+---
+
+{rising.length > 0 && (
+  <section class="mb-14">
+    <header class="flex items-baseline justify-between mb-4">
+      <h2 class="text-xl font-semibold">Rising launches</h2>
+      <a href="/launches" class="text-sm text-[var(--color-accent)] hover:underline">See all</a>
+    </header>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {rising.map((launch) => <LaunchCard launch={launch} />)}
+    </div>
+  </section>
+)}

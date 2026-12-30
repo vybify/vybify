@@ -1,13 +1,15 @@
 ---
 import type { Launch } from '../lib/launches';
-import { launchCheckedOn, launchImage, launchPath } from '../lib/launches';
+import { launchCheckedOn, launchImage, launchPath, launchVoteSlug } from '../lib/launches';
 import LaunchImage from './LaunchImage.astro';
 import CheckedBadge from './CheckedBadge.astro';
 
 interface Props {
   launch: Launch;
+  /** Show an upvote button. The page must include UpvoteScript. */
+  vote?: boolean;
 }
-const { launch } = Astro.props;
+const { launch, vote = false } = Astro.props;
 const checked = launchCheckedOn(launch);
 const builtWith = launch.built_with.slice(0, 2).join(', ');
 ---
@@ -20,8 +22,22 @@ const builtWith = launch.built_with.slice(0, 2).join(', ');
       {checked && <CheckedBadge on={checked} small />}
     </h3>
     <p class="mt-1 text-sm text-[var(--color-fg-muted)] leading-snug line-clamp-2 min-h-[2.75em]">{launch.tagline}</p>
-    <p class="mt-3 text-xs text-[var(--color-fg-muted)] truncate">
-      {launch.maker_name ? `by ${launch.maker_name}` : 'New launch'}{builtWith && ` · ${builtWith}`}
-    </p>
+    <div class="mt-3 flex items-center justify-between gap-3">
+      <p class="min-w-0 text-xs text-[var(--color-fg-muted)] truncate">
+        {launch.maker_name ? `by ${launch.maker_name}` : 'New launch'}{builtWith && ` · ${builtWith}`}
+      </p>
+      {vote && (
+        <button
+          type="button"
+          class="vyb-upvote relative z-10 shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition"
+          data-entry-type={launch.type}
+          data-entry-slug={launchVoteSlug(launch.id)}
+          aria-label={`Upvote ${launch.name}`}
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+          <span class="vyb-upvote-count tnum font-medium">0</span>
+        </button>
+      )}
+    </div>
   </div>
 </article>
