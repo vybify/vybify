@@ -32,6 +32,8 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    {/* Proves to Google Search Console that we own the site. Removing it disconnects us. */}
+    {path === '/' && <meta name="google-site-verification" content="78jg_lJtbpGpqhJpCtfmSgfPeKAiMmLfpgcUNvutxWQ" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

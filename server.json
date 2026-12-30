@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vybify/vybify",
+  "title": "Vybify",
+  "description": "Search vibe-coded projects and AI agent skills listed on Vybify. Read-only, no sign-in.",
+  "version": "0.1.0",
+  "websiteUrl": "https://vybify.com",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://vybify.com/mcp" }
+  ]
+}
