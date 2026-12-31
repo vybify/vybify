@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
   const entries = (await loadCatalog()).filter((e) => !thin.has(e.id));
   const urls = [
     `${SITE}/`,
-    ...['browse', 'projects', 'skills', 'starter', 'checked'].map(pageUrl),
+    ...['browse', 'projects', 'skills', 'starter', 'checked', 'agent-skill-safety'].map(pageUrl),
     ...BEST_LISTS.map((l) => pageUrl(`best/${l.slug}`)),
     ...entries.map((e) => e.vybify_url),
   ];
