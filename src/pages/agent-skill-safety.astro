@@ -1,0 +1,78 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+import { available, checkedOn, checkOf, formatDay } from '../lib/checks';
+import { BEST_LISTS, pageUrl, SITE } from '../lib/catalog';
+
+const skills = await available('skills');
+const passed = skills.filter((e) => checkedOn('skill', e.id));
+const withScripts = passed.filter((e) => checkOf('skill', e.id)?.scripts).length;
+const flagged = skills.filter((e) => checkOf('skill', e.id)?.why === 'scan').length;
+const counted = formatDay(new Date().toISOString().slice(0, 10));
+
+const title = 'Are agent skills safe to install?';
+const description =
+  'Not automatically. What an AI agent skill can do on your computer, how to check a SKILL.md before you install it, and how to scan it yourself.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: '2026-12-31',
+  author: { '@type': 'Organization', name: 'Vybify', url: SITE },
+  mainEntityOfPage: pageUrl('agent-skill-safety'),
+};
+const link = 'text-[var(--color-accent)] hover:underline';
+const code = 'mt-3 overflow-x-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] p-4 font-mono text-sm';
+const claudeDocs = 'https://code.claude.com/docs/en/skills';
+---
+
+<Layout title={`${title} How to check one · vybify`} description={description} structuredData={structuredData}>
+  <article class="max-w-2xl min-w-0 break-words">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">{title}</h1>
+    <p class="mt-4 text-lg text-[var(--color-fg-muted)]">
+      Not automatically. A skill is a folder of instructions, and sometimes code, that your AI agent acts on. Treat one from a stranger like any other software from a stranger: read it before you install it.
+    </p>
+
+    <h2 class="mt-10 text-xl font-semibold">What a skill can do</h2>
+    <ul class="mt-3 list-disc pl-5 space-y-2">
+      <li>Tell your agent to run commands, change files or send information somewhere. The agent reads those instructions as part of its job.</li>
+      <li>Bring scripts that your agent can run on your computer.</li>
+      <li>In Claude Code, run a shell command before Claude has even seen the skill, using the <code class="font-mono text-sm">{'!`command`'}</code> syntax.</li>
+      <li>In Claude Code, let tools run without asking you, through the <code class="font-mono text-sm">allowed-tools</code> line at the top of SKILL.md.</li>
+    </ul>
+    <p class="mt-3">The last two are described in <a class={link} href={claudeDocs} rel="noopener">Claude Code’s skill documentation</a>. Other agents have their own rules.</p>
+
+    <h2 class="mt-10 text-xl font-semibold">How to check a skill before you install it</h2>
+    <ol class="mt-3 list-decimal pl-5 space-y-3">
+      <li><strong>Find the source.</strong> Open the repository the install command points to. Check who owns it, and that the skill you want is really in it.</li>
+      <li><strong>Read SKILL.md from the first line.</strong> Look at the settings block at the top for <code class="font-mono text-sm">allowed-tools</code> and <code class="font-mono text-sm">hooks</code>, which can run commands on their own. Search the text for <code class="font-mono text-sm">{'!`'}</code>.</li>
+      <li><strong>Open every other file in the folder.</strong> Be wary of downloads piped straight into a shell, requests for keys or passwords that the job doesn’t need, data sent to an address you don’t recognize, unreadable encoded text, and any instruction to hide something from you.</li>
+      <li><strong>Scan it.</strong> A scanner catches patterns that are easy to miss by eye.</li>
+      <li><strong>Start small.</strong> Install it in one project first, and keep your agent’s permission prompts on.</li>
+      <li><strong>Look again after updates.</strong> A skill that was fine last month can change.</li>
+    </ol>
+    <p class="mt-3">Also look inside projects you download. A repository can carry its own skills in <code class="font-mono text-sm">.claude/skills</code>, and their <code class="font-mono text-sm">allowed-tools</code> can apply when you run Claude Code there. To stop personal, project and plugin skills running shell commands as they load, Claude Code has a <code class="font-mono text-sm">disableSkillShellExecution</code> setting.</p>
+
+    <h2 class="mt-10 text-xl font-semibold">Scan a skill yourself</h2>
+    <p class="mt-3">
+      <a class={link} href="https://github.com/NVIDIA/skillspector" rel="noopener">SkillSpector</a> is NVIDIA’s open source scanner for agent skills. It reads the files and does not run the skill. With <a class={link} href="https://docs.astral.sh/uv/" rel="noopener">uv</a> installed, download the repository somewhere outside your skills folder and scan the skill’s folder. Replace OWNER, REPO and the path with the real ones.
+    </p>
+    <pre class={code}><code>{`uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git
+git clone --depth 1 https://github.com/OWNER/REPO skill-review
+skillspector scan skill-review/path/to/skill --no-llm`}</code></pre>
+    <p class="mt-3">The score runs from 0 to 100, and SkillSpector calls 0 to 20 low risk. <code class="font-mono text-sm">--no-llm</code> skips the AI review, so your files aren’t sent to a model. A low score isn’t proof. The scanner can’t read text in images or compiled code, and it may miss things written in languages other than English.</p>
+
+    <h2 class="mt-10 text-xl font-semibold">What Vybify checks for you</h2>
+    <p class="mt-3">
+      Where we can, we run that scanner on the skills listed here, and we give a “Checked by Vybify” badge to the ones that come back low risk. As of {counted}, {passed.length} of {skills.length} listed skills have it, and {withScripts} of those include scripts. Another {flagged} scored above low risk and have no badge. That isn’t a rate for skills in general, because new skills our daily job finds must pass before they’re listed.
+    </p>
+    <p class="mt-3">A flag doesn’t mean a skill is malicious. Some well-made skills get one because they do powerful things. And the badge isn’t a promise: the install command fetches the latest version, which may be newer than the one we scanned. <a class={link} href="/checked">Read exactly what the badge covers</a>.</p>
+
+    <h2 class="mt-10 text-xl font-semibold">Where to start</h2>
+    <p class="mt-3">These lists only include skills that currently have the badge:</p>
+    <ul class="mt-3 list-disc pl-5 space-y-1">
+      {BEST_LISTS.map((l) => <li><a class={link} href={`/best/${l.slug}`}>Best skills for {l.need}</a></li>)}
+    </ul>
+  </article>
+</Layout>

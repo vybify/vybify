@@ -19,6 +19,8 @@ Listings are third-party work. Review a skill's source before installing it.
 
 ${checked} skills currently carry a "Checked by Vybify" badge: their source is public, they are still installable, and an NVIDIA SkillSpector scan came back low risk. Checks repeat about once a week. [How we check](${SITE}/checked/)
 
+Guide: [Are agent skills safe to install?](${pageUrl('agent-skill-safety')}): what a skill can do on your computer and how to check one before installing it.
+
 ## For agents
 
 - [MCP server](${SITE}/mcp): Streamable HTTP, no sign-in. Tools: search_vybify (checked_only limits it to checked listings), get_entry

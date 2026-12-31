@@ -190,7 +190,7 @@ const kindLabel: Record<string, string> = {
         {check.license && <li>License: {check.license}</li>}
       </ul>
       <p class="mt-4 text-sm text-[var(--color-fg-muted)]">
-        Checked {formatDay(check.on)}, <a href={`https://github.com/${data.github}/tree/${check.commit}`} rel="noopener" class="text-[var(--color-accent)] hover:underline">this version of the source</a>. An automatic check can miss things. <a href="/checked" class="text-[var(--color-accent)] hover:underline">How we check</a>
+        Checked {formatDay(check.on)}, <a href={`https://github.com/${data.github}/tree/${check.commit}`} rel="noopener" class="text-[var(--color-accent)] hover:underline">this version of the source</a>. An automatic check can miss things. <a href="/checked" class="text-[var(--color-accent)] hover:underline">How we check</a> · <a href="/agent-skill-safety" class="text-[var(--color-accent)] hover:underline">Check a skill yourself</a>
       </p>
     </section>
   )}
