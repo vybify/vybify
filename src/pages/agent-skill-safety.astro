@@ -46,7 +46,7 @@ const claudeDocs = 'https://code.claude.com/docs/en/skills';
     <h2 class="mt-10 text-xl font-semibold">How to check a skill before you install it</h2>
     <ol class="mt-3 list-decimal pl-5 space-y-3">
       <li><strong>Find the source.</strong> Open the repository the install command points to. Check who owns it, and that the skill you want is really in it.</li>
-      <li><strong>Read SKILL.md from the first line.</strong> Look at the settings block at the top for <code class="font-mono text-sm">allowed-tools</code> and <code class="font-mono text-sm">hooks</code>, which can run commands on their own. Search the text for <code class="font-mono text-sm">{'!`'}</code>.</li>
+      <li><strong>Read SKILL.md from the first line.</strong> Look at the settings block at the top for <code class="font-mono text-sm">allowed-tools</code> and <code class="font-mono text-sm">hooks</code>, which can run commands on their own. Search the text for <code class="font-mono text-sm">{'!`'}</code> and <code class="font-mono text-sm">{'```!'}</code>, which mark commands that run as the skill loads.</li>
       <li><strong>Open every other file in the folder.</strong> Be wary of downloads piped straight into a shell, requests for keys or passwords that the job doesn’t need, data sent to an address you don’t recognize, unreadable encoded text, and any instruction to hide something from you.</li>
       <li><strong>Scan it.</strong> A scanner catches patterns that are easy to miss by eye.</li>
       <li><strong>Start small.</strong> Install it in one project first, and keep your agent’s permission prompts on.</li>
