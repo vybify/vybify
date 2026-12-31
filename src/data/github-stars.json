@@ -738,5 +738,25 @@
   "ryanseys/zr": {
     "stars": 27,
     "fetchedAt": 1798729258437
+  },
+  "usestrix/strix": {
+    "stars": 83652,
+    "fetchedAt": 1798743836452
+  },
+  "digitalsamba/agent-video-toolkit": {
+    "stars": 3227,
+    "fetchedAt": 1798743836452
+  },
+  "affaan-m/ecc": {
+    "stars": 332623,
+    "fetchedAt": 1798743836453
+  },
+  "vercel-labs/json-render": {
+    "stars": 20291,
+    "fetchedAt": 1798743836453
+  },
+  "schpet/linear-cli": {
+    "stars": 1103,
+    "fetchedAt": 1798743836454
   }
 }
