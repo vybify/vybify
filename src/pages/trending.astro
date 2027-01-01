@@ -1,0 +1,90 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+import CheckedBadge from '../components/CheckedBadge.astro';
+import { available, checkedOn, formatDay } from '../lib/checks';
+import { formatStars, weeklyGrowth } from '../lib/github';
+import { pageUrl } from '../lib/catalog';
+
+const skills = (await available('skills')).filter((e) => e.data.github);
+const { from, to, rows } = weeklyGrowth(skills.map((e) => e.data.github!));
+
+// A renamed repo can be listed under both names. Same counts means it's the same one.
+const repos = new Map<string, (typeof rows)[number] & { names: string[] }>();
+for (const row of rows) {
+  const key = `${row.stars}:${row.gained}`;
+  const same = repos.get(key);
+  if (same) same.names.push(row.repo);
+  else repos.set(key, { ...row, names: [row.repo] });
+}
+
+const SHOWN = 3;
+const top = [...repos.values()].slice(0, 20).map((row) => {
+  // Badge holders first, and one line per skill name.
+  const list = skills
+    .filter((entry) => row.names.includes(entry.data.github!))
+    .map((entry) => ({ entry, day: checkedOn('skill', entry.id) }))
+    .sort((a, b) => Number(!a.day) - Number(!b.day) || a.entry.data.name.localeCompare(b.entry.data.name))
+    .filter((s, i, all) => all.findIndex((o) => o.entry.data.name === s.entry.data.name) === i);
+  return { ...row, skills: list.slice(0, SHOWN), more: list.length - SHOWN };
+});
+
+const title = 'Fastest-growing agent skills this week';
+const description = 'The skill repositories on Vybify that gained the most GitHub stars in the last 7 days, with real counts, updated daily.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: title,
+  itemListElement: top.map((row, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: row.repo,
+    url: pageUrl(`skills/${row.skills[0].entry.id}`),
+  })),
+};
+---
+
+<Layout title={`${title} · vybify`} description={description} structuredData={structuredData} noindex={!top.length}>
+  <a href="/skills" class="inline-flex items-center gap-1.5 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-accent)] transition mb-6">
+    <span aria-hidden="true">←</span> All skills
+  </a>
+
+  <div class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">{title}</h1>
+    {top.length ? (
+      <>
+        <p class="text-lg text-[var(--color-fg-muted)]">GitHub stars gained from {formatDay(from)} to {formatDay(to)}.</p>
+        <p class="mt-3 text-sm text-[var(--color-fg-muted)]">
+          GitHub counts stars for a whole repository, so skills that share one are ranked together. Only repositories listed on Vybify and counted on both days are included. Stars show attention, not quality or safety. See <a href="/checked" class="text-[var(--color-accent)] hover:underline">what the green tick means</a>.
+        </p>
+        <ol class="mt-8 space-y-3">
+          {top.map((row, i) => (
+            <li class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-4 sm:p-5 min-w-0">
+              <div class="flex items-start justify-between gap-3">
+                <h2 class="min-w-0 text-lg font-semibold break-words">
+                  <span class="text-[var(--color-fg-muted)] font-normal">{i + 1}.</span>{' '}
+                  <a href={`https://github.com/${row.repo}`} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--color-accent)] transition">{row.repo}</a>
+                </h2>
+                <p class="shrink-0 text-right">
+                  <span class="block font-semibold text-[var(--color-positive)]">+{row.gained.toLocaleString('en-US')}</span>
+                  <span class="block text-sm text-[var(--color-fg-muted)]">★ {formatStars(row.stars)}</span>
+                </p>
+              </div>
+              <ul class="mt-3 space-y-2">
+                {row.skills.map(({ entry, day }) => (
+                  <li class="break-words">
+                    <a href={`/skills/${entry.id}`} class="text-[var(--color-accent)] hover:underline">{entry.data.name}</a>
+                    {day && <span class="ml-1.5 inline-block align-middle"><CheckedBadge on={day} small /></span>}
+                  </li>
+                ))}
+              </ul>
+              {row.more > 0 && <p class="mt-2 text-sm text-[var(--color-fg-muted)]">and {row.more} more from this repository</p>}
+            </li>
+          ))}
+        </ol>
+      </>
+    ) : (
+      <p class="mt-4">We don’t have a full week of star counts right now. <a href="/skills" class="text-[var(--color-accent)] hover:underline">Browse all skills</a>.</p>
+    )}
+  </div>
+</Layout>
