@@ -758,5 +758,49 @@
   "schpet/linear-cli": {
     "stars": 1104,
     "fetchedAt": 1798817461389
+  },
+  "callstack/agent-device": {
+    "stars": 5965,
+    "fetchedAt": 1798830356149
+  },
+  "dart-lang/skills": {
+    "stars": 584,
+    "fetchedAt": 1798830356149
+  },
+  "hardikpandya/stop-slop": {
+    "stars": 19926,
+    "fetchedAt": 1798830356150
+  },
+  "jackwener/opencli": {
+    "stars": 34017,
+    "fetchedAt": 1798830356151
+  },
+  "zenstory-ai/oh-story": {
+    "stars": 10127,
+    "fetchedAt": 1798830356152
+  },
+  "ast-grep/agent-skill": {
+    "stars": 923,
+    "fetchedAt": 1798830356153
+  },
+  "giuseppe-trisciuoglio/developer-kit": {
+    "stars": 384,
+    "fetchedAt": 1798830356153
+  },
+  "claude-office-skills/skills": {
+    "stars": 636,
+    "fetchedAt": 1798830356154
+  },
+  "yuan1z0825/nature-skills": {
+    "stars": 58851,
+    "fetchedAt": 1798830356154
+  },
+  "google/skills": {
+    "stars": 28070,
+    "fetchedAt": 1798830356154
+  },
+  "okx/onchainos-skills": {
+    "stars": 362,
+    "fetchedAt": 1798830356155
   }
 }
