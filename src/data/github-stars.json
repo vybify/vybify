@@ -802,5 +802,49 @@
   "okx/onchainos-skills": {
     "stars": 362,
     "fetchedAt": 1798899214957
+  },
+  "gmgnai/gmgn-skills": {
+    "stars": 822,
+    "fetchedAt": 1798911775883
+  },
+  "langchain-ai/langchain-skills": {
+    "stars": 1430,
+    "fetchedAt": 1798911775883
+  },
+  "paramchoudhary/resumeskills": {
+    "stars": 3844,
+    "fetchedAt": 1798911775884
+  },
+  "leonxlnx/earshot": {
+    "stars": 8443,
+    "fetchedAt": 1798911775884
+  },
+  "tw93/waza": {
+    "stars": 7809,
+    "fetchedAt": 1798911775884
+  },
+  "vercel-labs/agent-desktop": {
+    "stars": 29837,
+    "fetchedAt": 1798911775884
+  },
+  "coderabbitai/skills": {
+    "stars": 275,
+    "fetchedAt": 1798911775885
+  },
+  "miqdadbadjuber/anti-slop": {
+    "stars": 12247,
+    "fetchedAt": 1798911775885
+  },
+  "dmmulroy/anti-slop": {
+    "stars": 6874,
+    "fetchedAt": 1798911775886
+  },
+  "apify/agent-skills": {
+    "stars": 2563,
+    "fetchedAt": 1798911775886
+  },
+  "base44/skills": {
+    "stars": 102,
+    "fetchedAt": 1798911775887
   }
 }
