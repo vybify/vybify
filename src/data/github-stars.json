@@ -1,806 +1,806 @@
 {
   "vercel-labs/agent-browser": {
-    "stars": 57196,
-    "fetchedAt": 1798817461389
+    "stars": 57248,
+    "fetchedAt": 1798899214957
   },
   "reworkd/AgentGPT": {
-    "stars": 36255,
-    "fetchedAt": 1798817461389
+    "stars": 36258,
+    "fetchedAt": 1798899214957
   },
   "Aider-AI/aider": {
-    "stars": 50674,
-    "fetchedAt": 1798817461389
+    "stars": 50678,
+    "fetchedAt": 1798899214957
   },
   "Significant-Gravitas/AutoGPT": {
-    "stars": 188872,
-    "fetchedAt": 1798817461389
+    "stars": 188881,
+    "fetchedAt": 1798899214957
   },
   "stackblitz/bolt.new": {
-    "stars": 16636,
-    "fetchedAt": 1798817461389
+    "stars": 16635,
+    "fetchedAt": 1798899214957
   },
   "browser-use/browser-use": {
-    "stars": 124812,
-    "fetchedAt": 1798817461389
+    "stars": 124911,
+    "fetchedAt": 1798899214957
   },
   "anthropics/claude-code": {
-    "stars": 161176,
-    "fetchedAt": 1798817461389
+    "stars": 161253,
+    "fetchedAt": 1798899214957
   },
   "getAsterisk/claudia": {
     "stars": 22496,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "cline/cline": {
-    "stars": 72481,
-    "fetchedAt": 1798817461389
+    "stars": 72497,
+    "fetchedAt": 1798899214957
   },
   "getagentseal/codeburn": {
-    "stars": 12232,
-    "fetchedAt": 1798817461389
+    "stars": 12238,
+    "fetchedAt": 1798899214957
   },
   "sourcegraph/cody-public-snapshot": {
-    "stars": 3787,
-    "fetchedAt": 1798817461389
+    "stars": 3786,
+    "fetchedAt": 1798899214957
   },
   "continuedev/continue": {
     "stars": 36768,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "olane-labs/copass-harness": {
     "stars": 4,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "crewAIInc/crewAI": {
-    "stars": 62462,
-    "fetchedAt": 1798817461389
+    "stars": 62493,
+    "fetchedAt": 1798899214957
   },
   "stitionai/devika": {
-    "stars": 19540,
-    "fetchedAt": 1798817461389
+    "stars": 19535,
+    "fetchedAt": 1798899214957
   },
   "firecrawl/firecrawl": {
-    "stars": 227939,
-    "fetchedAt": 1798817461389
+    "stars": 228958,
+    "fetchedAt": 1798899214957
   },
   "block/goose": {
-    "stars": 58441,
-    "fetchedAt": 1798817461389
+    "stars": 58470,
+    "fetchedAt": 1798899214957
   },
   "AntonOsika/gpt-engineer": {
-    "stars": 54881,
-    "fetchedAt": 1798817461389
+    "stars": 54877,
+    "fetchedAt": 1798899214957
   },
   "Pythagora-io/gpt-pilot": {
-    "stars": 33599,
-    "fetchedAt": 1798817461389
+    "stars": 33598,
+    "fetchedAt": 1798899214957
   },
   "safishamsi/graphify": {
-    "stars": 167877,
-    "fetchedAt": 1798817461389
+    "stars": 168417,
+    "fetchedAt": 1798899214957
   },
   "langchain-ai/langchain": {
-    "stars": 151429,
-    "fetchedAt": 1798817461389
+    "stars": 151450,
+    "fetchedAt": 1798899214957
   },
   "geekan/MetaGPT": {
-    "stars": 71907,
-    "fetchedAt": 1798817461389
+    "stars": 71908,
+    "fetchedAt": 1798899214957
   },
   "OpenInterpreter/open-interpreter": {
-    "stars": 69180,
-    "fetchedAt": 1798817461389
+    "stars": 69188,
+    "fetchedAt": 1798899214957
   },
   "All-Hands-AI/OpenHands": {
-    "stars": 96823,
-    "fetchedAt": 1798817461389
+    "stars": 96860,
+    "fetchedAt": 1798899214957
   },
   "wandb/openui": {
-    "stars": 23125,
-    "fetchedAt": 1798817461389
+    "stars": 23130,
+    "fetchedAt": 1798899214957
   },
   "plandex-ai/plandex": {
-    "stars": 15942,
-    "fetchedAt": 1798817461389
+    "stars": 15941,
+    "fetchedAt": 1798899214957
   },
   "qodo-ai/pr-agent": {
-    "stars": 17385,
-    "fetchedAt": 1798817461389
+    "stars": 17402,
+    "fetchedAt": 1798899214957
   },
   "smallcloudai/refact": {
     "stars": 3532,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "D4Vinci/Scrapling": {
-    "stars": 111274,
-    "fetchedAt": 1798817461389
+    "stars": 111359,
+    "fetchedAt": 1798899214957
   },
   "abi/screenshot-to-code": {
-    "stars": 81977,
-    "fetchedAt": 1798817461389
+    "stars": 82002,
+    "fetchedAt": 1798899214957
   },
   "shadcn-ui/ui": {
-    "stars": 132224,
-    "fetchedAt": 1798817461389
+    "stars": 132312,
+    "fetchedAt": 1798899214957
   },
   "smol-ai/developer": {
-    "stars": 12164,
-    "fetchedAt": 1798817461389
+    "stars": 12163,
+    "fetchedAt": 1798899214957
   },
   "SWE-agent/SWE-agent": {
-    "stars": 21064,
-    "fetchedAt": 1798817461389
+    "stars": 21069,
+    "fetchedAt": 1798899214957
   },
   "sweepai/sweep": {
-    "stars": 7692,
-    "fetchedAt": 1798817461389
+    "stars": 7690,
+    "fetchedAt": 1798899214957
   },
   "TabbyML/tabby": {
-    "stars": 33903,
-    "fetchedAt": 1798817461389
+    "stars": 33899,
+    "fetchedAt": 1798899214957
   },
   "zed-industries/zed": {
-    "stars": 98006,
-    "fetchedAt": 1798817461389
+    "stars": 98047,
+    "fetchedAt": 1798899214957
   },
   "aaron-he-zhu/seo-geo-claude-skills": {
     "stars": 273,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "addyosmani/web-quality-skills": {
-    "stars": 3386,
-    "fetchedAt": 1798817461389
+    "stars": 3387,
+    "fetchedAt": 1798899214957
   },
   "steipete/agent-rules": {
     "stars": 5652,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "agentspace-so/agent-skills": {
     "stars": 17,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "agentspace-so/skills": {
     "stars": 11,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "alchaincyf/huashu-design": {
-    "stars": 33132,
-    "fetchedAt": 1798817461389
+    "stars": 33162,
+    "fetchedAt": 1798899214957
   },
   "alchaincyf/nuwa-skill": {
-    "stars": 41736,
-    "fetchedAt": 1798817461389
+    "stars": 41789,
+    "fetchedAt": 1798899214957
   },
   "antfu/skills": {
-    "stars": 6189,
-    "fetchedAt": 1798817461389
+    "stars": 6192,
+    "fetchedAt": 1798899214957
   },
   "anthropics/anthropic-cookbook": {
-    "stars": 57100,
-    "fetchedAt": 1798817461389
+    "stars": 57125,
+    "fetchedAt": 1798899214957
   },
   "anthropics/anthropic-quickstarts": {
-    "stars": 22912,
-    "fetchedAt": 1798817461389
+    "stars": 22918,
+    "fetchedAt": 1798899214957
   },
   "anthropics/skills": {
-    "stars": 214205,
-    "fetchedAt": 1798817461389
+    "stars": 214451,
+    "fetchedAt": 1798899214957
   },
   "arvindrk/extract-design-system": {
-    "stars": 442,
-    "fetchedAt": 1798817461389
+    "stars": 443,
+    "fetchedAt": 1798899214957
   },
   "avdlee/swiftui-agent-skill": {
-    "stars": 4008,
-    "fetchedAt": 1798817461389
+    "stars": 4009,
+    "fetchedAt": 1798899214957
   },
   "hesreallyhim/awesome-claude-code": {
-    "stars": 61208,
-    "fetchedAt": 1798817461389
+    "stars": 61280,
+    "fetchedAt": 1798899214957
   },
   "PatrickJS/awesome-cursorrules": {
-    "stars": 41286,
-    "fetchedAt": 1798817461389
+    "stars": 41287,
+    "fetchedAt": 1798899214957
   },
   "punkpeye/awesome-mcp-servers": {
-    "stars": 99806,
-    "fetchedAt": 1798817461389
+    "stars": 99837,
+    "fetchedAt": 1798899214957
   },
   "better-auth/skills": {
     "stars": 242,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "callstackincubator/agent-skills": {
-    "stars": 1766,
-    "fetchedAt": 1798817461389
+    "stars": 1769,
+    "fetchedAt": 1798899214957
   },
   "ryoppippi/ccusage": {
-    "stars": 20129,
-    "fetchedAt": 1798817461389
+    "stars": 20140,
+    "fetchedAt": 1798899214957
   },
   "charon-fan/agent-playbook": {
     "stars": 93,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "musistudio/claude-code-router": {
-    "stars": 38786,
-    "fetchedAt": 1798817461389
+    "stars": 38790,
+    "fetchedAt": 1798899214957
   },
   "eyaltoledano/claude-task-master": {
-    "stars": 28692,
-    "fetchedAt": 1798817461389
+    "stars": 28695,
+    "fetchedAt": 1798899214957
   },
   "cloudflare/skills": {
-    "stars": 3833,
-    "fetchedAt": 1798817461389
+    "stars": 3837,
+    "fetchedAt": 1798899214957
   },
   "upstash/context7": {
-    "stars": 67238,
-    "fetchedAt": 1798817461389
+    "stars": 67284,
+    "fetchedAt": 1798899214957
   },
   "microsoft/github-copilot-for-azure": {
     "stars": 281,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "coreyhaines31/marketingskills": {
-    "stars": 70506,
-    "fetchedAt": 1798817461389
+    "stars": 70700,
+    "fetchedAt": 1798899214957
   },
   "currents-dev/playwright-best-practices-skill": {
-    "stars": 469,
-    "fetchedAt": 1798817461389
+    "stars": 470,
+    "fetchedAt": 1798899214957
   },
   "pontusab/cursor.directory": {
     "stars": 4036,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "dammyjay93/interface-design": {
-    "stars": 6295,
-    "fetchedAt": 1798817461389
+    "stars": 6306,
+    "fetchedAt": 1798899214957
   },
   "degausai/wonda": {
     "stars": null,
     "fetchedAt": 1798165965416
   },
   "emilkowalski/skill": {
-    "stars": 69860,
-    "fetchedAt": 1798817461389
+    "stars": 70072,
+    "fetchedAt": 1798899214957
   },
   "expo/skills": {
-    "stars": 4508,
-    "fetchedAt": 1798817461389
+    "stars": 4512,
+    "fetchedAt": 1798899214957
   },
   "jlowin/fastmcp": {
-    "stars": 29198,
-    "fetchedAt": 1798817461389
+    "stars": 29214,
+    "fetchedAt": 1798899214957
   },
   "firebase/agent-skills": {
     "stars": 575,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "firecrawl/cli": {
     "stars": 731,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "firecrawl/skills": {
-    "stars": 223,
-    "fetchedAt": 1798817461389
+    "stars": 225,
+    "fetchedAt": 1798899214957
   },
   "franalgaba/grimoire": {
     "stars": 6,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "get-convex/agent-skills": {
     "stars": 71,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "github/awesome-copilot": {
-    "stars": 42610,
-    "fetchedAt": 1798817461389
+    "stars": 42633,
+    "fetchedAt": 1798899214957
   },
   "google-gemini/gemini-skills": {
-    "stars": 8943,
-    "fetchedAt": 1798817461389
+    "stars": 9024,
+    "fetchedAt": 1798899214957
   },
   "google-labs-code/stitch-skills": {
-    "stars": 19270,
-    "fetchedAt": 1798817461389
+    "stars": 19319,
+    "fetchedAt": 1798899214957
   },
   "googleworkspace/cli": {
-    "stars": 32989,
-    "fetchedAt": 1798817461389
+    "stars": 32994,
+    "fetchedAt": 1798899214957
   },
   "halthelobster/proactive-agent": {
-    "stars": 22,
-    "fetchedAt": 1798817461389
+    "stars": 23,
+    "fetchedAt": 1798899214957
   },
   "hexiaochun/seedance2-api": {
     "stars": 4,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "heygen-com/hyperframes": {
-    "stars": 118001,
-    "fetchedAt": 1798817461389
+    "stars": 118639,
+    "fetchedAt": 1798899214957
   },
   "hugmouse/skills": {
     "stars": 3,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "hyf0/vue-skills": {
     "stars": 3512,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "ibelick/ui-skills": {
-    "stars": 12830,
-    "fetchedAt": 1798817461389
+    "stars": 12854,
+    "fetchedAt": 1798899214957
   },
   "pbakaus/impeccable": {
-    "stars": 134965,
-    "fetchedAt": 1798817461389
+    "stars": 135340,
+    "fetchedAt": 1798899214957
   },
   "infsh-skills/skills": {
-    "stars": 855,
-    "fetchedAt": 1798817461389
+    "stars": 858,
+    "fetchedAt": 1798899214957
   },
   "intellectronica/agent-skills": {
     "stars": 307,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "jeffallan/claude-skills": {
-    "stars": 12864,
-    "fetchedAt": 1798817461389
+    "stars": 12865,
+    "fetchedAt": 1798899214957
   },
   "jimliu/baoyu-skills": {
-    "stars": 28887,
-    "fetchedAt": 1798817461389
+    "stars": 28897,
+    "fetchedAt": 1798899214957
   },
   "juliusbrussee/caveman": {
-    "stars": 129841,
-    "fetchedAt": 1798817461389
+    "stars": 130012,
+    "fetchedAt": 1798899214957
   },
   "kadajett/agent-nestjs-skills": {
     "stars": 309,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "kepano/obsidian-skills": {
-    "stars": 60407,
-    "fetchedAt": 1798817461389
+    "stars": 60455,
+    "fetchedAt": 1798899214957
   },
   "larksuite/cli": {
     "stars": 18556,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "leonxlnx/taste-skill": {
-    "stars": 136170,
-    "fetchedAt": 1798817461389
+    "stars": 136495,
+    "fetchedAt": 1798899214957
   },
   "lllllllama/ai-paper-reproduction-skill": {
     "stars": 472,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "madteacher/mad-agents-skills": {
-    "stars": 118,
-    "fetchedAt": 1798817461389
+    "stars": 119,
+    "fetchedAt": 1798899214957
   },
   "mastra-ai/skills": {
     "stars": 113,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "mattpocock/skills": {
-    "stars": 364289,
-    "fetchedAt": 1798817461389
+    "stars": 365696,
+    "fetchedAt": 1798899214957
   },
   "modelcontextprotocol/servers": {
-    "stars": 93354,
-    "fetchedAt": 1798817461389
+    "stars": 93386,
+    "fetchedAt": 1798899214957
   },
   "mem0ai/mem0": {
-    "stars": 71262,
-    "fetchedAt": 1798817461389
+    "stars": 71295,
+    "fetchedAt": 1798899214957
   },
   "microsoft/azure-skills": {
     "stars": 1741,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "microsoft/playwright-cli": {
-    "stars": 16310,
-    "fetchedAt": 1798817461389
+    "stars": 16319,
+    "fetchedAt": 1798899214957
   },
   "neondatabase/agent-skills": {
     "stars": 133,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "nextlevelbuilder/ui-ux-pro-max-skill": {
-    "stars": 177755,
-    "fetchedAt": 1798817461389
+    "stars": 178323,
+    "fetchedAt": 1798899214957
   },
   "obra/superpowers": {
-    "stars": 346821,
-    "fetchedAt": 1798817461389
+    "stars": 347245,
+    "fetchedAt": 1798899214957
   },
   "op7418/humanizer-zh": {
-    "stars": 26055,
-    "fetchedAt": 1798817461389
+    "stars": 26083,
+    "fetchedAt": 1798899214957
   },
   "othmanadi/planning-with-files": {
-    "stars": 28913,
-    "fetchedAt": 1798817461389
+    "stars": 28925,
+    "fetchedAt": 1798899214957
   },
   "pexoai/pexo-skills": {
     "stars": 852,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "microsoft/playwright-mcp": {
-    "stars": 41737,
-    "fetchedAt": 1798817461389
+    "stars": 41774,
+    "fetchedAt": 1798899214957
   },
   "remotion-dev/skills": {
-    "stars": 10736,
-    "fetchedAt": 1798817461389
+    "stars": 10789,
+    "fetchedAt": 1798899214957
   },
   "resciencelab/opc-skills": {
-    "stars": 1968,
-    "fetchedAt": 1798817461389
+    "stars": 1967,
+    "fetchedAt": 1798899214957
   },
   "roin-orca/skills": {
     "stars": 18,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "scrapegraphai/just-scrape": {
     "stars": 79,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "sentry/dev": {
     "stars": null,
     "fetchedAt": 1798165965416
   },
   "shadcn/ui": {
-    "stars": 132224,
-    "fetchedAt": 1798817461389
+    "stars": 132312,
+    "fetchedAt": 1798899214957
   },
   "sickn33/antigravity-awesome-skills": {
-    "stars": 56227,
-    "fetchedAt": 1798817461389
+    "stars": 56300,
+    "fetchedAt": 1798899214957
   },
   "sleekdotdesign/agent-skills": {
     "stars": 611,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "solana-foundation/solana-dev-skill": {
     "stars": 611,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "soultrace-ai/soultrace-skill": {
     "stars": 23,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "squirrelscan/skills": {
     "stars": 119,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "steipete/clawdis": {
-    "stars": 397239,
-    "fetchedAt": 1798817461389
+    "stars": 397303,
+    "fetchedAt": 1798899214957
   },
   "sugarforever/01coder-agent-skills": {
     "stars": 141,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "supabase/agent-skills": {
-    "stars": 3333,
-    "fetchedAt": 1798817461389
+    "stars": 3337,
+    "fetchedAt": 1798899214957
   },
   "supercent-io/skills-template": {
     "stars": null,
     "fetchedAt": 1798165965416
   },
   "SuperClaude-Org/SuperClaude_Framework": {
-    "stars": 24035,
-    "fetchedAt": 1798817461389
+    "stars": 24037,
+    "fetchedAt": 1798899214957
   },
   "tavily-ai/skills": {
     "stars": 504,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "twostraws/swiftui-agent-skill": {
-    "stars": 6880,
-    "fetchedAt": 1798817461389
+    "stars": 6883,
+    "fetchedAt": 1798899214957
   },
   "useai-pro/openclaw-skills-security": {
     "stars": 75,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "vercel-labs/agent-skills": {
-    "stars": 36622,
-    "fetchedAt": 1798817461389
+    "stars": 36650,
+    "fetchedAt": 1798899214957
   },
   "vercel/ai": {
-    "stars": 28838,
-    "fetchedAt": 1798817461389
+    "stars": 28855,
+    "fetchedAt": 1798899214957
   },
   "vercel-labs/next-skills": {
     "stars": 999,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "vercel-labs/skills": {
-    "stars": 46038,
-    "fetchedAt": 1798817461389
+    "stars": 46162,
+    "fetchedAt": 1798899214957
   },
   "vercel/turborepo": {
-    "stars": 31541,
-    "fetchedAt": 1798817461389
+    "stars": 31543,
+    "fetchedAt": 1798899214957
   },
   "wshobson/agents": {
-    "stars": 44332,
-    "fetchedAt": 1798817461389
+    "stars": 44360,
+    "fetchedAt": 1798899214957
   },
   "xixu-me/skills": {
     "stars": 78,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "emilkowalski/skills": {
-    "stars": 69860,
-    "fetchedAt": 1798817461389
+    "stars": 70072,
+    "fetchedAt": 1798899214957
   },
   "google/agents-cli": {
-    "stars": 6678,
-    "fetchedAt": 1798817461389
+    "stars": 6682,
+    "fetchedAt": 1798899214957
   },
   "lllllllama/rigorpilot-skills": {
     "stars": 472,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "uizze/uizze": {
-    "stars": 445,
-    "fetchedAt": 1798817461389
+    "stars": 446,
+    "fetchedAt": 1798899214957
   },
   "uxpilot-ai/frontend-design-skill": {
     "stars": 214,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "higgsfield-ai/skills": {
-    "stars": 2390,
-    "fetchedAt": 1798817461389
+    "stars": 2396,
+    "fetchedAt": 1798899214957
   },
   "wind-alice/alicemarket": {
     "stars": 285,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "vyralcontent/content-skills": {
-    "stars": 636,
-    "fetchedAt": 1798817461389
+    "stars": 643,
+    "fetchedAt": 1798899214957
   },
   "greensock/gsap-skills": {
-    "stars": 20871,
-    "fetchedAt": 1798817461389
+    "stars": 20953,
+    "fetchedAt": 1798899214957
   },
   "mcollina/skills": {
-    "stars": 2010,
-    "fetchedAt": 1798817461389
+    "stars": 2009,
+    "fetchedAt": 1798899214957
   },
   "browser-act/skills": {
     "stars": 6512,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "addyosmani/agent-skills": {
-    "stars": 127793,
-    "fetchedAt": 1798817461389
+    "stars": 128021,
+    "fetchedAt": 1798899214957
   },
   "typesafe-ai/skills": {
-    "stars": 2961,
-    "fetchedAt": 1798817461389
+    "stars": 2963,
+    "fetchedAt": 1798899214957
   },
   "herdrdev/herdr": {
-    "stars": 57105,
-    "fetchedAt": 1798817461389
+    "stars": 57187,
+    "fetchedAt": 1798899214957
   },
   "obsidianmd/obsidian-skills": {
-    "stars": 60407,
-    "fetchedAt": 1798817461389
+    "stars": 60455,
+    "fetchedAt": 1798899214957
   },
   "jakubkrehel/make-interfaces-feel-better": {
-    "stars": 4749,
-    "fetchedAt": 1798817461389
+    "stars": 4756,
+    "fetchedAt": 1798899214957
   },
   "nexscope-ai/amazon-skills": {
-    "stars": 1001,
-    "fetchedAt": 1798817461389
+    "stars": 1002,
+    "fetchedAt": 1798899214957
   },
   "jakubkrehel/skills": {
-    "stars": 14851,
-    "fetchedAt": 1798817461389
+    "stars": 14886,
+    "fetchedAt": 1798899214957
   },
   "nexscope-ai/ecommerce-skills": {
-    "stars": 2016,
-    "fetchedAt": 1798817461389
+    "stars": 2022,
+    "fetchedAt": 1798899214957
   },
   "cursor/plugins": {
-    "stars": 34251,
-    "fetchedAt": 1798817461389
+    "stars": 34737,
+    "fetchedAt": 1798899214957
   },
   "cloudai-x/threejs-skills": {
-    "stars": 5954,
-    "fetchedAt": 1798817461389
+    "stars": 5999,
+    "fetchedAt": 1798899214957
   },
   "multica-ai/andrej-karpathy-skills": {
-    "stars": 244422,
-    "fetchedAt": 1798817461389
+    "stars": 244686,
+    "fetchedAt": 1798899214957
   },
   "flutter/agent-plugins": {
     "stars": 3296,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "samber/cc-skills-golang": {
-    "stars": 4227,
-    "fetchedAt": 1798817461389
+    "stars": 4228,
+    "fetchedAt": 1798899214957
   },
   "vuejs-ai/skills": {
     "stars": 3512,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "humanlayer/skills": {
-    "stars": 6199,
-    "fetchedAt": 1798817461389
+    "stars": 6200,
+    "fetchedAt": 1798899214957
   },
   "gamedev-skills/awesome-gamedev-agent-skills": {
-    "stars": 19896,
-    "fetchedAt": 1798817461389
+    "stars": 20115,
+    "fetchedAt": 1798899214957
   },
   "software-mansion/argent": {
-    "stars": 3456,
-    "fetchedAt": 1798817461389
+    "stars": 3458,
+    "fetchedAt": 1798899214957
   },
   "petergyang/no-ai-slop": {
-    "stars": 14518,
-    "fetchedAt": 1798817461389
+    "stars": 14531,
+    "fetchedAt": 1798899214957
   },
   "bmad-code-org/bmad-method": {
-    "stars": 57603,
-    "fetchedAt": 1798817461389
+    "stars": 57641,
+    "fetchedAt": 1798899214957
   },
   "stripe/link-cli": {
-    "stars": 987,
-    "fetchedAt": 1798817461389
+    "stars": 989,
+    "fetchedAt": 1798899214957
   },
   "firecrawl/firecrawl-workflows": {
-    "stars": 264,
-    "fetchedAt": 1798817461389
+    "stars": 266,
+    "fetchedAt": 1798899214957
   },
   "backnotprop/pstack": {
-    "stars": 10588,
-    "fetchedAt": 1798817461389
+    "stars": 10743,
+    "fetchedAt": 1798899214957
   },
   "lusor-ai/lusor": {
-    "stars": 3389,
-    "fetchedAt": 1798817461389
+    "stars": 3469,
+    "fetchedAt": 1798899214957
   },
   "mitsuhiko/gh-issue-sync": {
     "stars": 173,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "stripe/ai": {
-    "stars": 2187,
-    "fetchedAt": 1798817461389
+    "stars": 2188,
+    "fetchedAt": 1798899214957
   },
   "elevenlabs/skills": {
-    "stars": 693,
-    "fetchedAt": 1798817461389
+    "stars": 695,
+    "fetchedAt": 1798899214957
   },
   "apollographql/skills": {
     "stars": 146,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "jakubantalik/transitions.dev": {
-    "stars": 8746,
-    "fetchedAt": 1798817461389
+    "stars": 8774,
+    "fetchedAt": 1798899214957
   },
   "warpdotdev/common-skills": {
     "stars": 794,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "millionco/react-doctor": {
-    "stars": 15386,
-    "fetchedAt": 1798817461389
+    "stars": 15389,
+    "fetchedAt": 1798899214957
   },
   "kunchenguid/lavish-axi": {
-    "stars": 4812,
-    "fetchedAt": 1798817461389
+    "stars": 4817,
+    "fetchedAt": 1798899214957
   },
   "github/gh-stack": {
-    "stars": 1847,
-    "fetchedAt": 1798817461389
+    "stars": 1850,
+    "fetchedAt": 1798899214957
   },
   "getsentry/skills": {
-    "stars": 1285,
-    "fetchedAt": 1798817461389
+    "stars": 1286,
+    "fetchedAt": 1798899214957
   },
   "earthciv/earthciv": {
     "stars": 22,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "timing/eise.app": {
     "stars": 12,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "GitVoltApp/gitvolt": {
     "stars": 64,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "antoineMoPa/lunarsolve": {
     "stars": 0,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "rxolve/zpup": {
     "stars": 26,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "ryanseys/zr": {
     "stars": 27,
-    "fetchedAt": 1798817461389
+    "fetchedAt": 1798899214957
   },
   "usestrix/strix": {
-    "stars": 83756,
-    "fetchedAt": 1798817461389
+    "stars": 83944,
+    "fetchedAt": 1798899214957
   },
   "digitalsamba/agent-video-toolkit": {
-    "stars": 3235,
-    "fetchedAt": 1798817461389
+    "stars": 3241,
+    "fetchedAt": 1798899214957
   },
   "affaan-m/ecc": {
-    "stars": 332957,
-    "fetchedAt": 1798817461389
+    "stars": 333459,
+    "fetchedAt": 1798899214957
   },
   "vercel-labs/json-render": {
-    "stars": 20293,
-    "fetchedAt": 1798817461389
+    "stars": 20304,
+    "fetchedAt": 1798899214957
   },
   "schpet/linear-cli": {
-    "stars": 1104,
-    "fetchedAt": 1798817461389
+    "stars": 1105,
+    "fetchedAt": 1798899214957
   },
   "callstack/agent-device": {
-    "stars": 5965,
-    "fetchedAt": 1798830356149
+    "stars": 5978,
+    "fetchedAt": 1798899214957
   },
   "dart-lang/skills": {
     "stars": 584,
-    "fetchedAt": 1798830356149
+    "fetchedAt": 1798899214957
   },
   "hardikpandya/stop-slop": {
-    "stars": 19926,
-    "fetchedAt": 1798830356150
+    "stars": 19935,
+    "fetchedAt": 1798899214957
   },
   "jackwener/opencli": {
-    "stars": 34017,
-    "fetchedAt": 1798830356151
+    "stars": 34038,
+    "fetchedAt": 1798899214957
   },
   "zenstory-ai/oh-story": {
-    "stars": 10127,
-    "fetchedAt": 1798830356152
+    "stars": 10155,
+    "fetchedAt": 1798899214957
   },
   "ast-grep/agent-skill": {
-    "stars": 923,
-    "fetchedAt": 1798830356153
+    "stars": 924,
+    "fetchedAt": 1798899214957
   },
   "giuseppe-trisciuoglio/developer-kit": {
     "stars": 384,
-    "fetchedAt": 1798830356153
+    "fetchedAt": 1798899214957
   },
   "claude-office-skills/skills": {
     "stars": 636,
-    "fetchedAt": 1798830356154
+    "fetchedAt": 1798899214957
   },
   "yuan1z0825/nature-skills": {
-    "stars": 58851,
-    "fetchedAt": 1798830356154
+    "stars": 58888,
+    "fetchedAt": 1798899214957
   },
   "google/skills": {
-    "stars": 28070,
-    "fetchedAt": 1798830356154
+    "stars": 28089,
+    "fetchedAt": 1798899214957
   },
   "okx/onchainos-skills": {
     "stars": 362,
-    "fetchedAt": 1798830356155
+    "fetchedAt": 1798899214957
   }
 }
