@@ -1,7 +1,7 @@
 {
   "agent-skills-hub": {
     "url": "https://agentskillshub.dev/",
-    "failed": "2026-12-26"
+    "failed": "2027-01-02"
   },
   "ai-anime-generator": {
     "url": "https://ai-anime.io/",
@@ -49,7 +49,7 @@
   },
   "image3d": {
     "url": "https://image3d.io/",
-    "failed": "2026-12-26"
+    "failed": "2027-01-02"
   },
   "kdp-cover-creator": {
     "url": "https://kdpcovercreator.app/",
@@ -78,6 +78,10 @@
   "mystylelens": {
     "url": "https://mystylelens.com/",
     "v": "711a579e"
+  },
+  "nano-banana-3-online": {
+    "url": "https://nanobanana3online.com/?utm_source=vybify.com&utm_medium=referral&utm_campaign=directory",
+    "v": "d3e3358e"
   },
   "onehop": {
     "url": "https://onehop.ai",
