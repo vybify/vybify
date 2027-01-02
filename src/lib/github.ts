@@ -34,4 +34,26 @@ export async function withStars<T extends { data: { github?: string } }>(
   );
 }
 
+export type RepoGrowth = { repo: string; stars: number; gained: number };
+
+/**
+ * Stars each repo gained over the 7 days up to the latest count. Only repos counted
+ * on both days are ranked, so every number covers the same week.
+ */
+export function weeklyGrowth(repos: Iterable<string>): { from: string; to: string; rows: RepoGrowth[] } {
+  const to = Object.values(historyData).reduce((max, h) => {
+    const day = h[h.length - 1]?.date ?? '';
+    return day > max ? day : max;
+  }, '');
+  const from = to && new Date(Date.parse(to) - 7 * 86400000).toISOString().slice(0, 10);
+  const rows: RepoGrowth[] = [];
+  for (const repo of new Set(repos)) {
+    const start = historyData[repo]?.find((e) => e.date === from);
+    const end = historyData[repo]?.find((e) => e.date === to);
+    if (start && end && end.stars > start.stars) rows.push({ repo, stars: end.stars, gained: end.stars - start.stars });
+  }
+  rows.sort((a, b) => b.gained - a.gained || a.repo.localeCompare(b.repo));
+  return { from, to, rows };
+}
+
 export { formatDelta, formatStars } from './format';

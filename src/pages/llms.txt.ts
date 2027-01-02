@@ -32,6 +32,7 @@ ${BEST_LISTS.map((l) => `- [Best skills for ${l.need}](${pageUrl(`best/${l.slug}
 
 ## Browse
 
+- [Fastest-growing skills this week](${pageUrl('trending')}): GitHub stars gained over the last 7 days
 - [New launches](${SITE}/launches): things people built with AI, posted by their makers
 - [Skills](${SITE}/skills/): skills, MCP servers and rule packs
 - [Projects](${SITE}/projects/): apps, agents and frameworks
