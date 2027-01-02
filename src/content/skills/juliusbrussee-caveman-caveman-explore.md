@@ -16,4 +16,4 @@ It helps when you are new to a codebase, when the relevant code is spread across
 
 For example: "Use caveman-explore to find every place where we calculate sales tax, including the tests."
 
-What to watch for: the file is set up for Claude Code. It asks for the Haiku model in a forked context with only read and search tools, and other agents may not honor those settings. The answer has no explanation or suggested fix, so treat it as a map and have your main agent read the cited lines. Helper searches still use tokens from your plan or API account. The folder also holds a small test file for the skill's authors.
+What to watch for: the file is set up for Claude Code. It asks for the Haiku model in a forked context with only read and search tools, and other agents may not honor those settings. The answer has no explanation or suggested fix, so treat it as a map and have your main agent read the cited lines. Helper searches still use tokens from your plan or API account.

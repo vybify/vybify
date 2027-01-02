@@ -16,4 +16,4 @@ It helps when your sessions feel expensive and you do not know why.
 
 For example: "Use caveman-learn to show my biggest token sinks, then propose a trim for my CLAUDE.md. Do not change anything until I approve the diff."
 
-What to watch for: you need the Caveman command line tool installed, since the skill runs its commands. It edits your agent's instruction and memory files, so commit or back them up first. The report draws on your past sessions, and some of its findings are correlations rather than proven causes. The skill tells the agent to present savings as local estimates, not verified ones. The folder includes test files.
+What to watch for: you need the Caveman command line tool installed, since the skill runs its commands. It edits your agent's instruction and memory files, so commit or back them up first. The report draws on your past sessions, and some of its findings are correlations rather than proven causes. The skill tells the agent to present savings as local estimates, not verified ones.
